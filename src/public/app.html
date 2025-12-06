@@ -74,6 +74,12 @@
                     </span>
                     <span class="nav-label">Tasks</span>
                 </div>
+                <div class="nav-item" data-page="transactions">
+                    <span class="nav-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M64 32C28.7 32 0 60.7 0 96v64c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm80 96a32 32 0 1 1 64 0 32 32 0 1 1-64 0zm144-32h160c8.8 0 16 7.2 16 16s-7.2 16-16 16H288c-8.8 0-16-7.2-16-16s7.2-16 16-16zM64 288c-35.3 0-64 28.7-64 64v64c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64v-64c0-35.3-28.7-64-64-64H64zm80 96a32 32 0 1 1 64 0 32 32 0 1 1-64 0zm144-32h160c8.8 0 16 7.2 16 16s-7.2 16-16 16H288c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg>
+                    </span>
+                    <span class="nav-label">Transactions</span>
+                </div>
                 <div class="nav-item" data-page="settings">
                     <span class="nav-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M234.875 18.78c-26.087 2.367-51.557 8.56-74.875 18.782 15.37 32.763 14.222 66.706-6.72 82.407-20.835 15.617-54.055 7.965-81.124-15.69-16.246 19.452-29.336 41.36-38.875 65.626 33.83 12.333 56.635 37.665 52.94 63.5-3.698 25.835-32.697 43.74-68.626 46.094 2.338 25.796 8.91 50.778 18.937 73.875 17.81-8.182 35.793-11.09 51.095-8.938 13.032 1.87 23.927 7.015 31.156 16.657 15.817 21.097 7.603 54.713-16.78 81.97 19.516 16.35 42.216 29.444 66.594 39.03 12.33-33.828 37.655-56.634 63.5-52.938 25.844 3.697 43.74 32.696 46.094 68.625 26.087-2.365 51.557-8.555 74.875-18.78-15.766-32.997-14.26-67.588 6.843-83.406 9.64-7.23 22.568-9.022 35.594-7.125 15.112 2.16 31.19 10.25 45.563 22.78 16.088-19.345 29.4-41.51 38.875-65.594-33.83-12.332-56.635-37.653-52.938-63.5 3.697-25.846 32.665-43.772 68.594-46.125-2.36-25.944-8.774-50.663-18.906-73.874-32.612 15.117-66.66 13.145-82.282-7.687-15.696-20.944-7.252-53.86 16.688-81-19.52-16.352-42.248-29.447-66.625-39.032-12.332 33.828-37.657 56.66-63.5 52.968-25.846-3.693-43.744-32.696-46.095-68.625zm21.656 95.126c79.626 0 144.376 64.752 144.376 144.375 0 79.626-64.75 144.376-144.375 144.376-79.624 0-144.374-64.75-144.374-144.375 0-79.624 64.75-144.374 144.375-144.374zm0 18.688c-69.524 0-125.686 56.162-125.686 125.687 0 69.526 56.162 125.69 125.687 125.69 69.526 0 125.69-56.164 125.69-125.69 0-69.522-56.164-125.686-125.69-125.686zm.033 15.125c61.094 0 110.625 49.53 110.625 110.624 0 61.095-49.53 110.625-110.625 110.625s-110.625-49.53-110.625-110.626c0-61.095 49.53-110.625 110.625-110.625z"/></svg>
@@ -269,6 +275,77 @@
                     </div>
                 </section>
 
+                <!-- Transactions Page -->
+                <section class="page" id="page-transactions">
+                    <div class="tasks-header">
+                        <div>
+                            <h2 style="margin-bottom: 0.5rem;">Transactions</h2>
+                            <p style="color: var(--text-secondary); margin: 0;">Track your income and expenses</p>
+                        </div>
+                        <div style="display: flex; gap: 1rem; align-items: center;">
+                            <div class="filter-tabs" id="transactionFilters">
+                                <button class="filter-tab active" data-filter="all">All</button>
+                                <button class="filter-tab" data-filter="income">Income</button>
+                                <button class="filter-tab" data-filter="expense">Expenses</button>
+                                <button class="filter-tab" data-filter="pending">Pending</button>
+                            </div>
+                            <button class="btn btn-primary" id="addTransactionBtn">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                                Add Transaction
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Transaction Summary Cards -->
+                    <div class="stats-grid transaction-summary">
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Total Revenue</div>
+                                <div class="stat-value" id="transTotalRevenue">$0</div>
+                                <div class="stat-change positive" id="transRevenueChange">↑ 0% from last month</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Income This Month</div>
+                                <div class="stat-value" id="transMonthlyIncome">$0</div>
+                                <div class="stat-change positive" id="transIncomeCount">0 transactions</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon pink">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 18l2.29-2.29-4.88-4.88-4 4L2 7.41 3.41 6l6 6 4-4 6.3 6.29L22 12v6z"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Expenses This Month</div>
+                                <div class="stat-value" id="transMonthlyExpenses">$0</div>
+                                <div class="stat-change negative" id="transExpenseCount">0 transactions</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Pending</div>
+                                <div class="stat-value" id="transPendingAmount">$0</div>
+                                <div class="stat-change" id="transPendingCount" style="color: var(--text-muted);">0 awaiting</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transaction List -->
+                    <div class="transaction-list">
+                        <!-- Transactions will be loaded dynamically -->
+                    </div>
+                </section>
+
                 <!-- Settings Page -->
                 <section class="page" id="page-settings">
                     <div class="settings-grid">
@@ -439,6 +516,75 @@
             <div class="modal-footer">
                 <button class="btn btn-outline" id="cancelTaskModal">Cancel</button>
                 <button class="btn btn-primary">Add Task</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Transaction Modal -->
+    <div class="modal-overlay" id="addTransactionModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add New Transaction</h3>
+                <button class="modal-close" id="closeTransactionModal">&times;</button>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Type</label>
+                    <select class="form-input" id="transactionType">
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select class="form-input" id="transactionCategory">
+                        <option value="sales">Sales</option>
+                        <option value="subscription">Subscription</option>
+                        <option value="consulting">Consulting</option>
+                        <option value="refund">Refund</option>
+                        <option value="salary">Salary</option>
+                        <option value="supplies">Supplies</option>
+                        <option value="software">Software</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Amount ($)</label>
+                    <input type="number" class="form-input" id="transactionAmount" placeholder="0.00" min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Date</label>
+                    <input type="date" class="form-input" id="transactionDate">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Description</label>
+                <input type="text" class="form-input" id="transactionDescription" placeholder="Enter description...">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Client Name (optional)</label>
+                    <input type="text" class="form-input" id="transactionClientName" placeholder="Client name...">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Reference # (optional)</label>
+                    <input type="text" class="form-input" id="transactionReference" placeholder="INV-001, PO-123...">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Status</label>
+                <select class="form-input" id="transactionStatus">
+                    <option value="completed">Completed</option>
+                    <option value="pending">Pending</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelTransactionModal">Cancel</button>
+                <button class="btn btn-primary" id="submitTransaction">Add Transaction</button>
             </div>
         </div>
     </div>

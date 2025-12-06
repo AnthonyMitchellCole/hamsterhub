@@ -784,6 +784,151 @@
     flex-wrap: wrap;
 }
 
+/* Transactions */
+.transaction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.transaction-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all var(--transition-fast);
+    border-left: 4px solid var(--gray-light);
+}
+
+.transaction-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateX(4px);
+}
+
+.transaction-card.type-income {
+    border-left-color: hsl(150, 70%, 45%);
+}
+
+.transaction-card.type-expense {
+    border-left-color: var(--accent);
+}
+
+.transaction-card.status-pending {
+    opacity: 0.85;
+}
+
+.transaction-card.status-cancelled {
+    opacity: 0.5;
+}
+
+.transaction-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.transaction-icon.income {
+    background: hsl(150, 70%, 90%);
+    color: hsl(150, 70%, 35%);
+}
+
+.transaction-icon.expense {
+    background: var(--accent-light);
+    color: var(--accent-dark);
+}
+
+.transaction-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+}
+
+.transaction-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.transaction-description {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.transaction-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+}
+
+.transaction-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.transaction-meta svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+}
+
+.transaction-amount {
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: right;
+    min-width: 120px;
+}
+
+.transaction-amount.income {
+    color: hsl(150, 70%, 40%);
+}
+
+.transaction-amount.expense {
+    color: var(--accent-dark);
+}
+
+.transaction-status {
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-left: 1rem;
+    min-width: 80px;
+    text-align: center;
+}
+
+.transaction-status.completed {
+    background: hsl(150, 70%, 90%);
+    color: hsl(150, 70%, 30%);
+}
+
+.transaction-status.pending {
+    background: hsl(45, 90%, 85%);
+    color: hsl(45, 90%, 30%);
+}
+
+.transaction-status.cancelled {
+    background: var(--gray-lighter);
+    color: var(--gray-dark);
+}
+
+.transaction-summary .stat-card:nth-child(1)::before { background: hsl(150, 70%, 45%); }
+.transaction-summary .stat-card:nth-child(2)::before { background: hsl(150, 70%, 45%); }
+.transaction-summary .stat-card:nth-child(3)::before { background: var(--accent); }
+.transaction-summary .stat-card:nth-child(4)::before { background: var(--primary); }
+
 /* Responsive */
 @media (max-width: 1200px) {
     .charts-grid {

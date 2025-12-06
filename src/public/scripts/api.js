@@ -171,6 +171,45 @@ const API = {
             });
         },
     },
+
+    // ========================================
+    // Transactions API
+    // ========================================
+    transactions: {
+        async getAll(filters = {}) {
+            const params = new URLSearchParams(filters).toString();
+            const endpoint = params ? `/transactions?${params}` : '/transactions';
+            return API.request(endpoint);
+        },
+
+        async getById(id) {
+            return API.request(`/transactions/${id}`);
+        },
+
+        async getSummary() {
+            return API.request('/transactions/summary');
+        },
+
+        async create(transaction) {
+            return API.request('/transactions', {
+                method: 'POST',
+                body: transaction,
+            });
+        },
+
+        async update(id, updates) {
+            return API.request(`/transactions/${id}`, {
+                method: 'PUT',
+                body: updates,
+            });
+        },
+
+        async delete(id) {
+            return API.request(`/transactions/${id}`, {
+                method: 'DELETE',
+            });
+        },
+    },
 };
 
 // Make API available globally

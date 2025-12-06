@@ -1,0 +1,248 @@
+{
+  "transactions": [
+    {
+      "id": "1",
+      "type": "income",
+      "category": "sales",
+      "amount": 15000,
+      "description": "Enterprise software license - Q4",
+      "reference": "INV-2025-001",
+      "date": "2025-12-01",
+      "status": "completed",
+      "assignedTo": "7",
+      "client": {
+        "name": "Acme Corporation",
+        "email": "billing@acme.com"
+      },
+      "tags": ["enterprise", "software"],
+      "createdAt": "2025-12-01T09:00:00Z",
+      "updatedAt": "2025-12-01T09:00:00Z"
+    },
+    {
+      "id": "2",
+      "type": "income",
+      "category": "subscription",
+      "amount": 4500,
+      "description": "Monthly SaaS subscriptions - December",
+      "reference": "SUB-DEC-2025",
+      "date": "2025-12-01",
+      "status": "completed",
+      "assignedTo": "7",
+      "client": null,
+      "tags": ["recurring", "saas"],
+      "createdAt": "2025-12-01T10:00:00Z",
+      "updatedAt": "2025-12-01T10:00:00Z"
+    },
+    {
+      "id": "3",
+      "type": "expense",
+      "category": "salary",
+      "amount": 8500,
+      "description": "Team salaries - First half December",
+      "reference": "PAY-2025-23",
+      "date": "2025-12-01",
+      "status": "completed",
+      "assignedTo": "1",
+      "client": null,
+      "tags": ["payroll", "recurring"],
+      "createdAt": "2025-12-01T08:00:00Z",
+      "updatedAt": "2025-12-01T08:00:00Z"
+    },
+    {
+      "id": "4",
+      "type": "income",
+      "category": "consulting",
+      "amount": 7500,
+      "description": "UX consulting project - Phase 1",
+      "reference": "CON-2025-042",
+      "date": "2025-12-02",
+      "status": "completed",
+      "assignedTo": "3",
+      "client": {
+        "name": "TechStart Inc",
+        "email": "projects@techstart.io"
+      },
+      "tags": ["consulting", "ux"],
+      "createdAt": "2025-12-02T14:00:00Z",
+      "updatedAt": "2025-12-02T14:00:00Z"
+    },
+    {
+      "id": "5",
+      "type": "expense",
+      "category": "supplies",
+      "amount": 850,
+      "description": "Office supplies and equipment",
+      "reference": "PO-2025-089",
+      "date": "2025-12-03",
+      "status": "completed",
+      "assignedTo": "1",
+      "client": null,
+      "tags": ["office", "equipment"],
+      "createdAt": "2025-12-03T11:00:00Z",
+      "updatedAt": "2025-12-03T11:00:00Z"
+    },
+    {
+      "id": "6",
+      "type": "income",
+      "category": "sales",
+      "amount": 12000,
+      "description": "Custom development project - Widget Co",
+      "reference": "INV-2025-002",
+      "date": "2025-12-04",
+      "status": "completed",
+      "assignedTo": "2",
+      "client": {
+        "name": "Widget Co",
+        "email": "finance@widgetco.com"
+      },
+      "tags": ["development", "custom"],
+      "createdAt": "2025-12-04T09:30:00Z",
+      "updatedAt": "2025-12-04T09:30:00Z"
+    },
+    {
+      "id": "7",
+      "type": "expense",
+      "category": "software",
+      "amount": 1200,
+      "description": "Cloud infrastructure - December",
+      "reference": "AWS-DEC-2025",
+      "date": "2025-12-05",
+      "status": "completed",
+      "assignedTo": "2",
+      "client": null,
+      "tags": ["infrastructure", "recurring"],
+      "createdAt": "2025-12-05T08:00:00Z",
+      "updatedAt": "2025-12-05T08:00:00Z"
+    },
+    {
+      "id": "8",
+      "type": "income",
+      "category": "subscription",
+      "amount": 2800,
+      "description": "Premium tier upgrades - 4 clients",
+      "reference": "UPG-2025-012",
+      "date": "2025-12-05",
+      "status": "completed",
+      "assignedTo": "4",
+      "client": null,
+      "tags": ["upgrade", "premium"],
+      "createdAt": "2025-12-05T15:00:00Z",
+      "updatedAt": "2025-12-05T15:00:00Z"
+    },
+    {
+      "id": "9",
+      "type": "income",
+      "category": "sales",
+      "amount": 9500,
+      "description": "Annual maintenance contract renewal",
+      "reference": "INV-2025-003",
+      "date": "2025-12-06",
+      "status": "pending",
+      "assignedTo": "7",
+      "client": {
+        "name": "Global Dynamics",
+        "email": "accounts@globaldynamics.net"
+      },
+      "tags": ["maintenance", "annual"],
+      "createdAt": "2025-12-06T10:00:00Z",
+      "updatedAt": "2025-12-06T10:00:00Z"
+    },
+    {
+      "id": "10",
+      "type": "expense",
+      "category": "marketing",
+      "amount": 2500,
+      "description": "Q4 marketing campaign - Social media",
+      "reference": "MKT-2025-Q4",
+      "date": "2025-12-06",
+      "status": "completed",
+      "assignedTo": "4",
+      "client": null,
+      "tags": ["marketing", "social"],
+      "createdAt": "2025-12-06T09:00:00Z",
+      "updatedAt": "2025-12-06T09:00:00Z"
+    },
+    {
+      "id": "11",
+      "type": "income",
+      "category": "consulting",
+      "amount": 5500,
+      "description": "Data analysis consulting",
+      "reference": "CON-2025-043",
+      "date": "2025-11-15",
+      "status": "completed",
+      "assignedTo": "5",
+      "client": {
+        "name": "DataFlow Systems",
+        "email": "info@dataflow.com"
+      },
+      "tags": ["consulting", "data"],
+      "createdAt": "2025-11-15T10:00:00Z",
+      "updatedAt": "2025-11-15T10:00:00Z"
+    },
+    {
+      "id": "12",
+      "type": "income",
+      "category": "sales",
+      "amount": 18000,
+      "description": "Enterprise license - November",
+      "reference": "INV-2025-NOV-001",
+      "date": "2025-11-10",
+      "status": "completed",
+      "assignedTo": "7",
+      "client": {
+        "name": "MegaCorp Industries",
+        "email": "purchasing@megacorp.com"
+      },
+      "tags": ["enterprise", "software"],
+      "createdAt": "2025-11-10T09:00:00Z",
+      "updatedAt": "2025-11-10T09:00:00Z"
+    },
+    {
+      "id": "13",
+      "type": "expense",
+      "category": "salary",
+      "amount": 17000,
+      "description": "Team salaries - November",
+      "reference": "PAY-2025-22",
+      "date": "2025-11-01",
+      "status": "completed",
+      "assignedTo": "1",
+      "client": null,
+      "tags": ["payroll", "recurring"],
+      "createdAt": "2025-11-01T08:00:00Z",
+      "updatedAt": "2025-11-01T08:00:00Z"
+    },
+    {
+      "id": "14",
+      "type": "income",
+      "category": "subscription",
+      "amount": 4200,
+      "description": "Monthly SaaS subscriptions - November",
+      "reference": "SUB-NOV-2025",
+      "date": "2025-11-01",
+      "status": "completed",
+      "assignedTo": "7",
+      "client": null,
+      "tags": ["recurring", "saas"],
+      "createdAt": "2025-11-01T10:00:00Z",
+      "updatedAt": "2025-11-01T10:00:00Z"
+    },
+    {
+      "id": "15",
+      "type": "expense",
+      "category": "software",
+      "amount": 1100,
+      "description": "Cloud infrastructure - November",
+      "reference": "AWS-NOV-2025",
+      "date": "2025-11-05",
+      "status": "completed",
+      "assignedTo": "2",
+      "client": null,
+      "tags": ["infrastructure", "recurring"],
+      "createdAt": "2025-11-05T08:00:00Z",
+      "updatedAt": "2025-11-05T08:00:00Z"
+    }
+  ]
+}
+

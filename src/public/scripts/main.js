@@ -4,6 +4,7 @@ $(document).ready(function() {
     // ========================================
     let teamMembers = [];
     let tasks = [];
+    let transactions = [];
     let currentUser = null;
     let weeklyChart = null;
     let taskChart = null;
@@ -18,6 +19,7 @@ $(document).ready(function() {
                 loadDashboard(),
                 loadTeam(),
                 loadTasks(),
+                loadTransactions(),
                 loadUser()
             ]);
             
@@ -431,6 +433,118 @@ $(document).ready(function() {
     }
 
     // ========================================
+    // Transactions Functions
+    // ========================================
+    async function loadTransactions() {
+        try {
+            const [allTransactions, summary] = await Promise.all([
+                HamsterAPI.transactions.getAll(),
+                HamsterAPI.transactions.getSummary()
+            ]);
+            transactions = allTransactions;
+            renderTransactionSummary(summary);
+            renderTransactions();
+        } catch (error) {
+            console.error('Failed to load transactions:', error);
+        }
+    }
+
+    function renderTransactionSummary(summary) {
+        // Total Revenue
+        $('#transTotalRevenue').text('$' + summary.totalRevenue.toLocaleString());
+        const revenueChangeEl = $('#transRevenueChange');
+        revenueChangeEl
+            .removeClass('positive negative')
+            .addClass(summary.revenueChange >= 0 ? 'positive' : 'negative')
+            .text((summary.revenueChange >= 0 ? '↑' : '↓') + ' ' + Math.abs(summary.revenueChange) + '% from last month');
+
+        // Income This Month
+        $('#transMonthlyIncome').text('$' + summary.currentMonthIncome.toLocaleString());
+        
+        // Count income transactions this month
+        const now = new Date();
+        const currentMonth = now.getMonth();
+        const currentYear = now.getFullYear();
+        const incomeCount = transactions.filter(t => {
+            const d = new Date(t.date);
+            return t.type === 'income' && d.getMonth() === currentMonth && d.getFullYear() === currentYear;
+        }).length;
+        $('#transIncomeCount').text(incomeCount + ' transaction' + (incomeCount !== 1 ? 's' : ''));
+
+        // Expenses This Month
+        $('#transMonthlyExpenses').text('$' + summary.currentMonthExpenses.toLocaleString());
+        
+        const expenseCount = transactions.filter(t => {
+            const d = new Date(t.date);
+            return t.type === 'expense' && d.getMonth() === currentMonth && d.getFullYear() === currentYear;
+        }).length;
+        $('#transExpenseCount').text(expenseCount + ' transaction' + (expenseCount !== 1 ? 's' : ''));
+
+        // Pending
+        $('#transPendingAmount').text('$' + Math.abs(summary.pendingAmount).toLocaleString());
+        $('#transPendingCount').text(summary.pendingCount + ' awaiting');
+    }
+
+    function renderTransactions(filter = 'all') {
+        const $list = $('.transaction-list');
+        $list.empty();
+
+        let filteredTransactions = [...transactions];
+
+        // Apply filter
+        if (filter === 'income') {
+            filteredTransactions = filteredTransactions.filter(t => t.type === 'income');
+        } else if (filter === 'expense') {
+            filteredTransactions = filteredTransactions.filter(t => t.type === 'expense');
+        } else if (filter === 'pending') {
+            filteredTransactions = filteredTransactions.filter(t => t.status === 'pending');
+        }
+
+        // Sort by date (newest first)
+        filteredTransactions.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+        if (filteredTransactions.length === 0) {
+            $list.append('<div class="card" style="text-align: center; padding: 3rem; color: var(--text-muted);">No transactions found</div>');
+            return;
+        }
+
+        filteredTransactions.forEach(transaction => {
+            const isIncome = transaction.type === 'income';
+            const iconSvg = isIncome
+                ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>'
+                : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 18l2.29-2.29-4.88-4.88-4 4L2 7.41 3.41 6l6 6 4-4 6.3 6.29L22 12v6z"/></svg>';
+
+            const clientName = transaction.client ? transaction.client.name : '';
+            const categoryLabel = transaction.category.charAt(0).toUpperCase() + transaction.category.slice(1);
+            
+            const html = `
+                <div class="transaction-card type-${transaction.type} status-${transaction.status}" data-id="${transaction.id}">
+                    <div class="transaction-icon ${transaction.type}">
+                        ${iconSvg}
+                    </div>
+                    <div class="transaction-info">
+                        <div class="transaction-description">${transaction.description}</div>
+                        <div class="transaction-meta">
+                            <span>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                                ${formatDate(transaction.date)}
+                            </span>
+                            <span>${categoryLabel}</span>
+                            ${clientName ? `<span>${clientName}</span>` : ''}
+                            ${transaction.reference ? `<span>#${transaction.reference}</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="transaction-amount ${transaction.type}">
+                        ${isIncome ? '+' : '-'}$${transaction.amount.toLocaleString()}
+                    </div>
+                    <span class="transaction-status ${transaction.status}">${transaction.status}</span>
+                </div>
+            `;
+            $list.append(html);
+        });
+    }
+
+    // ========================================
     // User/Settings Functions
     // ========================================
     async function loadUser() {
@@ -494,6 +608,7 @@ $(document).ready(function() {
         'dashboard': 'Dashboard',
         'team': 'Team Members',
         'tasks': 'Tasks',
+        'transactions': 'Transactions',
         'settings': 'Settings'
     };
 
@@ -518,6 +633,8 @@ $(document).ready(function() {
                 await loadTeam();
             } else if (page === 'tasks') {
                 await loadTasks();
+            } else if (page === 'transactions') {
+                await loadTransactions();
             } else if (page === 'settings') {
                 await loadUser();
             }
@@ -529,12 +646,23 @@ $(document).ready(function() {
     // ========================================
     // Filter Tabs (Tasks Page)
     // ========================================
-    $('.filter-tab').on('click', function() {
-        $('.filter-tab').removeClass('active');
+    $('#page-tasks .filter-tab').on('click', function() {
+        $('#page-tasks .filter-tab').removeClass('active');
         $(this).addClass('active');
         
         const filter = $(this).data('filter');
         renderTasks(filter);
+    });
+
+    // ========================================
+    // Filter Tabs (Transactions Page)
+    // ========================================
+    $('#transactionFilters .filter-tab').on('click', function() {
+        $('#transactionFilters .filter-tab').removeClass('active');
+        $(this).addClass('active');
+        
+        const filter = $(this).data('filter');
+        renderTransactions(filter);
     });
 
     // ========================================
@@ -649,7 +777,7 @@ $(document).ready(function() {
     // ========================================
     // Add Task Modal
     // ========================================
-    $('#addTaskBtn, .tasks-header .btn-primary').on('click', function() {
+    $('#addTaskBtn, #page-tasks .tasks-header .btn-primary').on('click', function() {
         // Populate assignee dropdown
         const $assignee = $('#taskAssignee');
         $assignee.empty().append('<option value="">Select team member...</option>');
@@ -714,6 +842,94 @@ $(document).ready(function() {
         } catch (error) {
             console.error('Failed to add task:', error);
             alert('Failed to add task. Please try again.');
+        }
+    });
+
+    // ========================================
+    // Add Transaction Modal
+    // ========================================
+    $('#addTransactionBtn').on('click', function() {
+        $('#addTransactionModal').addClass('active');
+        // Reset form
+        $('#transactionType').val('income');
+        $('#transactionCategory').val('sales');
+        $('#transactionAmount').val('');
+        $('#transactionDate').val(new Date().toISOString().split('T')[0]);
+        $('#transactionDescription').val('');
+        $('#transactionClientName').val('');
+        $('#transactionReference').val('');
+        $('#transactionStatus').val('completed');
+    });
+
+    $('#closeTransactionModal, #cancelTransactionModal').on('click', function() {
+        $('#addTransactionModal').removeClass('active');
+    });
+
+    $('#addTransactionModal').on('click', function(e) {
+        if ($(e.target).is('#addTransactionModal')) {
+            $(this).removeClass('active');
+        }
+    });
+
+    // Add Transaction Submit
+    $('#submitTransaction').on('click', async function() {
+        const type = $('#transactionType').val();
+        const category = $('#transactionCategory').val();
+        const amount = parseFloat($('#transactionAmount').val());
+        const date = $('#transactionDate').val();
+        const description = $('#transactionDescription').val().trim();
+        const clientName = $('#transactionClientName').val().trim();
+        const reference = $('#transactionReference').val().trim();
+        const status = $('#transactionStatus').val();
+
+        // Validation
+        if (!amount || amount <= 0) {
+            alert('Please enter a valid amount');
+            return;
+        }
+
+        if (!description) {
+            alert('Please enter a description');
+            return;
+        }
+
+        // Build client object if name provided
+        const client = clientName ? { name: clientName, email: null } : null;
+
+        try {
+            const newTransaction = await HamsterAPI.transactions.create({
+                type,
+                category,
+                amount,
+                description,
+                reference: reference || null,
+                date: date || new Date().toISOString().split('T')[0],
+                status,
+                client,
+                tags: []
+            });
+
+            // Log activity
+            const actorName = currentUser ? currentUser.firstName : 'Someone';
+            await HamsterAPI.activities.log({
+                type: type === 'income' ? 'task_completed' : 'task_added',
+                actor: currentUser?.id,
+                actorName: actorName,
+                description: `added ${type} transaction: "${description}"`
+            });
+
+            transactions.push(newTransaction);
+            
+            // Refresh the transactions page
+            await loadTransactions();
+
+            $('#addTransactionModal').removeClass('active');
+
+            // Refresh dashboard stats since revenue changed
+            loadDashboard();
+        } catch (error) {
+            console.error('Failed to add transaction:', error);
+            alert('Failed to add transaction. Please try again.');
         }
     });
 

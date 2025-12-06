@@ -2,6 +2,69 @@ const express = require('express');
 const router = express.Router();
 const { readDB } = require('../utils/db');
 
+// Helper function to calculate transaction summary
+function getTransactionSummary() {
+    const data = readDB('transactions.json');
+    if (!data) return null;
+    
+    const now = new Date();
+    const currentMonth = now.getMonth();
+    const currentYear = now.getFullYear();
+    
+    // Previous month
+    const prevMonth = currentMonth === 0 ? 11 : currentMonth - 1;
+    const prevYear = currentMonth === 0 ? currentYear - 1 : currentYear;
+    
+    // Filter completed transactions only
+    const completedTransactions = data.transactions.filter(t => t.status === 'completed');
+    
+    let totalIncome = 0;
+    let totalExpenses = 0;
+    let currentMonthRevenue = 0;
+    let prevMonthRevenue = 0;
+    
+    completedTransactions.forEach(t => {
+        const transDate = new Date(t.date);
+        const transMonth = transDate.getMonth();
+        const transYear = transDate.getFullYear();
+        
+        if (t.type === 'income') {
+            totalIncome += t.amount;
+            
+            if (transMonth === currentMonth && transYear === currentYear) {
+                currentMonthRevenue += t.amount;
+            }
+            if (transMonth === prevMonth && transYear === prevYear) {
+                prevMonthRevenue += t.amount;
+            }
+        } else {
+            totalExpenses += t.amount;
+            
+            if (transMonth === currentMonth && transYear === currentYear) {
+                currentMonthRevenue -= t.amount;
+            }
+            if (transMonth === prevMonth && transYear === prevYear) {
+                prevMonthRevenue -= t.amount;
+            }
+        }
+    });
+    
+    const totalRevenue = totalIncome - totalExpenses;
+    
+    // Calculate percentage change
+    let revenueChange = 0;
+    if (prevMonthRevenue !== 0) {
+        revenueChange = Math.round(((currentMonthRevenue - prevMonthRevenue) / Math.abs(prevMonthRevenue)) * 100);
+    } else if (currentMonthRevenue > 0) {
+        revenueChange = 100;
+    }
+    
+    return {
+        totalRevenue,
+        revenueChange
+    };
+}
+
 // GET /api/stats - Get dashboard statistics
 router.get('/', (req, res) => {
     const settings = readDB('settings.json');
@@ -12,6 +75,9 @@ router.get('/', (req, res) => {
         return res.status(500).json({ error: 'Failed to read data' });
     }
     
+    // Get transaction-based revenue data
+    const transactionSummary = getTransactionSummary();
+    
     // Calculate task stats from actual data
     const totalTasks = tasks.tasks.length;
     const doneTasks = tasks.tasks.filter(t => t.status === 'done').length;
@@ -21,9 +87,15 @@ router.get('/', (req, res) => {
     const yesterdayActive = activeTasks + 3; // Placeholder for demo
     const taskChange = yesterdayActive - activeTasks;
     
-    res.json({
+    // Use transaction data for revenue, fall back to settings if transactions not available
+    const revenueData = transactionSummary || {
         totalRevenue: settings.stats.totalRevenue,
-        revenueChange: settings.stats.revenueChange,
+        revenueChange: settings.stats.revenueChange
+    };
+    
+    res.json({
+        totalRevenue: revenueData.totalRevenue,
+        revenueChange: revenueData.revenueChange,
         activeTasks: activeTasks,
         taskChange: taskChange,
         teamMembers: team.members.length,
@@ -86,4 +158,3 @@ router.get('/progress', (req, res) => {
 });
 
 module.exports = router;
-

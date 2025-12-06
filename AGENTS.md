@@ -1,0 +1,111 @@
+# HamsterHub Agent Instructions
+
+## Quick Start
+```bash
+npm install
+npm start
+```
+Server runs at `http://localhost:3000`
+
+## Project Structure
+```
+hamsterhub/
+├── data/                    # JSON database (human-readable)
+│   ├── team.json           # Team members
+│   ├── tasks.json          # Tasks with status/priority
+│   ├── activities.json     # Activity log
+│   ├── transactions.json   # Income/expense transactions
+│   ├── settings.json       # Stats and chart data
+│   └── user.json           # Current user profile
+├── src/
+│   ├── app.js              # Express server entry point
+│   ├── routes/             # API endpoints
+│   │   ├── team.js         # GET/POST/PUT/DELETE /api/team
+│   │   ├── tasks.js        # GET/POST/PUT/DELETE /api/tasks
+│   │   ├── transactions.js # GET/POST/PUT/DELETE /api/transactions
+│   │   ├── activities.js   # GET/POST /api/activities
+│   │   ├── stats.js        # GET /api/stats, /api/stats/charts
+│   │   └── user.js         # GET/PUT /api/user
+│   ├── utils/
+│   │   └── db.js           # JSON file read/write helpers
+│   └── public/             # Frontend (served statically)
+│       ├── app.html        # Main SPA
+│       ├── scripts/
+│       │   ├── api.js      # Frontend API wrapper
+│       │   └── main.js     # UI logic (jQuery)
+│       └── styles/         # CSS files
+└── package.json
+```
+
+## Key Commands
+| Command | Description |
+|---------|-------------|
+| `npm install` | Install dependencies (express, cors) |
+| `npm start` | Start server on port 3000 |
+| `npm run dev` | Start with auto-reload (Node 18+) |
+
+## API Endpoints
+- `GET /api/team` - All team members
+- `GET /api/tasks` - All tasks (supports `?status=done` filter)
+- `GET /api/transactions` - All transactions (supports `?type=income&status=completed&startDate=&endDate=`)
+- `GET /api/transactions/summary` - Revenue totals and stats for dashboard
+- `GET /api/stats` - Dashboard statistics (revenue now calculated from transactions)
+- `GET /api/stats/charts` - Chart data
+- `GET /api/activities?limit=10` - Recent activities
+- `GET /api/user` - Current user profile
+- `POST /api/team` - Add member `{name, role, email}`
+- `POST /api/tasks` - Add task `{title, dueDate, assignedTo, priority}`
+- `POST /api/transactions` - Add transaction `{type, category, amount, description, date, status, client, reference}`
+- `PUT /api/tasks/:id` - Update task (toggle status with `{status: "done"}`)
+- `PUT /api/transactions/:id` - Update transaction
+- `DELETE /api/transactions/:id` - Delete transaction
+
+## Browser Testing
+1. Navigate to `http://localhost:3000`
+2. Wait for hamster loading animation to complete
+3. **Dashboard**: Verify stats cards show data (revenue from transactions), charts render, activities list populated
+4. **Team**: Click "Team" in sidebar, verify 8 member cards display with skills
+5. **Tasks**: Click "Tasks", verify task list with checkboxes and progress bar
+6. **Transactions**: Click "Transactions", verify transaction list with summary cards (Total Revenue, Income, Expenses, Pending)
+7. **Add Task**: Click "New Task", fill form, submit - verify it appears in list
+8. **Add Transaction**: Click "Add Transaction", fill form (type, category, amount, description) - verify it appears and dashboard updates
+9. **Complete Task**: Click checkbox on a task - verify it toggles and persists on refresh
+10. **Add Member**: Go to Team, click "Add Member", fill form - verify card appears
+
+## Transaction Data Model
+```json
+{
+  "id": "string",
+  "type": "income | expense",
+  "category": "sales | subscription | consulting | refund | salary | supplies | software | marketing | other",
+  "amount": "number (always positive)",
+  "description": "string",
+  "reference": "string | null (Invoice #, PO #)",
+  "date": "ISO date string",
+  "status": "completed | pending | cancelled",
+  "assignedTo": "team member id | null",
+  "client": { "name": "string", "email": "string | null" } | null,
+  "tags": ["string"],
+  "createdAt": "ISO timestamp",
+  "updatedAt": "ISO timestamp"
+}
+```
+
+## Data Files
+All data is stored as JSON in `/data`. Files can be directly edited when server is stopped.
+- Changes persist automatically via API
+- Backup by copying the `/data` folder
+
+## Tech Stack
+- **Backend**: Express.js, Node.js
+- **Frontend**: jQuery, Chart.js, vanilla CSS
+- **Database**: JSON files (no external DB required)
+- **Font**: Nunito (Google Fonts CDN)
+
+## Notes
+- Port configurable via `PORT` env variable
+- CORS enabled for all origins
+- Static files served from `/src/public`
+- Activity logging automatic on task/member changes
+- Dashboard revenue is calculated dynamically from transactions data
+
