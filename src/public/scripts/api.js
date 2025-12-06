@@ -1,0 +1,178 @@
+/**
+ * HamsterHub API Service
+ * Wrapper functions for all API calls
+ */
+const API = {
+    baseUrl: '/api',
+
+    // ========================================
+    // Helper Methods
+    // ========================================
+    async request(endpoint, options = {}) {
+        const url = `${this.baseUrl}${endpoint}`;
+        const config = {
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            ...options,
+        };
+
+        if (options.body && typeof options.body === 'object') {
+            config.body = JSON.stringify(options.body);
+        }
+
+        try {
+            const response = await fetch(url, config);
+            const data = await response.json();
+            
+            if (!response.ok) {
+                throw new Error(data.error || 'API request failed');
+            }
+            
+            return data;
+        } catch (error) {
+            console.error(`API Error [${endpoint}]:`, error);
+            throw error;
+        }
+    },
+
+    // ========================================
+    // Team API
+    // ========================================
+    team: {
+        async getAll() {
+            return API.request('/team');
+        },
+
+        async getById(id) {
+            return API.request(`/team/${id}`);
+        },
+
+        async create(member) {
+            return API.request('/team', {
+                method: 'POST',
+                body: member,
+            });
+        },
+
+        async update(id, updates) {
+            return API.request(`/team/${id}`, {
+                method: 'PUT',
+                body: updates,
+            });
+        },
+
+        async delete(id) {
+            return API.request(`/team/${id}`, {
+                method: 'DELETE',
+            });
+        },
+    },
+
+    // ========================================
+    // Tasks API
+    // ========================================
+    tasks: {
+        async getAll(filters = {}) {
+            const params = new URLSearchParams(filters).toString();
+            const endpoint = params ? `/tasks?${params}` : '/tasks';
+            return API.request(endpoint);
+        },
+
+        async getById(id) {
+            return API.request(`/tasks/${id}`);
+        },
+
+        async getStats() {
+            return API.request('/tasks/stats');
+        },
+
+        async create(task) {
+            return API.request('/tasks', {
+                method: 'POST',
+                body: task,
+            });
+        },
+
+        async update(id, updates) {
+            return API.request(`/tasks/${id}`, {
+                method: 'PUT',
+                body: updates,
+            });
+        },
+
+        async delete(id) {
+            return API.request(`/tasks/${id}`, {
+                method: 'DELETE',
+            });
+        },
+
+        async toggleComplete(id, currentStatus) {
+            const newStatus = currentStatus === 'done' ? 'todo' : 'done';
+            return API.request(`/tasks/${id}`, {
+                method: 'PUT',
+                body: { status: newStatus },
+            });
+        },
+    },
+
+    // ========================================
+    // Activities API
+    // ========================================
+    activities: {
+        async getRecent(limit = 10) {
+            return API.request(`/activities?limit=${limit}`);
+        },
+
+        async log(activity) {
+            return API.request('/activities', {
+                method: 'POST',
+                body: activity,
+            });
+        },
+    },
+
+    // ========================================
+    // Stats API
+    // ========================================
+    stats: {
+        async getDashboard() {
+            return API.request('/stats');
+        },
+
+        async getCharts() {
+            return API.request('/stats/charts');
+        },
+
+        async getProgress() {
+            return API.request('/stats/progress');
+        },
+    },
+
+    // ========================================
+    // User API
+    // ========================================
+    user: {
+        async get() {
+            return API.request('/user');
+        },
+
+        async update(updates) {
+            return API.request('/user', {
+                method: 'PUT',
+                body: updates,
+            });
+        },
+
+        async updatePreferences(preferences) {
+            return API.request('/user/preferences', {
+                method: 'PUT',
+                body: preferences,
+            });
+        },
+    },
+};
+
+// Make API available globally
+window.HamsterAPI = API;
+

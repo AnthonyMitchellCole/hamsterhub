@@ -1,0 +1,79 @@
+{
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Complete Q4 Financial Report",
+      "dueDate": "2025-12-15",
+      "assignedTo": "7",
+      "priority": "high",
+      "status": "todo",
+      "createdAt": "2025-12-01T10:00:00Z"
+    },
+    {
+      "id": "2",
+      "title": "Fix critical bug in payment system",
+      "dueDate": "2025-12-10",
+      "assignedTo": "2",
+      "priority": "high",
+      "status": "todo",
+      "createdAt": "2025-12-02T09:00:00Z"
+    },
+    {
+      "id": "3",
+      "title": "Design new landing page mockups",
+      "dueDate": "2025-12-18",
+      "assignedTo": "3",
+      "priority": "medium",
+      "status": "todo",
+      "createdAt": "2025-12-03T14:00:00Z"
+    },
+    {
+      "id": "4",
+      "title": "Prepare marketing campaign for January",
+      "dueDate": "2025-12-20",
+      "assignedTo": "4",
+      "priority": "medium",
+      "status": "todo",
+      "createdAt": "2025-12-01T11:00:00Z"
+    },
+    {
+      "id": "5",
+      "title": "Update employee handbook",
+      "dueDate": "2025-12-28",
+      "assignedTo": "1",
+      "priority": "low",
+      "status": "todo",
+      "createdAt": "2025-12-02T16:00:00Z"
+    },
+    {
+      "id": "6",
+      "title": "Organize team building event",
+      "dueDate": "2026-01-05",
+      "assignedTo": "6",
+      "priority": "low",
+      "status": "todo",
+      "createdAt": "2025-12-03T10:00:00Z"
+    },
+    {
+      "id": "7",
+      "title": "Complete server migration",
+      "dueDate": "2025-12-05",
+      "assignedTo": "2",
+      "priority": "low",
+      "status": "done",
+      "completedAt": "2025-12-05T15:30:00Z",
+      "createdAt": "2025-11-28T09:00:00Z"
+    },
+    {
+      "id": "8",
+      "title": "Review and approve new vendor contracts",
+      "dueDate": "2025-12-04",
+      "assignedTo": "7",
+      "priority": "medium",
+      "status": "done",
+      "completedAt": "2025-12-04T14:00:00Z",
+      "createdAt": "2025-11-30T10:00:00Z"
+    }
+  ]
+}
+

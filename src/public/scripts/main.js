@@ -1,10 +1,472 @@
 $(document).ready(function() {
     // ========================================
+    // App State
+    // ========================================
+    let teamMembers = [];
+    let tasks = [];
+    let currentUser = null;
+    let weeklyChart = null;
+    let taskChart = null;
+
+    // ========================================
     // Loading Screen
     // ========================================
-    setTimeout(function() {
-        $('#loadingOverlay').addClass('hidden');
-    }, 1500);
+    async function initializeApp() {
+        try {
+            // Load all initial data
+            await Promise.all([
+                loadDashboard(),
+                loadTeam(),
+                loadTasks(),
+                loadUser()
+            ]);
+            
+            // Hide loading after data is loaded
+            setTimeout(function() {
+                $('#loadingOverlay').addClass('hidden');
+            }, 800);
+        } catch (error) {
+            console.error('Failed to initialize app:', error);
+            $('#loadingOverlay').addClass('hidden');
+        }
+    }
+
+    // Start initialization
+    initializeApp();
+
+    // ========================================
+    // Dashboard Functions
+    // ========================================
+    async function loadDashboard() {
+        try {
+            const [stats, chartData, activities] = await Promise.all([
+                HamsterAPI.stats.getDashboard(),
+                HamsterAPI.stats.getCharts(),
+                HamsterAPI.activities.getRecent(4)
+            ]);
+            
+            renderStats(stats);
+            renderCharts(chartData);
+            renderActivities(activities);
+        } catch (error) {
+            console.error('Failed to load dashboard:', error);
+        }
+    }
+
+    function renderStats(stats) {
+        // Update stat cards
+        const $statCards = $('.stat-card');
+        
+        // Total Revenue
+        $statCards.eq(0).find('.stat-value').text('$' + stats.totalRevenue.toLocaleString());
+        $statCards.eq(0).find('.stat-change')
+            .removeClass('positive negative')
+            .addClass(stats.revenueChange >= 0 ? 'positive' : 'negative')
+            .text((stats.revenueChange >= 0 ? '↑' : '↓') + ' ' + Math.abs(stats.revenueChange) + '% from last month');
+        
+        // Active Tasks
+        $statCards.eq(1).find('.stat-value').text(stats.activeTasks);
+        $statCards.eq(1).find('.stat-change')
+            .removeClass('positive negative')
+            .addClass(stats.taskChange >= 0 ? 'negative' : 'positive')
+            .text((stats.taskChange >= 0 ? '↓' : '↑') + ' ' + Math.abs(stats.taskChange) + ' from yesterday');
+        
+        // Team Members
+        $statCards.eq(2).find('.stat-value').text(stats.teamMembers);
+        $statCards.eq(2).find('.stat-change')
+            .addClass('positive')
+            .text('↑ ' + stats.newMembersThisWeek + ' new this week');
+        
+        // Active Projects
+        $statCards.eq(3).find('.stat-value').text(stats.activeProjects);
+        $statCards.eq(3).find('.stat-change')
+            .addClass('positive')
+            .text('↑ ' + stats.projectsCompleted + ' completed');
+    }
+
+    function renderCharts(chartData) {
+        // Destroy existing charts if they exist
+        if (weeklyChart) weeklyChart.destroy();
+        if (taskChart) taskChart.destroy();
+
+        // Weekly Progress Chart
+        const weeklyCtx = document.getElementById('weeklyChart');
+        if (weeklyCtx) {
+            weeklyChart = new Chart(weeklyCtx, {
+                type: 'line',
+                data: {
+                    labels: chartData.weekly.labels,
+                    datasets: [{
+                        label: 'Tasks Completed',
+                        data: chartData.weekly.tasksCompleted,
+                        borderColor: 'hsl(30, 90%, 55%)',
+                        backgroundColor: 'hsla(30, 90%, 55%, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: 'hsl(30, 90%, 55%)',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    }, {
+                        label: 'Tasks Added',
+                        data: chartData.weekly.tasksAdded,
+                        borderColor: 'hsl(0, 90%, 75%)',
+                        backgroundColor: 'hsla(0, 90%, 75%, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: 'hsl(0, 90%, 75%)',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 20,
+                                font: { family: 'Nunito', size: 12 }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                            ticks: { font: { family: 'Nunito' } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { family: 'Nunito' } }
+                        }
+                    },
+                    interaction: { intersect: false, mode: 'index' }
+                }
+            });
+        }
+
+        // Task Distribution Doughnut
+        const taskCtx = document.getElementById('taskChart');
+        if (taskCtx) {
+            taskChart = new Chart(taskCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: chartData.taskDistribution.labels,
+                    datasets: [{
+                        data: chartData.taskDistribution.data,
+                        backgroundColor: chartData.taskDistribution.colors,
+                        borderColor: '#fff',
+                        borderWidth: 3,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    cutout: '65%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 20,
+                                font: { family: 'Nunito', size: 12 }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    function renderActivities(activities) {
+        const $list = $('.activity-list');
+        $list.empty();
+
+        const iconMap = {
+            task_completed: { icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>', bg: 'var(--cream)', color: 'var(--primary)' },
+            task_added: { icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill: var(--accent);"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>', bg: 'var(--accent-light)', color: 'var(--accent)' },
+            member_joined: { icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill: hsl(220, 70%, 45%);"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>', bg: 'hsl(220, 70%, 92%)', color: 'hsl(220, 70%, 45%)' },
+            report_generated: { icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill: hsl(150, 70%, 35%);"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>', bg: 'hsl(150, 70%, 90%)', color: 'hsl(150, 70%, 35%)' }
+        };
+
+        activities.forEach(activity => {
+            const config = iconMap[activity.type] || iconMap.task_completed;
+            const timeAgo = getTimeAgo(activity.timestamp);
+            const actorText = activity.actorName ? `<strong>${activity.actorName}</strong> ` : '';
+            
+            const html = `
+                <li class="activity-item">
+                    <div class="activity-icon" style="background: ${config.bg};">
+                        ${config.icon}
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-text">${actorText}${activity.description}</div>
+                        <div class="activity-time">${timeAgo}</div>
+                    </div>
+                </li>
+            `;
+            $list.append(html);
+        });
+    }
+
+    function getTimeAgo(timestamp) {
+        const now = new Date();
+        const then = new Date(timestamp);
+        const diffMs = now - then;
+        const diffMins = Math.floor(diffMs / 60000);
+        const diffHours = Math.floor(diffMs / 3600000);
+        const diffDays = Math.floor(diffMs / 86400000);
+
+        if (diffMins < 1) return 'Just now';
+        if (diffMins < 60) return `${diffMins} minute${diffMins > 1 ? 's' : ''} ago`;
+        if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? 's' : ''} ago`;
+        return `${diffDays} day${diffDays > 1 ? 's' : ''} ago`;
+    }
+
+    // ========================================
+    // Team Functions
+    // ========================================
+    async function loadTeam() {
+        try {
+            teamMembers = await HamsterAPI.team.getAll();
+            renderTeam();
+        } catch (error) {
+            console.error('Failed to load team:', error);
+        }
+    }
+
+    function renderTeam() {
+        const $grid = $('.team-grid');
+        $grid.empty();
+
+        teamMembers.forEach(member => {
+            const initial = member.name.charAt(0).toUpperCase();
+            const skillsHtml = member.skills.map((skill, index) => {
+                const colors = ['var(--primary)', 'var(--accent)', 'hsl(150, 70%, 45%)', 'hsl(220, 70%, 55%)'];
+                const color = colors[index % colors.length];
+                return `
+                    <div class="skill-bar">
+                        <div class="skill-label"><span>${skill.name}</span><span>${skill.level}%</span></div>
+                        <div class="skill-track"><div class="skill-progress" style="width: ${skill.level}%; background: ${color};"></div></div>
+                    </div>
+                `;
+            }).join('');
+
+            const statusClass = member.status;
+            const statusText = member.status.charAt(0).toUpperCase() + member.status.slice(1);
+
+            const html = `
+                <div class="team-card" data-id="${member.id}">
+                    <div class="team-avatar" style="background: linear-gradient(135deg, ${member.avatarColor}, ${adjustHsl(member.avatarColor, 15)});">${initial}</div>
+                    <h4 class="team-name">${member.name}</h4>
+                    <p class="team-role">${member.role}</p>
+                    <span class="team-status ${statusClass}"><span class="status-dot"></span> ${statusText}</span>
+                    <div class="team-skills">${skillsHtml}</div>
+                </div>
+            `;
+            $grid.append(html);
+        });
+
+        // Animate skill bars
+        setTimeout(animateSkillBars, 100);
+    }
+
+    function adjustHsl(hsl, amount) {
+        // Simple HSL lightness adjustment
+        const match = hsl.match(/hsl\((\d+),\s*(\d+)%,\s*(\d+)%\)/);
+        if (match) {
+            const h = parseInt(match[1]);
+            const s = parseInt(match[2]);
+            const l = Math.min(100, parseInt(match[3]) + amount);
+            return `hsl(${h}, ${s}%, ${l}%)`;
+        }
+        return hsl;
+    }
+
+    function animateSkillBars() {
+        $('.skill-progress').each(function() {
+            const width = $(this).css('width');
+            $(this).css('width', '0').animate({ width: width }, 800);
+        });
+    }
+
+    // ========================================
+    // Tasks Functions
+    // ========================================
+    async function loadTasks() {
+        try {
+            tasks = await HamsterAPI.tasks.getAll();
+            renderTasks();
+            await updateProgressBar();
+        } catch (error) {
+            console.error('Failed to load tasks:', error);
+        }
+    }
+
+    function renderTasks(filter = 'all') {
+        const $list = $('.task-list');
+        $list.empty();
+
+        let filteredTasks = [...tasks];
+
+        // Apply filter
+        if (filter === 'done') {
+            filteredTasks = filteredTasks.filter(t => t.status === 'done');
+        } else if (filter === 'todo') {
+            filteredTasks = filteredTasks.filter(t => t.status === 'todo');
+        } else if (filter === 'progress') {
+            filteredTasks = filteredTasks.filter(t => t.status === 'in_progress');
+        }
+
+        // Sort: incomplete first, then by priority, then by due date
+        const priorityOrder = { high: 0, medium: 1, low: 2 };
+        filteredTasks.sort((a, b) => {
+            if (a.status === 'done' && b.status !== 'done') return 1;
+            if (a.status !== 'done' && b.status === 'done') return -1;
+            if (priorityOrder[a.priority] !== priorityOrder[b.priority]) {
+                return priorityOrder[a.priority] - priorityOrder[b.priority];
+            }
+            return new Date(a.dueDate) - new Date(b.dueDate);
+        });
+
+        filteredTasks.forEach(task => {
+            const isCompleted = task.status === 'done';
+            const assignee = teamMembers.find(m => m.id === task.assignedTo);
+            const assigneeName = assignee ? assignee.name.split(' ')[0] : 'Unassigned';
+            
+            const dueDateText = isCompleted && task.completedAt 
+                ? `Completed ${formatDate(task.completedAt)}`
+                : `Due ${formatDate(task.dueDate)}`;
+
+            const priorityBadge = isCompleted ? 'Done' : task.priority.charAt(0).toUpperCase() + task.priority.slice(1);
+
+            const html = `
+                <div class="task-card ${isCompleted ? 'completed' : ''} priority-${task.priority}" data-id="${task.id}">
+                    <div class="task-checkbox ${isCompleted ? 'checked' : ''}"></div>
+                    <div class="task-info">
+                        <div class="task-title">${task.title}</div>
+                        <div class="task-meta">
+                            <span class="task-due">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm-8 4H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/></svg>
+                                ${dueDateText}
+                            </span>
+                            <span>Assigned to: ${assigneeName}</span>
+                        </div>
+                    </div>
+                    <span class="priority-badge ${isCompleted ? 'low' : task.priority}">${priorityBadge}</span>
+                </div>
+            `;
+            $list.append(html);
+        });
+
+        // Re-attach click handlers
+        attachTaskHandlers();
+    }
+
+    function formatDate(dateString) {
+        if (!dateString) return 'No date';
+        const date = new Date(dateString);
+        const options = { month: 'short', day: 'numeric' };
+        return date.toLocaleDateString('en-US', options);
+    }
+
+    async function updateProgressBar() {
+        try {
+            const stats = await HamsterAPI.stats.getProgress();
+            
+            $('.progress-stat').eq(0).find('span').eq(0).text(stats.percentComplete + '%');
+            $('.progress-stat').eq(1).find('span').eq(0).text(stats.done);
+            $('.progress-stat').eq(1).find('span').eq(1).text(' of ' + stats.total + ' tasks done');
+            $('.main-progress-fill').css('width', stats.percentComplete + '%');
+        } catch (error) {
+            console.error('Failed to update progress bar:', error);
+        }
+    }
+
+    function attachTaskHandlers() {
+        $('.task-checkbox').off('click').on('click', async function() {
+            const $card = $(this).closest('.task-card');
+            const taskId = $card.data('id');
+            const task = tasks.find(t => t.id === taskId || t.id === String(taskId));
+            
+            if (!task) return;
+
+            try {
+                const updated = await HamsterAPI.tasks.toggleComplete(taskId, task.status);
+                
+                // Log activity
+                const actorName = currentUser ? currentUser.firstName : 'Someone';
+                if (updated.status === 'done') {
+                    await HamsterAPI.activities.log({
+                        type: 'task_completed',
+                        actor: currentUser?.id,
+                        actorName: actorName,
+                        description: `completed "${task.title}"`
+                    });
+                }
+
+                // Update local state and re-render
+                task.status = updated.status;
+                task.completedAt = updated.completedAt;
+                
+                $(this).toggleClass('checked');
+                $card.toggleClass('completed');
+                
+                // Update progress bar
+                await updateProgressBar();
+                
+                // Refresh dashboard stats
+                loadDashboard();
+            } catch (error) {
+                console.error('Failed to toggle task:', error);
+            }
+        });
+    }
+
+    // ========================================
+    // User/Settings Functions
+    // ========================================
+    async function loadUser() {
+        try {
+            currentUser = await HamsterAPI.user.get();
+            renderUserSettings();
+            updateUserUI();
+        } catch (error) {
+            console.error('Failed to load user:', error);
+        }
+    }
+
+    function renderUserSettings() {
+        if (!currentUser) return;
+
+        // Update profile header
+        $('.profile-avatar').text(currentUser.avatar);
+        $('.profile-info h2').text(`${currentUser.firstName} ${currentUser.lastName}`);
+        $('.profile-info p').text(`${currentUser.role} @ HamsterHub`);
+
+        // Update form fields
+        $('input[value="Jamie"]').val(currentUser.firstName);
+        $('input[value="Doe"]').val(currentUser.lastName);
+        $('input[value="jamie.doe@hamsterhub.com"]').val(currentUser.email);
+
+        // Update toggle switches
+        $('#darkModeToggle').toggleClass('active', currentUser.preferences.darkMode);
+        $('.toggle-control').eq(1).toggleClass('active', currentUser.preferences.emailNotifications);
+        $('.toggle-control').eq(2).toggleClass('active', currentUser.preferences.desktopNotifications);
+        $('.toggle-control').eq(3).toggleClass('active', currentUser.preferences.soundEffects);
+    }
+
+    function updateUserUI() {
+        if (!currentUser) return;
+        $('.user-avatar').text(currentUser.avatar);
+    }
 
     // ========================================
     // Sidebar Toggle
@@ -12,7 +474,6 @@ $(document).ready(function() {
     const $sidebar = $('#sidebar');
     const $sidebarToggle = $('#sidebarToggle');
     
-    // Check localStorage for sidebar state
     if (localStorage.getItem('sidebarCollapsed') === 'true') {
         $sidebar.addClass('collapsed');
     }
@@ -39,32 +500,30 @@ $(document).ready(function() {
     $navItems.on('click', function() {
         const page = $(this).data('page');
         
-        // Show loading briefly for page transitions
         $('#loadingOverlay').removeClass('hidden');
         
-        setTimeout(function() {
-            // Update nav active state
+        setTimeout(async () => {
             $navItems.removeClass('active');
             $(this).addClass('active');
             
-            // Update page
             $pages.removeClass('active');
             $('#page-' + page).addClass('active');
             
-            // Update title
             $pageTitle.text(pageTitles[page]);
             
-            // Hide loading
+            // Reload data for the page
+            if (page === 'dashboard') {
+                await loadDashboard();
+            } else if (page === 'team') {
+                await loadTeam();
+            } else if (page === 'tasks') {
+                await loadTasks();
+            } else if (page === 'settings') {
+                await loadUser();
+            }
+            
             $('#loadingOverlay').addClass('hidden');
-        }.bind(this), 400);
-    });
-
-    // ========================================
-    // Task Checkboxes
-    // ========================================
-    $('.task-checkbox').on('click', function() {
-        $(this).toggleClass('checked');
-        $(this).closest('.task-card').toggleClass('completed');
+        }, 300);
     });
 
     // ========================================
@@ -75,34 +534,62 @@ $(document).ready(function() {
         $(this).addClass('active');
         
         const filter = $(this).data('filter');
-        const $tasks = $('.task-card');
+        renderTasks(filter);
+    });
+
+    // ========================================
+    // Toggle Switches (Settings)
+    // ========================================
+    $('.toggle-control').on('click', async function() {
+        $(this).toggleClass('active');
         
-        if (filter === 'all') {
-            $tasks.show();
-        } else if (filter === 'done') {
-            $tasks.hide();
-            $('.task-card.completed').show();
-        } else if (filter === 'todo') {
-            $tasks.show();
-            $('.task-card.completed').hide();
-        } else if (filter === 'progress') {
-            $tasks.hide();
-            $('.task-card:not(.completed)').show();
+        const index = $('.toggle-control').index(this);
+        const isActive = $(this).hasClass('active');
+        
+        const prefMap = {
+            0: 'darkMode',
+            1: 'emailNotifications',
+            2: 'desktopNotifications',
+            3: 'soundEffects'
+        };
+        
+        const prefKey = prefMap[index];
+        if (prefKey && currentUser) {
+            try {
+                await HamsterAPI.user.updatePreferences({ [prefKey]: isActive });
+                currentUser.preferences[prefKey] = isActive;
+            } catch (error) {
+                console.error('Failed to update preference:', error);
+                $(this).toggleClass('active'); // Revert on error
+            }
         }
     });
 
     // ========================================
-    // Toggle Switches
+    // Save Profile Button
     // ========================================
-    $('.toggle-control').on('click', function() {
-        $(this).toggleClass('active');
+    $('#page-settings .btn-primary').on('click', async function() {
+        const firstName = $('#page-settings input').eq(0).val();
+        const lastName = $('#page-settings input').eq(1).val();
+        const email = $('#page-settings input').eq(2).val();
+        
+        try {
+            const updated = await HamsterAPI.user.update({ firstName, lastName, email });
+            currentUser = updated;
+            updateUserUI();
+            alert('Profile saved successfully!');
+        } catch (error) {
+            console.error('Failed to save profile:', error);
+            alert('Failed to save profile. Please try again.');
+        }
     });
 
     // ========================================
-    // Modal Handling
+    // Add Member Modal
     // ========================================
     $('#addMemberBtn').on('click', function() {
         $('#addMemberModal').addClass('active');
+        $('#addMemberModal input').val(''); // Clear inputs
     });
 
     $('#closeModal, #cancelModal').on('click', function() {
@@ -115,6 +602,140 @@ $(document).ready(function() {
         }
     });
 
+    // Add Member Submit
+    $('#addMemberModal .btn-primary').on('click', async function() {
+        const name = $('#addMemberModal input').eq(0).val().trim();
+        const role = $('#addMemberModal input').eq(1).val().trim();
+        const email = $('#addMemberModal input').eq(2).val().trim();
+        
+        if (!name || !role) {
+            alert('Please enter name and role');
+            return;
+        }
+        
+        try {
+            const newMember = await HamsterAPI.team.create({
+                name,
+                role,
+                email,
+                status: 'online',
+                skills: [
+                    { name: 'Getting Started', level: 50 },
+                    { name: 'Enthusiasm', level: 100 }
+                ]
+            });
+            
+            // Log activity
+            await HamsterAPI.activities.log({
+                type: 'member_joined',
+                actor: newMember.id,
+                actorName: name.split(' ')[0],
+                description: 'joined the team'
+            });
+            
+            teamMembers.push(newMember);
+            renderTeam();
+            
+            $('#addMemberModal').removeClass('active');
+            
+            // Refresh dashboard
+            loadDashboard();
+        } catch (error) {
+            console.error('Failed to add member:', error);
+            alert('Failed to add team member. Please try again.');
+        }
+    });
+
+    // ========================================
+    // Add Task Modal
+    // ========================================
+    $('#addTaskBtn, .tasks-header .btn-primary').on('click', function() {
+        // Populate assignee dropdown
+        const $assignee = $('#taskAssignee');
+        $assignee.empty().append('<option value="">Select team member...</option>');
+        teamMembers.forEach(member => {
+            $assignee.append(`<option value="${member.id}">${member.name}</option>`);
+        });
+        
+        $('#addTaskModal').addClass('active');
+        $('#taskTitle').val('');
+        $('#taskDueDate').val('');
+        $('#taskPriority').val('medium');
+    });
+
+    $('#closeTaskModal, #cancelTaskModal').on('click', function() {
+        $('#addTaskModal').removeClass('active');
+    });
+
+    $('#addTaskModal').on('click', function(e) {
+        if ($(e.target).is('#addTaskModal')) {
+            $(this).removeClass('active');
+        }
+    });
+
+    // Add Task Submit
+    $('#addTaskModal .btn-primary').on('click', async function() {
+        const title = $('#taskTitle').val().trim();
+        const dueDate = $('#taskDueDate').val();
+        const assignedTo = $('#taskAssignee').val();
+        const priority = $('#taskPriority').val();
+        
+        if (!title) {
+            alert('Please enter a task title');
+            return;
+        }
+        
+        try {
+            const newTask = await HamsterAPI.tasks.create({
+                title,
+                dueDate: dueDate || null,
+                assignedTo: assignedTo || null,
+                priority,
+                status: 'todo'
+            });
+            
+            // Log activity
+            const actorName = currentUser ? currentUser.firstName : 'Someone';
+            await HamsterAPI.activities.log({
+                type: 'task_added',
+                actor: currentUser?.id,
+                actorName: actorName,
+                description: `added a new task "${title}"`
+            });
+            
+            tasks.push(newTask);
+            renderTasks($('.filter-tab.active').data('filter') || 'all');
+            await updateProgressBar();
+            
+            $('#addTaskModal').removeClass('active');
+            
+            // Refresh dashboard
+            loadDashboard();
+        } catch (error) {
+            console.error('Failed to add task:', error);
+            alert('Failed to add task. Please try again.');
+        }
+    });
+
+    // ========================================
+    // Quick Actions (Dashboard)
+    // ========================================
+    $('.quick-actions .btn-primary').on('click', function() {
+        // Navigate to tasks and open modal
+        $('[data-page="tasks"]').click();
+        setTimeout(() => {
+            $('#addTaskModal').addClass('active');
+        }, 400);
+    });
+
+    $('.quick-actions .btn-secondary').on('click', function() {
+        // Navigate to team and open modal
+        $('[data-page="team"]').click();
+        setTimeout(() => {
+            $('#addMemberModal').addClass('active');
+        }, 400);
+    });
+
     // ========================================
     // Settings Navigation
     // ========================================
@@ -122,149 +743,4 @@ $(document).ready(function() {
         $('.settings-nav-item').removeClass('active');
         $(this).addClass('active');
     });
-
-    // ========================================
-    // Chart.js - Weekly Progress Chart
-    // ========================================
-    const weeklyCtx = document.getElementById('weeklyChart');
-    if (weeklyCtx) {
-        new Chart(weeklyCtx, {
-            type: 'line',
-            data: {
-                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-                datasets: [{
-                    label: 'Tasks Completed',
-                    data: [12, 19, 15, 25, 22, 18, 30],
-                    borderColor: 'hsl(30, 90%, 55%)',
-                    backgroundColor: 'hsla(30, 90%, 55%, 0.1)',
-                    tension: 0.4,
-                    fill: true,
-                    pointBackgroundColor: 'hsl(30, 90%, 55%)',
-                    pointBorderColor: '#fff',
-                    pointBorderWidth: 2,
-                    pointRadius: 5,
-                    pointHoverRadius: 7
-                }, {
-                    label: 'Tasks Added',
-                    data: [8, 15, 12, 18, 14, 10, 20],
-                    borderColor: 'hsl(0, 90%, 75%)',
-                    backgroundColor: 'hsla(0, 90%, 75%, 0.1)',
-                    tension: 0.4,
-                    fill: true,
-                    pointBackgroundColor: 'hsl(0, 90%, 75%)',
-                    pointBorderColor: '#fff',
-                    pointBorderWidth: 2,
-                    pointRadius: 5,
-                    pointHoverRadius: 7
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: true,
-                plugins: {
-                    legend: {
-                        position: 'top',
-                        labels: {
-                            usePointStyle: true,
-                            padding: 20,
-                            font: {
-                                family: 'Nunito',
-                                size: 12
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        grid: {
-                            color: 'rgba(0, 0, 0, 0.05)'
-                        },
-                        ticks: {
-                            font: {
-                                family: 'Nunito'
-                            }
-                        }
-                    },
-                    x: {
-                        grid: {
-                            display: false
-                        },
-                        ticks: {
-                            font: {
-                                family: 'Nunito'
-                            }
-                        }
-                    }
-                },
-                interaction: {
-                    intersect: false,
-                    mode: 'index'
-                }
-            }
-        });
-    }
-
-    // ========================================
-    // Chart.js - Task Distribution Doughnut
-    // ========================================
-    const taskCtx = document.getElementById('taskChart');
-    if (taskCtx) {
-        new Chart(taskCtx, {
-            type: 'doughnut',
-            data: {
-                labels: ['Completed', 'In Progress', 'Pending', 'Overdue'],
-                datasets: [{
-                    data: [45, 25, 20, 10],
-                    backgroundColor: [
-                        'hsl(150, 70%, 45%)',
-                        'hsl(30, 90%, 55%)',
-                        'hsl(220, 70%, 55%)',
-                        'hsl(0, 90%, 65%)'
-                    ],
-                    borderColor: '#fff',
-                    borderWidth: 3,
-                    hoverOffset: 10
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: true,
-                cutout: '65%',
-                plugins: {
-                    legend: {
-                        position: 'bottom',
-                        labels: {
-                            usePointStyle: true,
-                            padding: 20,
-                            font: {
-                                family: 'Nunito',
-                                size: 12
-                            }
-                        }
-                    }
-                }
-            }
-        });
-    }
-
-    // ========================================
-    // Animate skill bars on Team page view
-    // ========================================
-    function animateSkillBars() {
-        $('.skill-progress').each(function() {
-            const width = $(this).css('width');
-            $(this).css('width', '0').animate({ width: width }, 800);
-        });
-    }
-
-    // Trigger on team page load
-    $('[data-page="team"]').on('click', function() {
-        setTimeout(animateSkillBars, 500);
-    });
-
-    // Initial animation if team page is active
-    if ($('#page-team').hasClass('active')) {
-        animateSkillBars();
-    }
 });

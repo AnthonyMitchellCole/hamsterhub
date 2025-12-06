@@ -1,0 +1,101 @@
+{
+  "members": [
+    {
+      "id": "1",
+      "name": "Whiskers McFluff",
+      "role": "Project Manager",
+      "status": "online",
+      "email": "whiskers@hamsterhub.com",
+      "avatarColor": "hsl(30, 90%, 55%)",
+      "skills": [
+        { "name": "Leadership", "level": 95 },
+        { "name": "Organization", "level": 90 }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Nutkin Acorn",
+      "role": "Senior Developer",
+      "status": "busy",
+      "email": "nutkin@hamsterhub.com",
+      "avatarColor": "hsl(0, 90%, 65%)",
+      "skills": [
+        { "name": "Coding", "level": 98 },
+        { "name": "Problem Solving", "level": 92 }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Hazel Paws",
+      "role": "UX Designer",
+      "status": "online",
+      "email": "hazel@hamsterhub.com",
+      "avatarColor": "hsl(150, 70%, 45%)",
+      "skills": [
+        { "name": "Design", "level": 96 },
+        { "name": "Creativity", "level": 94 }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Chester Cheeks",
+      "role": "Marketing Lead",
+      "status": "offline",
+      "email": "chester@hamsterhub.com",
+      "avatarColor": "hsl(220, 70%, 55%)",
+      "skills": [
+        { "name": "Marketing", "level": 88 },
+        { "name": "Communication", "level": 91 }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Peanut Nibbles",
+      "role": "Data Analyst",
+      "status": "online",
+      "email": "peanut@hamsterhub.com",
+      "avatarColor": "hsl(280, 70%, 55%)",
+      "skills": [
+        { "name": "Analytics", "level": 97 },
+        { "name": "Excel Mastery", "level": 99 }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Squeaky Wheel",
+      "role": "Support Specialist",
+      "status": "busy",
+      "email": "squeaky@hamsterhub.com",
+      "avatarColor": "hsl(45, 90%, 50%)",
+      "skills": [
+        { "name": "Customer Service", "level": 94 },
+        { "name": "Patience", "level": 100 }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Butterscotch Bean",
+      "role": "Finance Manager",
+      "status": "online",
+      "email": "butterscotch@hamsterhub.com",
+      "avatarColor": "hsl(180, 60%, 45%)",
+      "skills": [
+        { "name": "Accounting", "level": 96 },
+        { "name": "Budgeting", "level": 93 }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Toffee Tumbles",
+      "role": "QA Engineer",
+      "status": "online",
+      "email": "toffee@hamsterhub.com",
+      "avatarColor": "hsl(330, 70%, 55%)",
+      "skills": [
+        { "name": "Testing", "level": 95 },
+        { "name": "Attention to Detail", "level": 98 }
+      ]
+    }
+  ]
+}
+

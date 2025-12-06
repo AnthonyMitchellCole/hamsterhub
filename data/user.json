@@ -1,0 +1,14 @@
+{
+  "id": "admin",
+  "firstName": "Jamie",
+  "lastName": "Doe",
+  "email": "jamie.doe@hamsterhub.com",
+  "role": "Administrator",
+  "avatar": "JD",
+  "preferences": {
+    "darkMode": false,
+    "emailNotifications": true,
+    "desktopNotifications": true,
+    "soundEffects": false
+  }
+}

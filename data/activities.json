@@ -1,0 +1,37 @@
+{
+  "activities": [
+    {
+      "id": "1",
+      "type": "task_completed",
+      "actor": "1",
+      "actorName": "Whiskers",
+      "description": "completed \"Inventory Report\"",
+      "timestamp": "2025-12-06T10:58:00Z"
+    },
+    {
+      "id": "2",
+      "type": "task_added",
+      "actor": "2",
+      "actorName": "Nutkin",
+      "description": "added a new task \"Q4 Planning\"",
+      "timestamp": "2025-12-06T10:45:00Z"
+    },
+    {
+      "id": "3",
+      "type": "member_joined",
+      "actor": "3",
+      "actorName": "Hazel",
+      "description": "joined the team",
+      "timestamp": "2025-12-06T09:00:00Z"
+    },
+    {
+      "id": "4",
+      "type": "report_generated",
+      "actor": null,
+      "actorName": null,
+      "description": "Monthly report generated successfully",
+      "timestamp": "2025-12-06T07:00:00Z"
+    }
+  ]
+}
+

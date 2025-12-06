@@ -1,0 +1,30 @@
+{
+  "stats": {
+    "totalRevenue": 48250,
+    "revenueChange": 12,
+    "activeProjects": 12,
+    "projectsCompleted": 4
+  },
+  "chartData": {
+    "weekly": {
+      "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      "tasksCompleted": [12, 19, 15, 25, 22, 18, 30],
+      "tasksAdded": [8, 15, 12, 18, 14, 10, 20]
+    },
+    "taskDistribution": {
+      "labels": ["Completed", "In Progress", "Pending", "Overdue"],
+      "data": [45, 25, 20, 10],
+      "colors": [
+        "hsl(150, 70%, 45%)",
+        "hsl(30, 90%, 55%)",
+        "hsl(220, 70%, 55%)",
+        "hsl(0, 90%, 65%)"
+      ]
+    }
+  },
+  "appInfo": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-12-06"
+  }
+}
+
