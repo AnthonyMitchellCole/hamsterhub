@@ -1,10 +1,10 @@
 {
   "id": "admin",
-  "firstName": "Chester",
-  "lastName": "Roderick",
-  "email": "chester.roderick@hamsterhub.com",
+  "firstName": "Ratchet",
+  "lastName": "Rocket",
+  "email": "ratchet.rocket@hamsterhub.com",
   "role": "Administrator",
-  "avatar": "CR",
+  "avatar": "RR",
   "preferences": {
     "darkMode": false,
     "emailNotifications": true,
