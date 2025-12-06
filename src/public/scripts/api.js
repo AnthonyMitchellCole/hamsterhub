@@ -210,6 +210,50 @@ const API = {
             });
         },
     },
+
+    // ========================================
+    // Notifications API
+    // ========================================
+    notifications: {
+        async getAll() {
+            return API.request('/notifications');
+        },
+
+        async getUnreadCount() {
+            return API.request('/notifications/unread-count');
+        },
+
+        async markAsRead(id) {
+            return API.request(`/notifications/${id}/read`, {
+                method: 'PUT',
+            });
+        },
+
+        async markAllAsRead() {
+            return API.request('/notifications/read-all', {
+                method: 'PUT',
+            });
+        },
+
+        async delete(id) {
+            return API.request(`/notifications/${id}`, {
+                method: 'DELETE',
+            });
+        },
+
+        async clearAll() {
+            return API.request('/notifications', {
+                method: 'DELETE',
+            });
+        },
+
+        async create(notification) {
+            return API.request('/notifications', {
+                method: 'POST',
+                body: notification,
+            });
+        },
+    },
 };
 
 // Make API available globally

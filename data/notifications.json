@@ -1,0 +1,49 @@
+{
+  "notifications": [
+    {
+      "id": "notif-1",
+      "type": "task_completed",
+      "title": "Task Completed",
+      "message": "Whiskers finished the Inventory Report ahead of schedule!",
+      "read": false,
+      "link": "tasks",
+      "createdAt": "2025-12-06T10:58:00Z"
+    },
+    {
+      "id": "notif-2",
+      "type": "transaction_added",
+      "title": "New Income Recorded",
+      "message": "Payment of $2,500 received from Acorn Industries",
+      "read": false,
+      "link": "transactions",
+      "createdAt": "2025-12-06T09:30:00Z"
+    },
+    {
+      "id": "notif-3",
+      "type": "member_joined",
+      "title": "Welcome to the Team!",
+      "message": "Hazel has joined HamsterHub as a Marketing Specialist",
+      "read": true,
+      "link": "team",
+      "createdAt": "2025-12-06T09:00:00Z"
+    },
+    {
+      "id": "notif-4",
+      "type": "task_assigned",
+      "title": "New Task Assigned",
+      "message": "Q4 Planning has been assigned to Nutkin",
+      "read": true,
+      "link": "tasks",
+      "createdAt": "2025-12-05T16:45:00Z"
+    },
+    {
+      "id": "notif-5",
+      "type": "system",
+      "title": "Weekly Report Ready",
+      "message": "Your weekly performance summary is now available",
+      "read": true,
+      "link": "dashboard",
+      "createdAt": "2025-12-05T07:00:00Z"
+    }
+  ]
+}
