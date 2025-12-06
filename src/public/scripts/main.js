@@ -302,6 +302,91 @@ $(document).ready(function() {
     }
 
     // ========================================
+    // View Member Modal Functions
+    // ========================================
+    function openMemberModal(memberId) {
+        const member = teamMembers.find(m => m.id === memberId || m.id === String(memberId));
+        if (!member) return;
+
+        // Populate avatar
+        const initial = member.name.charAt(0).toUpperCase();
+        $('#memberModalAvatar')
+            .text(initial)
+            .css('background', `linear-gradient(135deg, ${member.avatarColor}, ${adjustHsl(member.avatarColor, 15)})`);
+
+        // Populate status
+        const statusText = member.status.charAt(0).toUpperCase() + member.status.slice(1);
+        $('#memberModalStatus')
+            .removeClass('online busy offline')
+            .addClass(member.status)
+            .find('.status-text').text(statusText);
+
+        // Populate info
+        $('#memberModalName').text(member.name);
+        $('#memberModalRole').text(member.role);
+        $('#memberModalEmail').text(member.email || 'No email provided');
+
+        // Render skills
+        renderMemberModalSkills(member.skills, member.avatarColor);
+
+        // Show modal
+        $('#viewMemberModal').addClass('active');
+        $('body').css('overflow', 'hidden');
+    }
+
+    function closeMemberModal() {
+        $('#viewMemberModal').removeClass('active');
+        $('body').css('overflow', '');
+    }
+
+    function renderMemberModalSkills(skills, avatarColor) {
+        const $container = $('#memberModalSkills');
+        $container.empty();
+
+        if (!skills || skills.length === 0) {
+            $container.html('<p class="no-skills">No skills listed yet</p>');
+            return;
+        }
+
+        const colors = [avatarColor, 'var(--primary)', 'var(--accent)', 'hsl(150, 70%, 45%)', 'hsl(220, 70%, 55%)'];
+
+        skills.forEach((skill, index) => {
+            const color = colors[index % colors.length];
+            const delay = index * 0.1;
+            
+            const html = `
+                <div class="member-modal-skill" style="animation-delay: ${delay}s">
+                    <div class="member-modal-skill-header">
+                        <span class="member-modal-skill-name">${skill.name}</span>
+                        <span class="member-modal-skill-level">${skill.level}%</span>
+                    </div>
+                    <div class="member-modal-skill-track">
+                        <div class="member-modal-skill-progress" style="--skill-level: ${skill.level}%; --skill-color: ${color}; animation-delay: ${delay + 0.2}s"></div>
+                    </div>
+                </div>
+            `;
+            $container.append(html);
+        });
+    }
+
+    // Team card click - open member modal
+    $(document).on('click', '.team-card', function() {
+        const memberId = $(this).data('id');
+        openMemberModal(memberId);
+    });
+
+    // Close member modal handlers
+    $('#closeViewMemberModal, #closeMemberModalBtn').on('click', function() {
+        closeMemberModal();
+    });
+
+    $('#viewMemberModal').on('click', function(e) {
+        if ($(e.target).is('#viewMemberModal')) {
+            closeMemberModal();
+        }
+    });
+
+    // ========================================
     // Tasks Functions
     // ========================================
     async function loadTasks() {
@@ -1212,10 +1297,15 @@ $(document).ready(function() {
         }
     });
 
-    // Close drawer on escape key
+    // Close drawer/modals on escape key
     $(document).on('keydown', function(e) {
-        if (e.key === 'Escape' && $('#notificationDrawer').hasClass('active')) {
-            closeNotificationDrawer();
+        if (e.key === 'Escape') {
+            if ($('#notificationDrawer').hasClass('active')) {
+                closeNotificationDrawer();
+            }
+            if ($('#viewMemberModal').hasClass('active')) {
+                closeMemberModal();
+            }
         }
     });
 });

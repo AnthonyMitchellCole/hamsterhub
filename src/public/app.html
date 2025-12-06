@@ -624,6 +624,49 @@
         </div>
     </div>
 
+    <!-- View Team Member Modal -->
+    <div class="modal-overlay" id="viewMemberModal">
+        <div class="modal modal-view-member">
+            <button class="modal-close" id="closeViewMemberModal">&times;</button>
+            
+            <!-- Profile Header Section -->
+            <div class="member-modal-header">
+                <div class="member-modal-avatar" id="memberModalAvatar">W</div>
+                <div class="member-modal-status online" id="memberModalStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Online</span>
+                </div>
+            </div>
+            
+            <!-- Info Section -->
+            <div class="member-modal-info">
+                <h2 class="member-modal-name" id="memberModalName">Whiskers McFluff</h2>
+                <p class="member-modal-role" id="memberModalRole">Project Manager</p>
+            </div>
+            
+            <!-- Contact Section -->
+            <div class="member-modal-contact">
+                <div class="member-modal-contact-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    <span id="memberModalEmail">whiskers@hamsterhub.com</span>
+                </div>
+            </div>
+            
+            <!-- Skills Section -->
+            <div class="member-modal-skills">
+                <h4>Skills & Expertise</h4>
+                <div class="member-modal-skills-list" id="memberModalSkills">
+                    <!-- Skills rendered dynamically -->
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="member-modal-footer">
+                <button class="btn btn-outline" id="closeMemberModalBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
