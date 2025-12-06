@@ -1,0 +1,105 @@
+<!-- Settings Page -->
+<section class="page" id="page-settings">
+    <div class="settings-grid">
+        <nav class="settings-nav">
+            <div class="settings-nav-item active" data-settings="profile">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                Profile
+            </div>
+            <div class="settings-nav-item" data-settings="preferences">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                Preferences
+            </div>
+            <div class="settings-nav-item" data-settings="notifications">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+                Notifications
+            </div>
+            <div class="settings-nav-item" data-settings="about">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                About
+            </div>
+        </nav>
+
+        <div class="settings-panel">
+            <div class="profile-header">
+                <div class="profile-avatar">JD</div>
+                <div class="profile-info">
+                    <h2>Jamie Doe</h2>
+                    <p>Administrator @ HamsterHub</p>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Personal Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">First Name</label>
+                        <input type="text" class="form-input" value="Jamie">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" class="form-input" value="Doe">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" value="jamie.doe@hamsterhub.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Role</label>
+                    <input type="text" class="form-input" value="Administrator" readonly style="background: var(--bg-main);">
+                </div>
+                <button class="btn btn-primary">Save Changes</button>
+            </div>
+
+            <div class="settings-section">
+                <h3>Preferences</h3>
+                <div class="toggle-switch">
+                    <div class="toggle-label">
+                        Dark Mode
+                        <small>Switch to dark theme for comfortable night viewing</small>
+                    </div>
+                    <div class="toggle-control" id="darkModeToggle"></div>
+                </div>
+                <div class="toggle-switch">
+                    <div class="toggle-label">
+                        Email Notifications
+                        <small>Receive updates about tasks and team activity</small>
+                    </div>
+                    <div class="toggle-control active"></div>
+                </div>
+                <div class="toggle-switch">
+                    <div class="toggle-label">
+                        Desktop Notifications
+                        <small>Show browser notifications for important updates</small>
+                    </div>
+                    <div class="toggle-control active"></div>
+                </div>
+                <div class="toggle-switch">
+                    <div class="toggle-label">
+                        Sound Effects
+                        <small>Play sounds for notifications and actions</small>
+                    </div>
+                    <div class="toggle-control"></div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>About HamsterHub</h3>
+                <p style="color: var(--text-secondary);">
+                    HamsterHub is your all-in-one business management platform designed to keep your team 
+                    running smoothly like hamsters on a wheel - but way more productive!
+                </p>
+                <p style="margin-bottom: 0.5rem;"><strong>Version:</strong> 1.0.0</p>
+                <p style="margin-bottom: 0.5rem;"><strong>Last Updated:</strong> December 6, 2025</p>
+                <p style="margin-bottom: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+                    Hamster spinner animation by <a href="https://uiverse.io/Nawsome" target="_blank">Nawsome on Uiverse.io</a>
+                </p>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-outline">Export Data</button>
+                    <button class="btn btn-outline" style="border-color: var(--accent); color: var(--accent);">Delete Account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
