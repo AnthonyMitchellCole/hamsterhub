@@ -1631,8 +1631,9 @@ $(document).ready(function() {
         }
     });
 
-    // Click on search result
-    $(document).on('click', '.search-result-item', function() {
+    // Click on search result - bind directly to results container
+    $('#searchResults').on('click', '.search-result-item', function(e) {
+        e.stopPropagation();
         const type = $(this).data('type');
         const id = $(this).data('id');
         navigateToResult(type, id);
@@ -1643,10 +1644,5 @@ $(document).ready(function() {
         if (!$(e.target).closest('.search-box').length) {
             closeSearchDropdown();
         }
-    });
-
-    // Prevent dropdown close when clicking inside
-    $('#searchDropdown').on('click', function(e) {
-        e.stopPropagation();
     });
 });

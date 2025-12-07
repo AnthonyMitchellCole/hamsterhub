@@ -225,6 +225,7 @@
     border: 2px solid var(--gray-lighter);
     border-radius: var(--radius-lg);
     background: var(--bg-main);
+    color: var(--text-primary);
     transition: all var(--transition-fast);
 }
 
@@ -234,7 +235,7 @@
     outline: none;
 }
 
-.search-box svg {
+.search-box > svg {
     position: absolute;
     left: 1rem;
     top: 50%;
@@ -242,6 +243,7 @@
     width: 18px;
     height: 18px;
     fill: var(--gray);
+    pointer-events: none;
 }
 
 .notification-btn {
