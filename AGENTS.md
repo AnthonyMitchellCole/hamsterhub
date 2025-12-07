@@ -31,8 +31,23 @@ hamsterhub/
 │   └── public/             # Frontend (served statically)
 │       ├── app.html        # Main SPA
 │       ├── scripts/
+│       │   ├── classes/    # Singleton managers
+│       │   │   ├── AppState.js
+│       │   │   ├── SoundManager.js
+│       │   │   ├── ThemeManager.js
+│       │   │   └── GameTimeManager.js
+│       │   ├── components/ # Feature UI modules
+│       │   │   ├── navigation.js
+│       │   │   ├── charts.js
+│       │   │   ├── dashboard.js
+│       │   │   ├── team.js
+│       │   │   ├── tasks.js
+│       │   │   ├── transactions.js
+│       │   │   ├── settings.js
+│       │   │   ├── notifications.js
+│       │   │   └── search.js
 │       │   ├── api.js      # Frontend API wrapper
-│       │   └── main.js     # UI logic (jQuery)
+│       │   └── main.js     # App initialization
 │       └── styles/         # CSS files
 └── package.json
 ```
@@ -143,6 +158,45 @@ CSS files are loaded in order in `app.html`. Location: `/src/public/styles/`
 2. If a file approaches 500 lines, split it by sub-component
 3. Add new files to `app.html` in logical order (before dark-mode.css and responsive.css)
 4. Update this table when adding new CSS files
+
+## JavaScript Guidelines
+
+### File Size Limit
+- **Maximum 500 lines per JS file** - Split larger files into focused modules
+
+### JavaScript File Structure
+JS files are loaded in order in `app.html`. Location: `/src/public/scripts/`
+
+| Folder | File | Purpose | ~Lines |
+|--------|------|---------|--------|
+| classes/ | AppState.js | Global state & shared utilities | 95 |
+| classes/ | SoundManager.js | Audio playback manager | 70 |
+| classes/ | ThemeManager.js | Dark/light theme handling | 55 |
+| classes/ | GameTimeManager.js | Game time & Socket.IO | 160 |
+| components/ | navigation.js | Sidebar, page nav, escape handlers | 120 |
+| components/ | charts.js | Chart.js rendering & carousel | 320 |
+| components/ | dashboard.js | Dashboard stats, activities, quick actions | 165 |
+| components/ | team.js | Team grid & member modal | 220 |
+| components/ | tasks.js | Task list & add task modal | 240 |
+| components/ | transactions.js | Transactions list & both modals | 340 |
+| components/ | settings.js | User settings & preferences | 195 |
+| components/ | notifications.js | Notification drawer | 280 |
+| components/ | search.js | Global search functionality | 340 |
+| - | api.js | API wrapper (HamsterAPI) | 294 |
+| - | main.js | App initialization coordinator | 55 |
+
+### Organization Principles
+1. **Classes folder** - Singleton managers exposed on `window` (e.g., `window.SoundManager`)
+2. **Components folder** - Feature-specific UI modules with `init()` and `load()` methods
+3. **Each module exposes itself on `window`** for cross-module access
+4. **Shared utilities** in `AppState` (e.g., `AppState.getTimeAgo()`, `AppState.formatDate()`)
+
+### When Adding New JavaScript
+1. Identify the appropriate existing file, or create a new focused file
+2. If a file approaches 500 lines, split it by sub-component
+3. Add new files to `app.html` in the correct load order (classes before components, components before main.js)
+4. Update this table when adding new JS files
+5. Expose modules on `window` for cross-module communication
 
 ## Notes
 - Port configurable via `PORT` env variable
