@@ -192,7 +192,7 @@ const Dashboard = {
             const formatName = this.selectedExportFormat === 'excel' ? 'Excel' : 'CSV ZIP';
             await HamsterAPI.activities.log({
                 type: 'report_generated',
-                description: `exported ${formatName} report with Team, Tasks, Activities, and Transactions data`
+                description: `exported ${formatName} report with Team, Tasks, Activities, Transactions, Budgets, and Goals data`
             });
         } catch (error) {
             console.error('Failed to log activity:', error);
