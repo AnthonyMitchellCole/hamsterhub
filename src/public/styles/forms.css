@@ -115,6 +115,44 @@
     transform: translateX(24px);
 }
 
+/* Disabled Toggle Switch */
+.toggle-switch.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    position: relative;
+    transition: opacity var(--transition-normal);
+}
+
+.toggle-switch.disabled .toggle-control {
+    pointer-events: none;
+    background: var(--gray-light);
+    cursor: not-allowed;
+}
+
+.toggle-switch.disabled .toggle-label {
+    color: var(--text-muted);
+}
+
+.toggle-control-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.coming-soon-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0.3rem 0.6rem;
+    background: linear-gradient(135deg, var(--primary-light), var(--primary));
+    color: white;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(230, 126, 34, 0.3);
+}
+
 /* ========================================
     Volume Control
     ======================================== */

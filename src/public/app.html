@@ -506,15 +506,15 @@
                         </nav>
 
                         <div class="settings-panel">
-                            <div class="profile-header">
-                                <div class="profile-avatar">JD</div>
-                                <div class="profile-info">
-                                    <h2>Jamie Doe</h2>
-                                    <p>Administrator @ HamsterHub</p>
+                            <!-- Profile Section -->
+                            <div class="settings-section" id="settings-section-profile">
+                                <div class="profile-header">
+                                    <div class="profile-avatar">JD</div>
+                                    <div class="profile-info">
+                                        <h2>Jamie Doe</h2>
+                                        <p>Administrator @ HamsterHub</p>
+                                    </div>
                                 </div>
-                            </div>
-
-                            <div class="settings-section">
                                 <h3>Personal Information</h3>
                                 <div class="form-row">
                                     <div class="form-group">
@@ -537,7 +537,8 @@
                                 <button class="btn btn-primary">Save Changes</button>
                             </div>
 
-                            <div class="settings-section">
+                            <!-- Preferences Section -->
+                            <div class="settings-section" id="settings-section-preferences">
                                 <h3>Preferences</h3>
                                 <div class="toggle-switch">
                                     <div class="toggle-label">
@@ -545,20 +546,6 @@
                                         <small>Switch to dark theme for comfortable night viewing</small>
                                     </div>
                                     <div class="toggle-control" id="darkModeToggle"></div>
-                                </div>
-                                <div class="toggle-switch">
-                                    <div class="toggle-label">
-                                        Email Notifications
-                                        <small>Receive updates about tasks and team activity</small>
-                                    </div>
-                                    <div class="toggle-control active"></div>
-                                </div>
-                                <div class="toggle-switch">
-                                    <div class="toggle-label">
-                                        Desktop Notifications
-                                        <small>Show browser notifications for important updates</small>
-                                    </div>
-                                    <div class="toggle-control active"></div>
                                 </div>
                                 <div class="toggle-switch">
                                     <div class="toggle-label">
@@ -581,7 +568,33 @@
                                 </div>
                             </div>
 
-                            <div class="settings-section">
+                            <!-- Notifications Section -->
+                            <div class="settings-section" id="settings-section-notifications">
+                                <h3>Notifications</h3>
+                                <div class="toggle-switch disabled" id="emailNotificationsToggle">
+                                    <div class="toggle-label">
+                                        Email Notifications
+                                        <small>Receive updates about tasks and team activity</small>
+                                    </div>
+                                    <div class="toggle-control-wrapper">
+                                        <div class="toggle-control"></div>
+                                        <span class="coming-soon-badge">Coming Soon</span>
+                                    </div>
+                                </div>
+                                <div class="toggle-switch disabled" id="desktopNotificationsToggle">
+                                    <div class="toggle-label">
+                                        Desktop Notifications
+                                        <small>Show browser notifications for important updates</small>
+                                    </div>
+                                    <div class="toggle-control-wrapper">
+                                        <div class="toggle-control"></div>
+                                        <span class="coming-soon-badge">Coming Soon</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- About Section -->
+                            <div class="settings-section" id="settings-section-about">
                                 <h3>About HamsterHub</h3>
                                 <p style="color: var(--text-secondary);">
                                     HamsterHub is your all-in-one business management platform designed to keep your team 

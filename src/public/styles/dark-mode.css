@@ -193,6 +193,16 @@
     background: var(--text-primary);
 }
 
+/* Disabled Toggle Dark Mode */
+[data-theme="dark"] .toggle-switch.disabled .toggle-control {
+    background: var(--gray-lighter);
+}
+
+[data-theme="dark"] .coming-soon-badge {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    box-shadow: 0 2px 8px rgba(230, 126, 34, 0.4);
+}
+
 /* Volume Slider Dark Mode */
 [data-theme="dark"] .volume-slider {
     background: var(--gray-lighter);

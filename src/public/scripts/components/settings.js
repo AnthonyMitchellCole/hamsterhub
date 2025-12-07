@@ -18,20 +18,24 @@ const SettingsModule = {
 
         // Toggle switches
         $('.toggle-control').on('click', async function() {
+            // Skip disabled toggles
+            const $toggleSwitch = $(this).closest('.toggle-switch');
+            if ($toggleSwitch.hasClass('disabled')) return;
+            
             $(this).toggleClass('active');
             SoundManager.play('tick');
             
-            const index = $('.toggle-control').index(this);
             const isActive = $(this).hasClass('active');
             
-            const prefMap = {
-                0: 'darkMode',
-                1: 'emailNotifications',
-                2: 'desktopNotifications',
-                3: 'soundEffects'
-            };
+            // Get the preference key from the toggle's ID or parent's ID
+            let prefKey = null;
+            const toggleId = $(this).attr('id') || $toggleSwitch.attr('id');
             
-            const prefKey = prefMap[index];
+            if (toggleId === 'darkModeToggle') {
+                prefKey = 'darkMode';
+            } else if (toggleId === 'soundEffectsToggle') {
+                prefKey = 'soundEffects';
+            }
             
             // Apply dark mode immediately for instant feedback
             if (prefKey === 'darkMode') {
@@ -100,11 +104,47 @@ const SettingsModule = {
             await self.handleSaveProfile();
         });
 
-        // Settings navigation
+        // Settings navigation - smooth scroll
         $('.settings-nav-item').on('click', function() {
-            $('.settings-nav-item').removeClass('active');
-            $(this).addClass('active');
+            const targetSection = $(this).data('settings');
+            const $section = $(`#settings-section-${targetSection}`);
+            
+            if ($section.length) {
+                SoundManager.play('tick');
+                $section[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         });
+        
+        // Initialize scroll spy for settings navigation
+        this.initScrollSpy();
+    },
+
+    /**
+     * Initialize scroll spy for settings navigation
+     * Auto-highlights nav items based on scroll position
+     */
+    initScrollSpy() {
+        const sections = document.querySelectorAll('.settings-section[id]');
+        const navItems = document.querySelectorAll('.settings-nav-item');
+        
+        if (sections.length === 0) return;
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const sectionId = entry.target.id.replace('settings-section-', '');
+                    navItems.forEach(item => {
+                        const isActive = item.dataset.settings === sectionId;
+                        item.classList.toggle('active', isActive);
+                    });
+                }
+            });
+        }, {
+            rootMargin: '-20% 0px -70% 0px',
+            threshold: 0
+        });
+        
+        sections.forEach(section => observer.observe(section));
     },
 
     /**
@@ -136,10 +176,8 @@ const SettingsModule = {
         $('input[value="Doe"]').val(AppState.currentUser.lastName);
         $('input[value="jamie.doe@hamsterhub.com"]').val(AppState.currentUser.email);
 
-        // Update toggle switches
+        // Update toggle switches (only active toggles, not disabled notification toggles)
         $('#darkModeToggle').toggleClass('active', AppState.currentUser.preferences.darkMode);
-        $('.toggle-control').eq(1).toggleClass('active', AppState.currentUser.preferences.emailNotifications);
-        $('.toggle-control').eq(2).toggleClass('active', AppState.currentUser.preferences.desktopNotifications);
         $('#soundEffectsToggle').toggleClass('active', AppState.currentUser.preferences.soundEffects);
         
         // Update volume slider
