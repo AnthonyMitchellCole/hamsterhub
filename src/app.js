@@ -35,6 +35,7 @@ class GameClock {
         this.io = io;
         this.virtualTime = new Date('2025-01-01T09:00:00');
         this.isRunning = false;
+        this.speedMultiplier = 1; // 1x, 2x, or 3x speed
         this.tickInterval = null;
         this.saveInterval = null;
         this.loadState();
@@ -46,7 +47,8 @@ class GameClock {
         if (data) {
             this.virtualTime = new Date(data.virtualTime);
             this.isRunning = false; // Always start paused on server restart
-            console.log(`🕐 Game clock loaded: ${this.virtualTime.toISOString()} (paused)`);
+            this.speedMultiplier = 1; // Always reset to 1x on server restart
+            console.log(`🕐 Game clock loaded: ${this.virtualTime.toISOString()} (paused, 1x)`);
         }
     }
 
@@ -55,14 +57,15 @@ class GameClock {
         const data = {
             virtualTime: this.virtualTime.toISOString(),
             isRunning: this.isRunning,
+            speedMultiplier: this.speedMultiplier,
             lastUpdated: new Date().toISOString()
         };
         writeDB('gametime.json', data);
     }
 
-    // Tick - advance time by 1 virtual minute (called every real second)
+    // Tick - advance time by speedMultiplier virtual minutes (called every real second)
     tick() {
-        this.virtualTime.setMinutes(this.virtualTime.getMinutes() + 1);
+        this.virtualTime.setMinutes(this.virtualTime.getMinutes() + this.speedMultiplier);
         this.broadcast();
     }
 
@@ -70,25 +73,34 @@ class GameClock {
     play() {
         if (this.isRunning) return;
         this.isRunning = true;
-        // Tick every real second = 1 virtual minute
+        // Tick every real second = speedMultiplier virtual minutes
         this.tickInterval = setInterval(() => this.tick(), 1000);
         // Save state every 5 seconds
         this.saveInterval = setInterval(() => this.saveState(), 5000);
         this.broadcast();
-        console.log('🕐 Game clock started');
+        console.log(`🕐 Game clock started at ${this.speedMultiplier}x speed`);
     }
 
     // Pause the clock
     pause() {
         if (!this.isRunning) return;
         this.isRunning = false;
+        this.speedMultiplier = 1; // Reset to 1x when paused
         clearInterval(this.tickInterval);
         clearInterval(this.saveInterval);
         this.tickInterval = null;
         this.saveInterval = null;
         this.saveState();
         this.broadcast();
-        console.log('🕐 Game clock paused');
+        console.log('🕐 Game clock paused (speed reset to 1x)');
+    }
+
+    // Set speed multiplier (1, 2, or 3)
+    setSpeed(multiplier) {
+        this.speedMultiplier = Math.max(1, Math.min(3, Math.floor(multiplier)));
+        this.saveState();
+        this.broadcast();
+        console.log(`🕐 Game clock speed set to ${this.speedMultiplier}x`);
     }
 
     // Set a specific time
@@ -108,7 +120,8 @@ class GameClock {
     getState() {
         return {
             virtualTime: this.virtualTime.toISOString(),
-            isRunning: this.isRunning
+            isRunning: this.isRunning,
+            speedMultiplier: this.speedMultiplier
         };
     }
 }
@@ -157,6 +170,11 @@ io.on('connection', (socket) => {
     // Handle pause request from client
     socket.on('pause', () => {
         gameClock.pause();
+    });
+    
+    // Handle speed change request from client
+    socket.on('set-speed', (multiplier) => {
+        gameClock.setSpeed(multiplier);
     });
     
     // Handle disconnect

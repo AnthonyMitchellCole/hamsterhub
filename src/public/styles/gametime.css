@@ -83,6 +83,117 @@
     animation: playingPulse 2s ease-in-out infinite;
 }
 
+/* Speed Control Button */
+.game-time-speed {
+    position: relative;
+    height: 36px;
+    padding: 0 0.75rem;
+    background: var(--bg-main);
+    border: none;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-family: inherit;
+}
+
+.game-time-speed:hover {
+    background: var(--cream);
+    transform: scale(1.05);
+}
+
+.game-time-speed .speed-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    min-width: 1.5rem;
+    text-align: center;
+    color: var(--gray-dark);
+    transition: all var(--transition-fast);
+}
+
+.game-time-speed .speed-icon {
+    width: 14px;
+    height: 14px;
+    fill: var(--gray-dark);
+    transition: all var(--transition-fast);
+}
+
+/* Speed 1x - Default/Muted state */
+.game-time-speed.speed-1x {
+    background: var(--bg-main);
+}
+
+.game-time-speed.speed-1x .speed-label,
+.game-time-speed.speed-1x .speed-icon {
+    color: var(--gray-dark);
+    fill: var(--gray-dark);
+}
+
+/* Speed 2x - Highlighted state */
+.game-time-speed.speed-2x {
+    background: var(--cream);
+}
+
+.game-time-speed.speed-2x .speed-label {
+    color: var(--primary-dark);
+}
+
+.game-time-speed.speed-2x .speed-icon {
+    fill: var(--primary-dark);
+}
+
+/* Speed 3x - Active/Bright state */
+.game-time-speed.speed-3x {
+    background: var(--primary);
+    box-shadow: 0 3px 10px rgba(230, 126, 34, 0.35);
+}
+
+.game-time-speed.speed-3x .speed-label {
+    color: white;
+}
+
+.game-time-speed.speed-3x .speed-icon {
+    fill: white;
+}
+
+.game-time-speed.speed-3x:hover {
+    background: var(--primary-dark);
+}
+
+/* Speed change animation */
+@keyframes speedPop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.game-time-speed.speed-change .speed-label {
+    animation: speedPop 0.3s ease-out;
+}
+
+/* Pulse animation for 3x speed */
+@keyframes speedPulse {
+    0%, 100% {
+        box-shadow: 0 3px 10px rgba(230, 126, 34, 0.35);
+    }
+    50% {
+        box-shadow: 0 3px 16px rgba(230, 126, 34, 0.5);
+    }
+}
+
+.game-time-speed.speed-3x {
+    animation: speedPulse 1.5s ease-in-out infinite;
+}
+
 /* Time Display */
 .game-time-display {
     display: flex;

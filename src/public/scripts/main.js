@@ -16,7 +16,8 @@ $(document).ready(function() {
     let socket = null;
     let gameTimeState = {
         virtualTime: new Date('2025-01-01T09:00:00'),
-        isRunning: false
+        isRunning: false,
+        speedMultiplier: 1
     };
 
     // Initialize Socket.IO connection
@@ -30,8 +31,10 @@ $(document).ready(function() {
         socket.on('time-update', (data) => {
             gameTimeState.virtualTime = new Date(data.virtualTime);
             gameTimeState.isRunning = data.isRunning;
+            gameTimeState.speedMultiplier = data.speedMultiplier || 1;
             updateGameTimeDisplay();
             updateGameTimeToggle();
+            updateGameTimeSpeed();
         });
         
         socket.on('disconnect', () => {
@@ -110,6 +113,39 @@ $(document).ready(function() {
     $('#gameTimeToggle').on('click', function() {
         SoundManager.play('tick');
         toggleGameTime();
+    });
+
+    // Update speed button state
+    function updateGameTimeSpeed() {
+        const $speed = $('#gameTimeSpeed');
+        const speed = gameTimeState.speedMultiplier;
+        
+        // Update label text
+        $speed.find('.speed-label').text(speed + 'x');
+        
+        // Update title
+        $speed.attr('title', 'Speed: ' + speed + 'x');
+        
+        // Update classes for styling
+        $speed.removeClass('speed-1x speed-2x speed-3x');
+        $speed.addClass('speed-' + speed + 'x');
+        
+        // Add animation class briefly
+        $speed.addClass('speed-change');
+        setTimeout(() => $speed.removeClass('speed-change'), 300);
+    }
+
+    // Cycle through speeds: 1 -> 2 -> 3 -> 1
+    function cycleGameTimeSpeed() {
+        const currentSpeed = gameTimeState.speedMultiplier;
+        const newSpeed = currentSpeed >= 3 ? 1 : currentSpeed + 1;
+        socket.emit('set-speed', newSpeed);
+    }
+
+    // Game time speed button click handler
+    $('#gameTimeSpeed').on('click', function() {
+        SoundManager.play('tick');
+        cycleGameTimeSpeed();
     });
 
     // Initialize socket connection

@@ -23,6 +23,33 @@
     background: var(--primary-dark);
 }
 
+/* Game Time Speed Button Dark Mode */
+[data-theme="dark"] .game-time-speed {
+    background: var(--bg-main);
+}
+
+[data-theme="dark"] .game-time-speed:hover {
+    background: var(--gray-lighter);
+}
+
+[data-theme="dark"] .game-time-speed.speed-1x .speed-label,
+[data-theme="dark"] .game-time-speed.speed-1x .speed-icon {
+    color: var(--gray);
+    fill: var(--gray);
+}
+
+[data-theme="dark"] .game-time-speed.speed-2x {
+    background: var(--cream);
+}
+
+[data-theme="dark"] .game-time-speed.speed-3x {
+    background: var(--primary);
+}
+
+[data-theme="dark"] .game-time-speed.speed-3x:hover {
+    background: var(--primary-dark);
+}
+
 /* Modal Overlay */
 [data-theme="dark"] .modal-overlay {
     background: rgba(0, 0, 0, 0.7);
