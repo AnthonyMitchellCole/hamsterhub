@@ -44,7 +44,14 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    font-size: 1.5rem;
+    overflow: hidden;
+    padding: 6px;
+}
+
+.sidebar-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .sidebar-brand {
