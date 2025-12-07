@@ -252,3 +252,23 @@
     from { transform: rotate(0); }
     to { transform: rotate(-1turn); }
 }
+
+/* ========================================
+   Dark Mode Loading Overlay
+   ======================================== */
+[data-theme="dark"] .loading-overlay {
+    background: rgba(20, 24, 32, 0.98);
+}
+
+[data-theme="dark"] .loading-content p {
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .wheel {
+    background: radial-gradient(100% 100% at center, hsla(0,0%,40%,0) 47.8%, hsl(0,0%,40%) 48%);
+}
+
+[data-theme="dark"] .spoke {
+    background: radial-gradient(100% 100% at center, hsl(0, 0%, 40%) 4.8%, hsla(0, 0%, 40%, 0) 5%),
+        linear-gradient(hsla(0, 0%, 35%, 0) 46.9%, hsl(0, 0%, 45%) 47% 52.9%, hsla(0, 0%, 45%, 0) 53%) 50% 50% / 99% 99% no-repeat;
+}

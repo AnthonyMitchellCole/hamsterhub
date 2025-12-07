@@ -2280,6 +2280,143 @@
     position: relative;
 }
 
+/* ========================================
+   Dark Mode Overrides
+   ======================================== */
+
+/* Modal Overlay */
+[data-theme="dark"] .modal-overlay {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+[data-theme="dark"] .modal-close {
+    background: var(--gray-lighter);
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .modal-close:hover {
+    background: hsl(0, 60%, 35%);
+    color: hsl(0, 80%, 70%);
+}
+
+/* Member Modal */
+[data-theme="dark"] .member-modal-header {
+    background: linear-gradient(135deg, var(--bg-card) 0%, hsl(30, 25%, 20%) 100%);
+}
+
+[data-theme="dark"] .member-modal-avatar {
+    border-color: var(--bg-card);
+}
+
+[data-theme="dark"] .modal-view-member .modal-close {
+    background: rgba(30, 35, 45, 0.9);
+}
+
+/* Transaction Modal */
+[data-theme="dark"] .transaction-modal-header {
+    background: linear-gradient(135deg, var(--bg-card) 0%, hsl(150, 30%, 18%) 100%);
+}
+
+[data-theme="dark"] .transaction-modal-header.type-expense {
+    background: linear-gradient(135deg, var(--bg-card) 0%, hsl(0, 30%, 22%) 100%);
+}
+
+[data-theme="dark"] .modal-view-transaction .modal-close {
+    background: rgba(30, 35, 45, 0.9);
+}
+
+/* Notification Drawer */
+[data-theme="dark"] .notification-overlay {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="dark"] .notification-drawer-header {
+    background: var(--bg-card);
+}
+
+[data-theme="dark"] .notification-item.unread {
+    background: linear-gradient(135deg, hsl(30, 20%, 18%) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+/* Search Dropdown */
+[data-theme="dark"] .search-dropdown {
+    box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .search-dropdown-hint {
+    background: linear-gradient(135deg, var(--bg-card) 0%, hsl(30, 20%, 18%) 100%);
+}
+
+[data-theme="dark"] .search-hint-tags kbd {
+    background: var(--bg-main);
+    border-color: var(--gray-lighter);
+}
+
+/* Form Inputs */
+[data-theme="dark"] .form-input {
+    background: var(--bg-main);
+    border-color: var(--gray-lighter);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .form-input:focus {
+    border-color: var(--primary);
+    background: var(--bg-card);
+}
+
+[data-theme="dark"] .form-input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Search Box */
+[data-theme="dark"] .search-box input {
+    background: var(--bg-main);
+    border-color: var(--gray-lighter);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .search-box input:focus {
+    border-color: var(--primary-light);
+    background: var(--bg-card);
+}
+
+/* Filter Tabs */
+[data-theme="dark"] .filter-tab {
+    background: var(--bg-card);
+}
+
+[data-theme="dark"] .filter-tab.active {
+    background: var(--cream);
+}
+
+/* Toggle Control */
+[data-theme="dark"] .toggle-control {
+    background: var(--gray-lighter);
+}
+
+[data-theme="dark"] .toggle-control::after {
+    background: var(--text-primary);
+}
+
+/* Scrollbars for dark mode */
+[data-theme="dark"] ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: var(--gray-lighter);
+    border-radius: 4px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+    background: var(--gray-light);
+}
+
 /* Responsive */
 @media (max-width: 1200px) {
     .charts-grid {

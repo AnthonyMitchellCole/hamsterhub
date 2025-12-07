@@ -11,6 +11,70 @@ $(document).ready(function() {
     let taskChart = null;
 
     // ========================================
+    // Sound Manager
+    // ========================================
+    const SoundManager = {
+        sounds: {
+            button: new Audio('sounds/button.mp3'),
+            heavyPop: new Audio('sounds/heavy-pop.mp3'),
+            lightPop: new Audio('sounds/light-pop.mp3'),
+            tick: new Audio('sounds/tick.mp3')
+        },
+        
+        init() {
+            // Preload all sounds
+            Object.values(this.sounds).forEach(audio => {
+                audio.load();
+                audio.volume = 0.5;
+            });
+        },
+        
+        play(soundName) {
+            if (!currentUser?.preferences?.soundEffects) return;
+            const sound = this.sounds[soundName];
+            if (sound) {
+                sound.currentTime = 0;
+                sound.play().catch(() => {});
+            }
+        }
+    };
+
+    // Initialize sounds
+    SoundManager.init();
+
+    // ========================================
+    // Theme Management (Dark Mode)
+    // ========================================
+    function applyTheme(isDark) {
+        if (isDark) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+        }
+        // Sync to localStorage for early theme detection on next load
+        localStorage.setItem('hamsterhub-darkMode', isDark ? 'true' : 'false');
+        // Update Chart.js colors if charts exist
+        updateChartTheme(isDark);
+    }
+
+    function updateChartTheme(isDark) {
+        const gridColor = isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)';
+        const textColor = isDark ? 'hsl(0, 0%, 80%)' : 'hsl(0, 0%, 40%)';
+        
+        if (weeklyChart) {
+            weeklyChart.options.scales.y.grid.color = gridColor;
+            weeklyChart.options.scales.y.ticks.color = textColor;
+            weeklyChart.options.scales.x.ticks.color = textColor;
+            weeklyChart.options.plugins.legend.labels.color = textColor;
+            weeklyChart.update('none'); // 'none' mode for instant update without animation
+        }
+        if (taskChart) {
+            taskChart.options.plugins.legend.labels.color = textColor;
+            taskChart.update('none');
+        }
+    }
+
+    // ========================================
     // Loading Screen
     // ========================================
     async function initializeApp() {
@@ -24,6 +88,11 @@ $(document).ready(function() {
                 loadUser(),
                 updateNotificationBadge()
             ]);
+            
+            // Apply user's dark mode preference after user data is loaded
+            if (currentUser && currentUser.preferences) {
+                applyTheme(currentUser.preferences.darkMode);
+            }
             
             // Hide loading after data is loaded
             setTimeout(function() {
@@ -372,6 +441,7 @@ $(document).ready(function() {
     // Team card click - open member modal
     $(document).on('click', '.team-card', function() {
         const memberId = $(this).data('id');
+        SoundManager.play('lightPop');
         openMemberModal(memberId);
     });
 
@@ -517,6 +587,7 @@ $(document).ready(function() {
     // Transaction card click - open transaction modal
     $(document).on('click', '.transaction-card', function() {
         const transactionId = $(this).data('id');
+        SoundManager.play('lightPop');
         openTransactionModal(transactionId);
     });
 
@@ -644,6 +715,7 @@ $(document).ready(function() {
             const task = tasks.find(t => t.id === taskId || t.id === String(taskId));
             
             if (!task) return;
+            SoundManager.play('tick');
 
             try {
                 const updated = await HamsterAPI.tasks.toggleComplete(taskId, task.status);
@@ -859,6 +931,7 @@ $(document).ready(function() {
 
     $navItems.on('click', function() {
         const page = $(this).data('page');
+        SoundManager.play('lightPop');
         
         $('#loadingOverlay').removeClass('hidden');
         
@@ -894,6 +967,7 @@ $(document).ready(function() {
     $('#page-tasks .filter-tab').on('click', function() {
         $('#page-tasks .filter-tab').removeClass('active');
         $(this).addClass('active');
+        SoundManager.play('lightPop');
         
         const filter = $(this).data('filter');
         renderTasks(filter);
@@ -905,6 +979,7 @@ $(document).ready(function() {
     $('#transactionFilters .filter-tab').on('click', function() {
         $('#transactionFilters .filter-tab').removeClass('active');
         $(this).addClass('active');
+        SoundManager.play('lightPop');
         
         const filter = $(this).data('filter');
         renderTransactions(filter);
@@ -915,6 +990,7 @@ $(document).ready(function() {
     // ========================================
     $('.toggle-control').on('click', async function() {
         $(this).toggleClass('active');
+        SoundManager.play('tick');
         
         const index = $('.toggle-control').index(this);
         const isActive = $(this).hasClass('active');
@@ -927,6 +1003,12 @@ $(document).ready(function() {
         };
         
         const prefKey = prefMap[index];
+        
+        // Apply dark mode immediately for instant feedback
+        if (prefKey === 'darkMode') {
+            applyTheme(isActive);
+        }
+        
         if (prefKey && currentUser) {
             try {
                 await HamsterAPI.user.updatePreferences({ [prefKey]: isActive });
@@ -934,6 +1016,10 @@ $(document).ready(function() {
             } catch (error) {
                 console.error('Failed to update preference:', error);
                 $(this).toggleClass('active'); // Revert on error
+                // Revert theme if dark mode save failed
+                if (prefKey === 'darkMode') {
+                    applyTheme(!isActive);
+                }
             }
         }
     });
@@ -942,6 +1028,7 @@ $(document).ready(function() {
     // Save Profile Button
     // ========================================
     $('#page-settings .btn-primary').on('click', async function() {
+        SoundManager.play('button');
         const firstName = $('#page-settings input').eq(0).val();
         const lastName = $('#page-settings input').eq(1).val();
         const email = $('#page-settings input').eq(2).val();
@@ -950,6 +1037,7 @@ $(document).ready(function() {
             const updated = await HamsterAPI.user.update({ firstName, lastName, email });
             currentUser = updated;
             updateUserUI();
+            SoundManager.play('heavyPop');
             alert('Profile saved successfully!');
         } catch (error) {
             console.error('Failed to save profile:', error);
@@ -961,6 +1049,7 @@ $(document).ready(function() {
     // Add Member Modal
     // ========================================
     $('#addMemberBtn').on('click', function() {
+        SoundManager.play('lightPop');
         $('#addMemberModal').addClass('active');
         $('#addMemberModal input').val(''); // Clear inputs
     });
@@ -1009,6 +1098,7 @@ $(document).ready(function() {
             teamMembers.push(newMember);
             renderTeam();
             
+            SoundManager.play('heavyPop');
             $('#addMemberModal').removeClass('active');
             
             // Refresh dashboard
@@ -1023,6 +1113,7 @@ $(document).ready(function() {
     // Add Task Modal
     // ========================================
     $('#addTaskBtn, #page-tasks .tasks-header .btn-primary').on('click', function() {
+        SoundManager.play('lightPop');
         // Populate assignee dropdown
         const $assignee = $('#taskAssignee');
         $assignee.empty().append('<option value="">Select team member...</option>');
@@ -1080,6 +1171,7 @@ $(document).ready(function() {
             renderTasks($('.filter-tab.active').data('filter') || 'all');
             await updateProgressBar();
             
+            SoundManager.play('heavyPop');
             $('#addTaskModal').removeClass('active');
             
             // Refresh dashboard
@@ -1094,6 +1186,7 @@ $(document).ready(function() {
     // Add Transaction Modal
     // ========================================
     $('#addTransactionBtn').on('click', function() {
+        SoundManager.play('lightPop');
         $('#addTransactionModal').addClass('active');
         // Reset form
         $('#transactionType').val('income');
@@ -1168,6 +1261,7 @@ $(document).ready(function() {
             // Refresh the transactions page
             await loadTransactions();
 
+            SoundManager.play('heavyPop');
             $('#addTransactionModal').removeClass('active');
 
             // Refresh dashboard stats since revenue changed
@@ -1182,6 +1276,7 @@ $(document).ready(function() {
     // Quick Actions (Dashboard)
     // ========================================
     $('.quick-actions .btn-primary').on('click', function() {
+        SoundManager.play('button');
         // Navigate to tasks and open modal
         $('[data-page="tasks"]').click();
         setTimeout(() => {
@@ -1190,6 +1285,7 @@ $(document).ready(function() {
     });
 
     $('.quick-actions .btn-secondary').not('#quickAddTransaction').on('click', function() {
+        SoundManager.play('button');
         // Navigate to team and open modal
         $('[data-page="team"]').click();
         setTimeout(() => {
@@ -1198,6 +1294,7 @@ $(document).ready(function() {
     });
 
     $('#quickAddTransaction').on('click', function() {
+        SoundManager.play('button');
         // Navigate to transactions and open modal
         $('[data-page="transactions"]').click();
         setTimeout(() => {
@@ -1323,6 +1420,7 @@ $(document).ready(function() {
         // Click on notification item (not delete button)
         $('.notification-item').off('click').on('click', async function(e) {
             if ($(e.target).closest('.notification-item-delete').length) return;
+            SoundManager.play('lightPop');
             
             const id = $(this).data('id');
             const link = $(this).data('link');
@@ -1413,6 +1511,7 @@ $(document).ready(function() {
 
     // Notification button click - open drawer
     $('#notificationBtn').on('click', function() {
+        SoundManager.play('lightPop');
         openNotificationDrawer();
     });
 
@@ -1802,6 +1901,7 @@ $(document).ready(function() {
     // Click on search result - bind directly to results container
     $('#searchResults').on('click', '.search-result-item', function(e) {
         e.stopPropagation();
+        SoundManager.play('lightPop');
         const type = $(this).data('type');
         const id = $(this).data('id');
         navigateToResult(type, id);
