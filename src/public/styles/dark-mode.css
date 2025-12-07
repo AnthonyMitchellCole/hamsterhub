@@ -210,69 +210,61 @@
     border-color: var(--bg-card);
 }
 
-/* Chart Navigation */
-[data-theme="dark"] .chart-nav-btn {
+/* Charts Header & Navigation */
+[data-theme="dark"] .charts-section-title {
+    color: var(--text-primary);
+}
+
+/* Arrow Buttons Dark Mode */
+[data-theme="dark"] .charts-nav-arrow {
     background: var(--bg-main);
     border-color: var(--gray-lighter);
 }
 
-[data-theme="dark"] .chart-nav-btn:hover {
+[data-theme="dark"] .charts-nav-arrow svg {
+    fill: var(--text-muted);
+}
+
+[data-theme="dark"] .charts-nav-arrow:hover {
     background: var(--gray-lighter);
     border-color: var(--primary);
 }
 
-[data-theme="dark"] .chart-nav-btn svg {
-    fill: var(--text-muted);
-}
-
-[data-theme="dark"] .chart-nav-btn:hover svg {
+[data-theme="dark"] .charts-nav-arrow:hover svg {
     fill: var(--primary);
 }
 
-[data-theme="dark"] .chart-nav-btn.disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
+[data-theme="dark"] .charts-nav-arrow.disabled {
+    opacity: 0.3;
 }
 
-/* Chart Dots */
-[data-theme="dark"] .chart-dot {
-    background: var(--bg-main);
-    border-color: var(--gray-lighter);
-}
-
-[data-theme="dark"] .chart-dot svg {
-    fill: var(--text-muted);
-}
-
-[data-theme="dark"] .chart-dot span {
-    color: var(--text-muted);
-}
-
-[data-theme="dark"] .chart-dot:hover {
-    background: var(--gray-lighter);
+/* Label Button Dark Mode */
+[data-theme="dark"] .charts-nav-label {
+    background: linear-gradient(135deg, hsl(30, 30%, 20%) 0%, hsl(30, 25%, 16%) 100%);
     border-color: var(--primary-light);
 }
 
-[data-theme="dark"] .chart-dot:hover svg {
-    fill: var(--primary-light);
-}
-
-[data-theme="dark"] .chart-dot:hover span {
+[data-theme="dark"] .charts-label-text {
     color: var(--primary-light);
 }
 
-[data-theme="dark"] .chart-dot.active {
-    background: linear-gradient(135deg, hsl(30, 40%, 22%) 0%, hsl(30, 35%, 18%) 100%);
+[data-theme="dark"] .charts-label-chevron {
+    fill: var(--primary);
+}
+
+[data-theme="dark"] .charts-nav-label:hover {
+    background: linear-gradient(135deg, hsl(30, 35%, 24%) 0%, hsl(30, 30%, 20%) 100%);
     border-color: var(--primary);
     box-shadow: 0 4px 12px rgba(230, 126, 34, 0.25);
 }
 
-[data-theme="dark"] .chart-dot.active svg {
-    fill: var(--primary);
+/* Page Dots Dark Mode */
+[data-theme="dark"] .charts-page-dot {
+    background: var(--gray-lighter);
 }
 
-[data-theme="dark"] .chart-dot.active span {
-    color: var(--primary);
+[data-theme="dark"] .charts-page-dot.active {
+    background: var(--primary);
 }
 
 /* Chart Subtitle */

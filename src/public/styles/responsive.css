@@ -47,32 +47,38 @@
         width: 100vw;
     }
 
-    /* Chart Navigation - Compact on mobile */
-    .charts-nav {
+    /* Charts Header - Compact on mobile */
+    .charts-header {
+        flex-wrap: wrap;
         gap: 0.5rem;
     }
 
-    .chart-dot {
-        padding: 0.4rem 0.75rem;
+    .charts-nav-controls {
+        gap: 0.35rem;
     }
 
-    .chart-dot span {
-        font-size: 0.75rem;
+    .charts-nav-arrow {
+        width: 28px;
+        height: 28px;
     }
 
-    .chart-dot svg {
+    .charts-nav-arrow svg {
         width: 16px;
         height: 16px;
     }
 
-    .chart-nav-btn {
-        width: 32px;
-        height: 32px;
+    .charts-nav-label {
+        padding: 0.35rem 0.7rem;
+        min-width: 85px;
     }
 
-    .chart-nav-btn svg {
-        width: 16px;
-        height: 16px;
+    .charts-label-text {
+        font-size: 0.8rem;
+    }
+
+    .charts-label-chevron {
+        width: 14px;
+        height: 14px;
     }
 
     /* Game Time - Compact view on mobile */
@@ -117,5 +123,24 @@
     .game-time-container {
         padding-right: 0.5rem;
         margin-right: 0.25rem;
+    }
+
+    /* Charts - Ultra compact on very small screens */
+    .charts-section-title {
+        font-size: 1rem;
+    }
+
+    .charts-nav-label {
+        min-width: 75px;
+        padding: 0.3rem 0.6rem;
+    }
+
+    .charts-label-text {
+        font-size: 0.75rem;
+    }
+
+    .charts-nav-arrow {
+        width: 26px;
+        height: 26px;
     }
 }

@@ -618,6 +618,8 @@ $(document).ready(function() {
     // ========================================
     // Chart Navigation
     // ========================================
+    const chartPageLabels = ['Revenue', 'Tasks'];
+    
     function initChartNavigation() {
         // Set initial state
         updateChartNavState();
@@ -642,6 +644,9 @@ $(document).ready(function() {
         $currentPage.removeClass('active slide-in-left slide-in-right');
         $currentPage.addClass(direction === 'right' ? 'slide-out-left' : 'slide-out-right');
         
+        // Animate label text change
+        animateLabelChange(chartPageLabels[newPage]);
+        
         // After animation, hide current and show new
         setTimeout(() => {
             $currentPage.removeClass('slide-out-left slide-out-right').css('display', 'none');
@@ -660,32 +665,52 @@ $(document).ready(function() {
         updateChartNavState();
     }
 
-    function updateChartNavState() {
-        // Update dots
-        $('.chart-dot').removeClass('active pulse');
-        $(`.chart-dot[data-page="${currentChartPage}"]`).addClass('active pulse');
+    function animateLabelChange(newText) {
+        const $labelText = $('#chartLabelText');
+        const $label = $('#chartLabel');
         
-        // Update arrow buttons visibility/state
+        // Add transition class
+        $labelText.addClass('transitioning');
+        $label.addClass('pulse');
+        
+        // Update text at the midpoint of animation
+        setTimeout(() => {
+            $labelText.text(newText);
+        }, 150);
+        
+        // Remove animation classes
+        setTimeout(() => {
+            $labelText.removeClass('transitioning');
+            $label.removeClass('pulse');
+        }, 300);
+    }
+
+    function updateChartNavState() {
+        // Update label text (without animation on init)
+        $('#chartLabelText').text(chartPageLabels[currentChartPage]);
+        
+        // Update arrow buttons disabled state
         $('#chartPrevBtn').toggleClass('disabled', currentChartPage === 0);
         $('#chartNextBtn').toggleClass('disabled', currentChartPage === totalChartPages - 1);
     }
 
-    // Chart navigation event handlers
+    // Chart navigation event handlers - Arrow buttons
     $(document).on('click', '#chartPrevBtn', function() {
-        if (currentChartPage > 0) {
+        if (!$(this).hasClass('disabled') && currentChartPage > 0) {
             switchChartPage(currentChartPage - 1, 'left');
         }
     });
 
     $(document).on('click', '#chartNextBtn', function() {
-        if (currentChartPage < totalChartPages - 1) {
+        if (!$(this).hasClass('disabled') && currentChartPage < totalChartPages - 1) {
             switchChartPage(currentChartPage + 1, 'right');
         }
     });
 
-    $(document).on('click', '.chart-dot', function() {
-        const page = parseInt($(this).data('page'));
-        switchChartPage(page);
+    // Label click cycles through pages
+    $(document).on('click', '#chartLabel', function() {
+        const nextPage = (currentChartPage + 1) % totalChartPages;
+        switchChartPage(nextPage, 'right');
     });
 
     function renderActivities(activities) {
