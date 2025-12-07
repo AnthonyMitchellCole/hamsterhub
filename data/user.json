@@ -6,7 +6,7 @@
   "role": "Administrator",
   "avatar": "RR",
   "preferences": {
-    "darkMode": true,
+    "darkMode": false,
     "emailNotifications": false,
     "desktopNotifications": false,
     "soundEffects": true,

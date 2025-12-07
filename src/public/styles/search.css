@@ -162,6 +162,16 @@
     color: hsl(220, 70%, 45%);
 }
 
+.search-result-icon.type-budget {
+    background: hsl(280, 60%, 92%);
+    color: hsl(280, 60%, 45%);
+}
+
+.search-result-icon.type-goal {
+    background: hsl(150, 70%, 90%);
+    color: hsl(150, 70%, 35%);
+}
+
 /* Result Content */
 .search-result-content {
     flex: 1;
@@ -215,6 +225,16 @@
 .search-result-badge.type-activity {
     background: hsl(220, 70%, 92%);
     color: hsl(220, 70%, 40%);
+}
+
+.search-result-badge.type-budget {
+    background: hsl(280, 60%, 92%);
+    color: hsl(280, 60%, 40%);
+}
+
+.search-result-badge.type-goal {
+    background: hsl(150, 70%, 90%);
+    color: hsl(150, 70%, 30%);
 }
 
 /* Empty State */
@@ -330,7 +350,9 @@
 
 .task-card.highlight-flash,
 .transaction-card.highlight-flash,
-.team-card.highlight-flash {
+.team-card.highlight-flash,
+.budget-card.highlight-flash,
+.goal-card.highlight-flash {
     animation: highlightFlash 1.5s ease-in-out;
     z-index: 10;
     position: relative;

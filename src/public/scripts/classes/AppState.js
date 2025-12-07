@@ -11,6 +11,8 @@ const AppState = {
     transactions: [],
     notifications: [],
     activities: [],
+    budgets: [],
+    goals: [],
     
     // ========================================
     // Current User
