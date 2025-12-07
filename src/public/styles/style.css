@@ -53,6 +53,13 @@ button {
 input, select, textarea {
     font-family: inherit;
     font-size: 1rem;
+    color: var(--text-primary);
+    background: var(--bg-card);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
 }
 
 /* Utility Classes */

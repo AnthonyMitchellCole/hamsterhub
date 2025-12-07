@@ -126,16 +126,39 @@ $(document).ready(function() {
             tick: new Audio('sounds/tick.mp3')
         },
         
+        currentVolume: 0.5,
+        
         init() {
             // Preload all sounds
             Object.values(this.sounds).forEach(audio => {
                 audio.load();
-                audio.volume = 0.5;
+                audio.volume = this.currentVolume;
             });
+        },
+        
+        setVolume(value) {
+            // value is 0-100, convert to 0-1
+            this.currentVolume = value / 100;
+            Object.values(this.sounds).forEach(audio => {
+                audio.volume = this.currentVolume;
+            });
+        },
+        
+        getVolume() {
+            return Math.round(this.currentVolume * 100);
         },
         
         play(soundName) {
             if (!currentUser?.preferences?.soundEffects) return;
+            const sound = this.sounds[soundName];
+            if (sound) {
+                sound.currentTime = 0;
+                sound.play().catch(() => {});
+            }
+        },
+        
+        // Play a preview sound (bypasses soundEffects check for volume testing)
+        playPreview(soundName) {
             const sound = this.sounds[soundName];
             if (sound) {
                 sound.currentTime = 0;
@@ -996,7 +1019,33 @@ $(document).ready(function() {
         $('#darkModeToggle').toggleClass('active', currentUser.preferences.darkMode);
         $('.toggle-control').eq(1).toggleClass('active', currentUser.preferences.emailNotifications);
         $('.toggle-control').eq(2).toggleClass('active', currentUser.preferences.desktopNotifications);
-        $('.toggle-control').eq(3).toggleClass('active', currentUser.preferences.soundEffects);
+        $('#soundEffectsToggle').toggleClass('active', currentUser.preferences.soundEffects);
+        
+        // Update volume slider
+        const soundVolume = currentUser.preferences.soundVolume ?? 50;
+        $('#volumeSlider').val(soundVolume);
+        $('#volumeValue').text(soundVolume + '%');
+        updateVolumeSliderTrack(soundVolume);
+        SoundManager.setVolume(soundVolume);
+        
+        // Update volume control disabled state based on sound effects
+        updateVolumeControlState(currentUser.preferences.soundEffects);
+    }
+    
+    function updateVolumeSliderTrack(value) {
+        // Update CSS custom property for gradient track fill
+        $('#volumeSlider').css('--volume-percent', value + '%');
+    }
+    
+    function updateVolumeControlState(soundEnabled) {
+        const $container = $('#volumeControlContainer');
+        if (soundEnabled) {
+            $container.removeClass('disabled');
+            $('#volumeSlider').prop('disabled', false);
+        } else {
+            $container.addClass('disabled');
+            $('#volumeSlider').prop('disabled', true);
+        }
     }
 
     function updateUserUI() {
@@ -1114,6 +1163,11 @@ $(document).ready(function() {
             applyTheme(isActive);
         }
         
+        // Update volume control state when sound effects is toggled
+        if (prefKey === 'soundEffects') {
+            updateVolumeControlState(isActive);
+        }
+        
         if (prefKey && currentUser) {
             try {
                 await HamsterAPI.user.updatePreferences({ [prefKey]: isActive });
@@ -1125,6 +1179,48 @@ $(document).ready(function() {
                 if (prefKey === 'darkMode') {
                     applyTheme(!isActive);
                 }
+                // Revert volume control state if sound effects save failed
+                if (prefKey === 'soundEffects') {
+                    updateVolumeControlState(!isActive);
+                }
+            }
+        }
+    });
+
+    // ========================================
+    // Volume Slider Controls
+    // ========================================
+    let volumeDebounceTimer = null;
+    
+    // Real-time volume adjustment (while dragging)
+    $('#volumeSlider').on('input', function() {
+        const value = parseInt($(this).val());
+        
+        // Update display immediately
+        $('#volumeValue').text(value + '%').addClass('changing');
+        setTimeout(() => $('#volumeValue').removeClass('changing'), 200);
+        
+        // Update slider track fill
+        updateVolumeSliderTrack(value);
+        
+        // Apply volume to sound manager immediately
+        SoundManager.setVolume(value);
+    });
+    
+    // Save volume on release (change event)
+    $('#volumeSlider').on('change', async function() {
+        const value = parseInt($(this).val());
+        
+        // Play preview sound so user can hear the volume level
+        SoundManager.playPreview('lightPop');
+        
+        // Save to backend
+        if (currentUser) {
+            try {
+                await HamsterAPI.user.updatePreferences({ soundVolume: value });
+                currentUser.preferences.soundVolume = value;
+            } catch (error) {
+                console.error('Failed to save volume preference:', error);
             }
         }
     });

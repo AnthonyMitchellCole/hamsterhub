@@ -645,11 +645,44 @@
     border: 2px solid var(--gray-lighter);
     border-radius: var(--radius-sm);
     transition: all var(--transition-fast);
+    color: var(--text-primary);
+    background: var(--bg-card);
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.form-input::placeholder {
+    color: var(--text-muted);
 }
 
 .form-input:focus {
     outline: none;
     border-color: var(--primary);
+    background: var(--bg-card);
+}
+
+/* Select dropdown styling */
+.form-input option {
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+
+/* Date and number input specific fixes */
+.form-input[type="date"],
+.form-input[type="number"] {
+    color: var(--text-primary);
+    background: var(--bg-card);
+}
+
+/* Webkit date picker icon */
+.form-input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: none;
+    opacity: 0.6;
+}
+
+.form-input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
 }
 
 .form-row {
@@ -705,6 +738,237 @@
 
 .toggle-control.active::after {
     transform: translateX(24px);
+}
+
+/* ========================================
+    Volume Control
+    ======================================== */
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+    transition: opacity var(--transition-normal), filter var(--transition-normal);
+}
+
+.volume-control.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    filter: grayscale(0.3);
+}
+
+.volume-control.disabled .toggle-label {
+    color: var(--text-muted);
+}
+
+.volume-control.disabled .toggle-label small {
+    color: var(--text-muted);
+}
+
+.volume-slider-container {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 200px;
+}
+
+.volume-icon {
+    width: 20px;
+    height: 20px;
+    fill: var(--text-muted);
+    flex-shrink: 0;
+    transition: fill var(--transition-fast);
+}
+
+.volume-icon-high {
+    fill: var(--primary);
+}
+
+.volume-control:hover .volume-icon-low {
+    fill: var(--text-secondary);
+}
+
+.volume-control:hover .volume-icon-high {
+    fill: var(--primary-dark);
+}
+
+/* Volume Slider - Custom Range Input */
+.volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 120px;
+    height: 6px;
+    background: var(--gray-lighter);
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.volume-slider:hover {
+    background: var(--gray-light);
+}
+
+/* Webkit (Chrome, Safari, Edge) Track */
+.volume-slider::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, 
+        var(--primary) 0%, 
+        var(--primary) var(--volume-percent, 50%), 
+        var(--gray-lighter) var(--volume-percent, 50%), 
+        var(--gray-lighter) 100%
+    );
+    transition: background var(--transition-fast);
+}
+
+.volume-slider:hover::-webkit-slider-runnable-track {
+    background: linear-gradient(to right, 
+        var(--primary-dark) 0%, 
+        var(--primary-dark) var(--volume-percent, 50%), 
+        var(--gray-light) var(--volume-percent, 50%), 
+        var(--gray-light) 100%
+    );
+}
+
+/* Webkit Thumb */
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    margin-top: -6px;
+    transition: all var(--transition-fast);
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+    background: var(--primary-dark);
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.35);
+}
+
+.volume-slider::-webkit-slider-thumb:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 6px rgba(230, 126, 34, 0.4);
+}
+
+/* Firefox Track */
+.volume-slider::-moz-range-track {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--gray-lighter);
+}
+
+/* Firefox Progress (filled part) */
+.volume-slider::-moz-range-progress {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--primary);
+}
+
+/* Firefox Thumb */
+.volume-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: all var(--transition-fast);
+}
+
+.volume-slider::-moz-range-thumb:hover {
+    background: var(--primary-dark);
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.35);
+}
+
+/* Volume Value Display */
+.volume-value {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--primary);
+    min-width: 40px;
+    text-align: right;
+    transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.volume-control:hover .volume-value {
+    color: var(--primary-dark);
+}
+
+/* Volume value change animation */
+@keyframes volumePulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.volume-value.changing {
+    animation: volumePulse 0.2s ease-out;
+}
+
+/* Disabled Volume Slider */
+.volume-control.disabled .volume-slider {
+    cursor: not-allowed;
+}
+
+.volume-control.disabled .volume-slider::-webkit-slider-runnable-track {
+    background: var(--gray-lighter) !important;
+}
+
+.volume-control.disabled .volume-slider::-webkit-slider-thumb {
+    background: var(--gray-light);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.volume-control.disabled .volume-slider::-moz-range-progress {
+    background: var(--gray-light);
+}
+
+.volume-control.disabled .volume-slider::-moz-range-thumb {
+    background: var(--gray-light);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.volume-control.disabled .volume-value {
+    color: var(--text-muted);
+}
+
+.volume-control.disabled .volume-icon {
+    fill: var(--text-muted);
+}
+
+/* Dark Mode Volume Slider */
+[data-theme="dark"] .volume-slider {
+    background: var(--gray-lighter);
+}
+
+[data-theme="dark"] .volume-slider:hover {
+    background: var(--gray-light);
+}
+
+[data-theme="dark"] .volume-slider::-webkit-slider-thumb {
+    border-color: var(--bg-card);
+}
+
+[data-theme="dark"] .volume-slider::-moz-range-thumb {
+    border-color: var(--bg-card);
 }
 
 /* Modal */
@@ -2547,6 +2811,27 @@
 
 [data-theme="dark"] .form-input::placeholder {
     color: var(--text-muted);
+}
+
+[data-theme="dark"] .form-input option {
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .form-input[type="date"],
+[data-theme="dark"] .form-input[type="number"] {
+    color: var(--text-primary);
+    background: var(--bg-main);
+    color-scheme: dark;
+}
+
+[data-theme="dark"] .form-input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.6;
+}
+
+[data-theme="dark"] .form-input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
 }
 
 /* Search Box */
