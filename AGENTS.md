@@ -25,7 +25,8 @@ hamsterhub/
 │   │   ├── transactions.js # GET/POST/PUT/DELETE /api/transactions
 │   │   ├── activities.js   # GET/POST /api/activities
 │   │   ├── stats.js        # GET /api/stats, /api/stats/charts, /api/stats/charts/transactions
-│   │   └── user.js         # GET/PUT /api/user
+│   │   ├── user.js         # GET/PUT /api/user
+│   │   └── export.js       # GET /api/export/excel, /api/export/csv-zip
 │   ├── utils/
 │   │   └── db.js           # JSON file read/write helpers
 │   └── public/             # Frontend (served statically)
@@ -75,6 +76,8 @@ hamsterhub/
 - `PUT /api/tasks/:id` - Update task (toggle status with `{status: "done"}`)
 - `PUT /api/transactions/:id` - Update transaction
 - `DELETE /api/transactions/:id` - Delete transaction
+- `GET /api/export/excel` - Download Excel report (.xlsx) with all data
+- `GET /api/export/csv-zip` - Download ZIP archive with CSV files
 
 ## Browser Testing
 1. Navigate to `http://localhost:3000`
@@ -87,6 +90,7 @@ hamsterhub/
 8. **Add Transaction**: Click "Add Transaction", fill form (type, category, amount, description) - verify it appears and dashboard updates
 9. **Complete Task**: Click checkbox on a task - verify it toggles and persists on refresh
 10. **Add Member**: Go to Team, click "Add Member", fill form - verify card appears
+11. **Generate Report**: On Dashboard, click "Generate Report" in Quick Actions - select format (Excel or CSV ZIP), click Generate - verify file downloads
 
 ## Transaction Data Model
 ```json
@@ -141,6 +145,7 @@ CSS files are loaded in order in `app.html`. Location: `/src/public/styles/`
 | `settings.css` | Settings page layout | 95 |
 | `modals.css` | Modal base & team member modal | 345 |
 | `modal-transaction.css` | Transaction view modal | 420 |
+| `modal-export.css` | Export report modal | 280 |
 | `notifications.css` | Notification drawer | 310 |
 | `search.css` | Global search dropdown | 340 |
 | `gametime.css` | Game time controls | 160 |
@@ -175,7 +180,7 @@ JS files are loaded in order in `app.html`. Location: `/src/public/scripts/`
 | classes/ | GameTimeManager.js | Game time & Socket.IO | 160 |
 | components/ | navigation.js | Sidebar, page nav, escape handlers | 120 |
 | components/ | charts.js | Chart.js rendering & carousel | 320 |
-| components/ | dashboard.js | Dashboard stats, activities, quick actions | 165 |
+| components/ | dashboard.js | Dashboard stats, activities, quick actions, export | 290 |
 | components/ | team.js | Team grid & member modal | 220 |
 | components/ | tasks.js | Task list & add task modal | 240 |
 | components/ | transactions.js | Transactions list & both modals | 340 |

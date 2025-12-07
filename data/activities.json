@@ -1,6 +1,14 @@
 {
   "activities": [
     {
+      "id": "miwby024rg0kgh693",
+      "type": "report_generated",
+      "actor": null,
+      "actorName": null,
+      "description": "exported CSV ZIP report with Team, Tasks, Activities, and Transactions data",
+      "timestamp": "2025-12-07T23:04:31.948Z"
+    },
+    {
       "id": "miusrrgziwm2grkfb",
       "type": "task_completed",
       "actor": "admin",

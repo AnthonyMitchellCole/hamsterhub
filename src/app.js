@@ -14,6 +14,7 @@ const userRoutes = require('./routes/user');
 const transactionsRoutes = require('./routes/transactions');
 const notificationsRoutes = require('./routes/notifications');
 const gametimeRoutes = require('./routes/gametime');
+const exportRoutes = require('./routes/export');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -151,6 +152,7 @@ app.use('/api/user', userRoutes);
 app.use('/api/transactions', transactionsRoutes);
 app.use('/api/notifications', notificationsRoutes);
 app.use('/api/gametime', gametimeRoutes);
+app.use('/api/export', exportRoutes);
 
 // Serve the main HTML file for the root route
 app.get('/', (req, res) => {

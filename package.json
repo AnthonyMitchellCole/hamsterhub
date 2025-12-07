@@ -16,8 +16,10 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
+    "archiver": "^7.0.1",
     "cors": "^2.8.5",
     "express": "^4.22.1",
-    "socket.io": "^4.7.2"
+    "socket.io": "^4.7.2",
+    "xlsx": "^0.18.5"
   }
 }

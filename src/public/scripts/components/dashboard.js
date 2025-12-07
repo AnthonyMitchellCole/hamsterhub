@@ -3,11 +3,15 @@
  * Manages the main dashboard page content
  */
 const Dashboard = {
+    // Selected export format
+    selectedExportFormat: 'excel',
+
     /**
      * Initialize dashboard module
      */
     init() {
         this.attachEventHandlers();
+        this.attachExportHandlers();
     },
 
     /**
@@ -43,6 +47,156 @@ const Dashboard = {
                 TransactionsModule.openAddModal();
             }, 400);
         });
+
+        // Quick action: Generate Report
+        $('.quick-actions .btn-outline').on('click', () => {
+            SoundManager.play('button');
+            this.openExportModal();
+        });
+    },
+
+    /**
+     * Attach event handlers for export modal
+     */
+    attachExportHandlers() {
+        const self = this;
+
+        // Format card selection
+        $('.export-format-card').on('click', function() {
+            SoundManager.play('tick');
+            $('.export-format-card').removeClass('selected');
+            $(this).addClass('selected');
+            self.selectedExportFormat = $(this).data('format');
+        });
+
+        // Generate report button
+        $('#generateReportBtn').on('click', () => {
+            this.generateReport();
+        });
+
+        // Close modal handlers
+        $('#closeExportModal, #cancelExportModal').on('click', () => {
+            this.closeExportModal();
+        });
+
+        // Close on overlay click
+        $('#exportReportModal').on('click', function(e) {
+            if (e.target === this) {
+                self.closeExportModal();
+            }
+        });
+
+        // Close on Escape key
+        $(document).on('keydown', (e) => {
+            if (e.key === 'Escape' && $('#exportReportModal').hasClass('active')) {
+                this.closeExportModal();
+            }
+        });
+    },
+
+    /**
+     * Open export modal
+     */
+    openExportModal() {
+        // Reset state
+        this.selectedExportFormat = 'excel';
+        $('.export-format-card').removeClass('selected');
+        $('.export-format-card[data-format="excel"]').addClass('selected');
+        $('#generateReportBtn').removeClass('loading success');
+        
+        // Show modal
+        $('#exportReportModal').addClass('active');
+    },
+
+    /**
+     * Close export modal
+     */
+    closeExportModal() {
+        SoundManager.play('tick');
+        $('#exportReportModal').removeClass('active');
+    },
+
+    /**
+     * Generate and download report
+     */
+    async generateReport() {
+        const $btn = $('#generateReportBtn');
+        
+        // Prevent double-clicks
+        if ($btn.hasClass('loading')) return;
+        
+        // Show loading state
+        $btn.addClass('loading');
+        SoundManager.play('button');
+
+        try {
+            // Determine endpoint based on format
+            const endpoint = this.selectedExportFormat === 'excel' 
+                ? '/api/export/excel' 
+                : '/api/export/csv-zip';
+            
+            // Fetch the file
+            const response = await fetch(endpoint);
+            
+            if (!response.ok) {
+                throw new Error('Export failed');
+            }
+            
+            // Get filename from Content-Disposition header or generate one
+            const contentDisposition = response.headers.get('Content-Disposition');
+            let filename = this.selectedExportFormat === 'excel' 
+                ? 'HamsterHub_Report.xlsx' 
+                : 'HamsterHub_Report.zip';
+            
+            if (contentDisposition) {
+                const match = contentDisposition.match(/filename="(.+)"/);
+                if (match) filename = match[1];
+            }
+            
+            // Create blob and download
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            // Show success state
+            $btn.removeClass('loading').addClass('success');
+            SoundManager.play('heavy-pop');
+            
+            // Log activity
+            await this.logExportActivity();
+            
+            // Close modal after delay
+            setTimeout(() => {
+                this.closeExportModal();
+                $btn.removeClass('success');
+            }, 1500);
+            
+        } catch (error) {
+            console.error('Export failed:', error);
+            $btn.removeClass('loading');
+            // Could add error notification here
+        }
+    },
+
+    /**
+     * Log export activity
+     */
+    async logExportActivity() {
+        try {
+            const formatName = this.selectedExportFormat === 'excel' ? 'Excel' : 'CSV ZIP';
+            await HamsterAPI.activities.log({
+                type: 'report_generated',
+                description: `exported ${formatName} report with Team, Tasks, Activities, and Transactions data`
+            });
+        } catch (error) {
+            console.error('Failed to log activity:', error);
+        }
     },
 
     /**

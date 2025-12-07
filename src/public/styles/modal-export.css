@@ -1,0 +1,381 @@
+/* ========================================
+    Export Report Modal Styles
+    ======================================== */
+
+/* Modal Container */
+.modal-export {
+    max-width: 480px;
+    padding: 0;
+    overflow: hidden;
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-overlay.active .modal-export {
+    transform: scale(1) translateY(0);
+}
+
+.modal-export .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(4px);
+}
+
+/* Header Section */
+.export-modal-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 2rem 1.5rem;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--bg-main) 100%);
+    text-align: center;
+}
+
+.export-modal-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    box-shadow: 0 8px 24px rgba(230, 126, 34, 0.3);
+    animation: iconEntrance 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    transform: scale(0);
+}
+
+@keyframes iconEntrance {
+    from {
+        transform: scale(0) rotate(-180deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.export-modal-icon svg {
+    width: 36px;
+    height: 36px;
+    fill: white;
+}
+
+.export-modal-header h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0 0 0.25rem;
+    animation: fadeSlideUp 0.4s ease forwards;
+    animation-delay: 0.1s;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.export-modal-header p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin: 0;
+    animation: fadeSlideUp 0.4s ease forwards;
+    animation-delay: 0.15s;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+/* Format Selection */
+.export-format-selection {
+    padding: 1.5rem 2rem;
+    animation: fadeSlideUp 0.4s ease forwards;
+    animation-delay: 0.2s;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.export-format-selection h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.export-format-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Format Card */
+.export-format-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--bg-main);
+    border: 2px solid var(--gray-lighter);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.export-format-card:hover {
+    border-color: var(--primary-light);
+    background: var(--cream);
+    transform: translateX(4px);
+}
+
+.export-format-card.selected {
+    border-color: var(--primary);
+    background: var(--cream);
+    box-shadow: 0 4px 16px rgba(230, 126, 34, 0.15);
+}
+
+.export-format-card.selected .format-check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Format Icon */
+.format-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.export-format-card:hover .format-icon {
+    transform: scale(1.1);
+}
+
+.format-icon.excel {
+    background: linear-gradient(135deg, hsl(150, 70%, 45%) 0%, hsl(150, 70%, 35%) 100%);
+}
+
+.format-icon.csv {
+    background: linear-gradient(135deg, hsl(220, 70%, 55%) 0%, hsl(220, 70%, 45%) 100%);
+}
+
+.format-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: white;
+}
+
+/* Format Info */
+.format-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.format-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.format-desc {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* Format Check Mark */
+.format-check {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.format-check svg {
+    width: 14px;
+    height: 14px;
+    fill: white;
+}
+
+/* Data Preview */
+.export-data-preview {
+    padding: 0 2rem 1.5rem;
+    animation: fadeSlideUp 0.4s ease forwards;
+    animation-delay: 0.25s;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.export-data-preview h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.export-data-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.export-data-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 0.875rem;
+    background: var(--bg-main);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+}
+
+.export-data-item:hover {
+    background: var(--cream);
+    color: var(--text-primary);
+}
+
+.export-data-item svg {
+    width: 18px;
+    height: 18px;
+    fill: var(--primary);
+    flex-shrink: 0;
+}
+
+/* Footer */
+.export-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1.25rem 2rem;
+    background: var(--bg-main);
+    border-top: 1px solid var(--gray-lighter);
+    animation: fadeSlideUp 0.4s ease forwards;
+    animation-delay: 0.3s;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+/* Generate Button */
+#generateReportBtn {
+    min-width: 160px;
+    position: relative;
+}
+
+#generateReportBtn .btn-icon {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    transition: transform 0.3s ease;
+}
+
+#generateReportBtn .btn-spinner {
+    display: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+#generateReportBtn.loading .btn-icon,
+#generateReportBtn.loading .btn-text {
+    opacity: 0;
+}
+
+#generateReportBtn.loading .btn-spinner {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#generateReportBtn.loading {
+    pointer-events: none;
+}
+
+/* Success Animation */
+#generateReportBtn.success {
+    background: hsl(150, 70%, 45%);
+}
+
+#generateReportBtn.success .btn-icon {
+    opacity: 1;
+    animation: downloadBounce 0.5s ease;
+}
+
+@keyframes downloadBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+/* Fade Slide Up Animation (shared) */
+@keyframes fadeSlideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+    Dark Mode Overrides
+    ======================================== */
+[data-theme="dark"] .modal-export .modal-close {
+    background: rgba(30, 35, 45, 0.9);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .export-modal-header {
+    background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-main) 100%);
+}
+
+[data-theme="dark"] .export-format-card {
+    background: var(--bg-main);
+    border-color: var(--gray-lighter);
+}
+
+[data-theme="dark"] .export-format-card:hover {
+    background: var(--cream);
+    border-color: var(--primary-light);
+}
+
+[data-theme="dark"] .export-format-card.selected {
+    background: var(--cream);
+    border-color: var(--primary);
+}
+
+[data-theme="dark"] .export-data-item {
+    background: var(--bg-card);
+}
+
+[data-theme="dark"] .export-data-item:hover {
+    background: var(--cream);
+}
+
+[data-theme="dark"] .export-modal-footer {
+    background: var(--bg-card);
+    border-top-color: var(--gray-lighter);
+}
