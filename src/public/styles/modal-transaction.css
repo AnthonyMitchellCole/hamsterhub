@@ -147,13 +147,14 @@
 /* Transaction Details Grid */
 .transaction-modal-details {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 0.75rem;
     padding: 1rem 2rem;
     animation: fadeSlideUp 0.4s ease forwards;
     animation-delay: 0.3s;
     opacity: 0;
     transform: translateY(10px);
+    width: 100%;
 }
 
 .transaction-modal-detail-item {
@@ -164,6 +165,7 @@
     background: var(--bg-main);
     border-radius: var(--radius-md);
     transition: all var(--transition-fast);
+    width: 100%;
 }
 
 .transaction-modal-detail-item:hover {
