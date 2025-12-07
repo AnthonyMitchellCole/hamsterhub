@@ -151,6 +151,10 @@ const API = {
         async getProgress() {
             return API.request('/stats/progress');
         },
+
+        async getFinanceSummary() {
+            return API.request('/stats/finance');
+        },
     },
 
     // ========================================
@@ -283,6 +287,72 @@ const API = {
             return API.request('/gametime/set', {
                 method: 'PUT',
                 body: { virtualTime },
+            });
+        },
+    },
+
+    // ========================================
+    // Budgets API
+    // ========================================
+    budgets: {
+        async getAll() {
+            return API.request('/budgets');
+        },
+
+        async getById(id) {
+            return API.request(`/budgets/${id}`);
+        },
+
+        async create(budget) {
+            return API.request('/budgets', {
+                method: 'POST',
+                body: budget,
+            });
+        },
+
+        async update(id, updates) {
+            return API.request(`/budgets/${id}`, {
+                method: 'PUT',
+                body: updates,
+            });
+        },
+
+        async delete(id) {
+            return API.request(`/budgets/${id}`, {
+                method: 'DELETE',
+            });
+        },
+    },
+
+    // ========================================
+    // Goals API
+    // ========================================
+    goals: {
+        async getAll() {
+            return API.request('/budgets/goals/all');
+        },
+
+        async getById(id) {
+            return API.request(`/budgets/goals/${id}`);
+        },
+
+        async create(goal) {
+            return API.request('/budgets/goals', {
+                method: 'POST',
+                body: goal,
+            });
+        },
+
+        async update(id, updates) {
+            return API.request(`/budgets/goals/${id}`, {
+                method: 'PUT',
+                body: updates,
+            });
+        },
+
+        async delete(id) {
+            return API.request(`/budgets/goals/${id}`, {
+                method: 'DELETE',
             });
         },
     },

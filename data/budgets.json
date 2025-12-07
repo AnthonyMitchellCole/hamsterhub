@@ -1,0 +1,94 @@
+{
+  "budgets": [
+    {
+      "id": "1",
+      "name": "Marketing",
+      "type": "category",
+      "category": "marketing",
+      "amount": 5000,
+      "period": "monthly",
+      "startDate": "2025-12-01",
+      "color": "hsl(280, 60%, 55%)",
+      "alertThreshold": 80,
+      "isActive": true,
+      "createdAt": "2025-12-01T09:00:00Z"
+    },
+    {
+      "id": "2",
+      "name": "Software & Tools",
+      "type": "category",
+      "category": "software",
+      "amount": 2500,
+      "period": "monthly",
+      "startDate": "2025-12-01",
+      "color": "hsl(220, 70%, 55%)",
+      "alertThreshold": 75,
+      "isActive": true,
+      "createdAt": "2025-12-01T09:00:00Z"
+    },
+    {
+      "id": "3",
+      "name": "Office Supplies",
+      "type": "category",
+      "category": "supplies",
+      "amount": 1500,
+      "period": "monthly",
+      "startDate": "2025-12-01",
+      "color": "hsl(30, 90%, 55%)",
+      "alertThreshold": 90,
+      "isActive": true,
+      "createdAt": "2025-12-01T09:00:00Z"
+    },
+    {
+      "id": "4",
+      "name": "Team Salaries",
+      "type": "category",
+      "category": "salary",
+      "amount": 25000,
+      "period": "monthly",
+      "startDate": "2025-12-01",
+      "color": "hsl(0, 80%, 60%)",
+      "alertThreshold": 95,
+      "isActive": true,
+      "createdAt": "2025-12-01T09:00:00Z"
+    }
+  ],
+  "goals": [
+    {
+      "id": "1",
+      "name": "Q1 Revenue Target",
+      "targetAmount": 100000,
+      "currentAmount": 0,
+      "deadline": "2025-03-31",
+      "type": "income",
+      "category": null,
+      "color": "hsl(150, 70%, 45%)",
+      "isActive": true,
+      "createdAt": "2025-12-01T09:00:00Z"
+    },
+    {
+      "id": "2",
+      "name": "Emergency Fund",
+      "targetAmount": 50000,
+      "currentAmount": 0,
+      "deadline": "2025-06-30",
+      "type": "savings",
+      "category": null,
+      "color": "hsl(220, 70%, 55%)",
+      "isActive": true,
+      "createdAt": "2025-12-01T09:00:00Z"
+    },
+    {
+      "id": "3",
+      "name": "Reduce Marketing Costs",
+      "targetAmount": 3000,
+      "currentAmount": 0,
+      "deadline": "2025-03-31",
+      "type": "expense_reduction",
+      "category": "marketing",
+      "color": "hsl(30, 90%, 55%)",
+      "isActive": true,
+      "createdAt": "2025-12-01T09:00:00Z"
+    }
+  ]
+}

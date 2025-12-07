@@ -18,6 +18,7 @@ $(document).ready(function() {
     TeamModule.init();
     TasksModule.init();
     TransactionsModule.init();
+    FinanceModule.init();
     SettingsModule.init();
     NotificationsModule.init();
     SearchModule.init();
@@ -33,6 +34,7 @@ $(document).ready(function() {
                 TeamModule.load(),
                 TasksModule.load(),
                 TransactionsModule.load(),
+                FinanceModule.load(),
                 SettingsModule.load(),
                 NotificationsModule.updateBadge()
             ]);

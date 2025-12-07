@@ -315,3 +315,176 @@
         0em 0.062em 0.125em rgba(255, 255, 255, 0.2),
         0 0 1.25em rgba(100, 130, 200, 0.6);
 }
+
+/* ========================================
+   Finance Page Dark Mode
+   ======================================== */
+
+/* Budget Cards */
+[data-theme="dark"] .budget-card {
+    background: var(--bg-card);
+}
+
+[data-theme="dark"] .budget-card:hover {
+    background: var(--bg-card);
+}
+
+[data-theme="dark"] .budget-progress-bar {
+    background: var(--gray-lighter);
+}
+
+[data-theme="dark"] .budget-card-footer {
+    border-top-color: var(--gray-lighter);
+}
+
+/* Goal Cards */
+[data-theme="dark"] .goal-card {
+    background: var(--bg-card);
+}
+
+[data-theme="dark"] .goal-progress-track {
+    background: var(--gray-lighter);
+}
+
+/* Spending Categories */
+[data-theme="dark"] .spending-category-item {
+    background: var(--bg-card);
+}
+
+[data-theme="dark"] .spending-category-bar {
+    background: var(--gray-lighter);
+}
+
+[data-theme="dark"] .spending-category-rank {
+    background: var(--cream);
+}
+
+/* Finance Empty State */
+[data-theme="dark"] .finance-empty-state {
+    background: var(--bg-card);
+}
+
+[data-theme="dark"] .finance-empty-state svg {
+    fill: var(--gray);
+}
+
+/* Budget Modal */
+[data-theme="dark"] .budget-modal-header {
+    background: linear-gradient(135deg, var(--bg-card) 0%, hsl(30, 25%, 20%) 100%);
+}
+
+[data-theme="dark"] .modal-view-budget .modal-close {
+    background: rgba(30, 35, 45, 0.9);
+}
+
+[data-theme="dark"] .progress-ring-bg {
+    stroke: var(--gray-lighter);
+}
+
+[data-theme="dark"] .budget-detail-item {
+    background: var(--bg-main);
+}
+
+[data-theme="dark"] .budget-detail-item:hover {
+    background: var(--gray-lighter);
+}
+
+[data-theme="dark"] .budget-transaction-item {
+    background: var(--bg-main);
+}
+
+[data-theme="dark"] .budget-modal-footer {
+    border-top-color: var(--gray-lighter);
+}
+
+/* Goal Modal */
+[data-theme="dark"] .goal-modal-header {
+    background: linear-gradient(135deg, var(--bg-card) 0%, hsl(150, 25%, 18%) 100%);
+}
+
+[data-theme="dark"] .modal-view-goal .modal-close {
+    background: rgba(30, 35, 45, 0.9);
+}
+
+[data-theme="dark"] .goal-icon-wrapper {
+    border-color: var(--bg-card);
+}
+
+[data-theme="dark"] .goal-progress-bar-container {
+    background: var(--gray-lighter);
+}
+
+[data-theme="dark"] .goal-detail-item {
+    background: var(--bg-main);
+}
+
+[data-theme="dark"] .goal-modal-footer {
+    border-top-color: var(--gray-lighter);
+}
+
+/* Add Budget/Goal Modal */
+[data-theme="dark"] .threshold-slider {
+    background: var(--gray-lighter);
+}
+
+[data-theme="dark"] .threshold-slider::-webkit-slider-thumb {
+    border-color: var(--bg-card);
+}
+
+[data-theme="dark"] .color-swatch.selected {
+    border-color: var(--text-primary);
+}
+
+[data-theme="dark"] .goal-type-card {
+    background: var(--bg-main);
+}
+
+[data-theme="dark"] .goal-type-card:hover {
+    background: var(--gray-lighter);
+    border-color: var(--gray);
+}
+
+[data-theme="dark"] .goal-type-option input:checked + .goal-type-card {
+    background: var(--cream);
+    border-color: var(--primary);
+}
+
+/* Transaction Category Tags */
+[data-theme="dark"] .transaction-category-tag {
+    background: var(--bg-main);
+}
+
+[data-theme="dark"] .transaction-card[data-category="sales"] .transaction-category-tag {
+    background: hsl(150, 30%, 22%);
+    color: hsl(150, 70%, 60%);
+}
+
+[data-theme="dark"] .transaction-card[data-category="subscription"] .transaction-category-tag {
+    background: hsl(30, 30%, 22%);
+    color: hsl(30, 90%, 65%);
+}
+
+[data-theme="dark"] .transaction-card[data-category="consulting"] .transaction-category-tag {
+    background: hsl(220, 30%, 22%);
+    color: hsl(220, 70%, 65%);
+}
+
+[data-theme="dark"] .transaction-card[data-category="marketing"] .transaction-category-tag {
+    background: hsl(280, 25%, 22%);
+    color: hsl(280, 60%, 65%);
+}
+
+[data-theme="dark"] .transaction-card[data-category="software"] .transaction-category-tag {
+    background: hsl(200, 30%, 22%);
+    color: hsl(200, 70%, 65%);
+}
+
+[data-theme="dark"] .transaction-card[data-category="salary"] .transaction-category-tag {
+    background: hsl(0, 25%, 22%);
+    color: hsl(0, 70%, 65%);
+}
+
+[data-theme="dark"] .transaction-card[data-category="supplies"] .transaction-category-tag {
+    background: hsl(45, 30%, 22%);
+    color: hsl(45, 90%, 60%);
+}

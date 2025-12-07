@@ -38,6 +38,8 @@
     <link rel="stylesheet" href="styles/modals.css">
     <link rel="stylesheet" href="styles/modal-transaction.css">
     <link rel="stylesheet" href="styles/modal-export.css">
+    <link rel="stylesheet" href="styles/finance.css">
+    <link rel="stylesheet" href="styles/modal-budget.css">
     <link rel="stylesheet" href="styles/notifications.css">
     <link rel="stylesheet" href="styles/search.css">
     <link rel="stylesheet" href="styles/gametime.css">
@@ -104,6 +106,12 @@
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M64 32C28.7 32 0 60.7 0 96v64c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm80 96a32 32 0 1 1 64 0 32 32 0 1 1-64 0zm144-32h160c8.8 0 16 7.2 16 16s-7.2 16-16 16H288c-8.8 0-16-7.2-16-16s7.2-16 16-16zM64 288c-35.3 0-64 28.7-64 64v64c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64v-64c0-35.3-28.7-64-64-64H64zm80 96a32 32 0 1 1 64 0 32 32 0 1 1-64 0zm144-32h160c8.8 0 16 7.2 16 16s-7.2 16-16 16H288c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg>
                     </span>
                     <span class="nav-label">Transactions</span>
+                </div>
+                <div class="nav-item" data-page="finance">
+                    <span class="nav-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>
+                    </span>
+                    <span class="nav-label">Finance</span>
                 </div>
                 <div class="nav-item" data-page="settings">
                     <span class="nav-icon">
@@ -504,6 +512,124 @@
                     <!-- Transaction List -->
                     <div class="transaction-list">
                         <!-- Transactions will be loaded dynamically -->
+                    </div>
+                </section>
+
+                <!-- Finance Page -->
+                <section class="page" id="page-finance">
+                    <div class="tasks-header">
+                        <div>
+                            <h2 style="margin-bottom: 0.5rem;">Finance Overview</h2>
+                            <p style="color: var(--text-secondary); margin: 0;">Track budgets, goals, and financial health</p>
+                        </div>
+                    </div>
+
+                    <!-- Finance Overview Stats -->
+                    <div class="stats-grid finance-overview-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Net Income</div>
+                                <div class="stat-value" id="financeNetIncome">$0</div>
+                                <div class="stat-change positive" id="financeNetChange">↑ 0% from last month</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon blue">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Savings Rate</div>
+                                <div class="stat-value" id="financeSavingsRate">0%</div>
+                                <div class="stat-change" id="financeSavingsChange">↑ 0% improvement</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Budget Health</div>
+                                <div class="stat-value" id="financeBudgetHealth">0/0</div>
+                                <div class="stat-change" id="financeBudgetAlerts">0 alerts</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon pink">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Goal Progress</div>
+                                <div class="stat-value" id="financeGoalProgress">0/0</div>
+                                <div class="stat-change" id="financeGoalStatus">0 at risk</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cash Flow Chart -->
+                    <div class="finance-chart-section">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Cash Flow</h3>
+                                <div class="filter-tabs" id="cashFlowPeriod">
+                                    <button class="filter-tab active" data-period="6months">6 Months</button>
+                                    <button class="filter-tab" data-period="12months">12 Months</button>
+                                </div>
+                            </div>
+                            <div class="finance-chart-container">
+                                <canvas id="cashFlowChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Budgets Section -->
+                    <div class="finance-section">
+                        <div class="finance-section-header">
+                            <h3>Budgets</h3>
+                            <button class="btn btn-primary" id="addBudgetBtn">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                                New Budget
+                            </button>
+                        </div>
+                        <div class="budgets-grid" id="budgetsGrid">
+                            <!-- Budget cards will be loaded dynamically -->
+                        </div>
+                        <div class="finance-empty-state" id="budgetsEmpty" style="display: none;">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                            <p>No budgets yet</p>
+                            <span>Create your first budget to start tracking spending</span>
+                        </div>
+                    </div>
+
+                    <!-- Financial Goals Section -->
+                    <div class="finance-section">
+                        <div class="finance-section-header">
+                            <h3>Financial Goals</h3>
+                            <button class="btn btn-primary" id="addGoalBtn">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                                New Goal
+                            </button>
+                        </div>
+                        <div class="goals-list" id="goalsList">
+                            <!-- Goal items will be loaded dynamically -->
+                        </div>
+                        <div class="finance-empty-state" id="goalsEmpty" style="display: none;">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+                            <p>No financial goals yet</p>
+                            <span>Set goals to track your progress toward financial targets</span>
+                        </div>
+                    </div>
+
+                    <!-- Top Spending Categories -->
+                    <div class="finance-section">
+                        <div class="finance-section-header">
+                            <h3>Top Spending Categories</h3>
+                        </div>
+                        <div class="spending-categories-list" id="spendingCategoriesList">
+                            <!-- Category items will be loaded dynamically -->
+                        </div>
                     </div>
                 </section>
 
@@ -990,6 +1116,301 @@
         </div>
     </div>
 
+    <!-- Add Budget Modal -->
+    <div class="modal-overlay" id="addBudgetModal">
+        <div class="modal modal-budget">
+            <div class="modal-header">
+                <h3 id="budgetModalTitle">Create New Budget</h3>
+                <button class="modal-close" id="closeBudgetModal">&times;</button>
+            </div>
+            
+            <div class="budget-modal-content">
+                <div class="form-group">
+                    <label class="form-label">Budget Name</label>
+                    <input type="text" class="form-input" id="budgetName" placeholder="e.g., Marketing Budget">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Type</label>
+                        <select class="form-input" id="budgetType">
+                            <option value="category">Category-based</option>
+                            <option value="custom">Custom</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="budgetCategoryGroup">
+                        <label class="form-label">Category</label>
+                        <select class="form-input" id="budgetCategory">
+                            <option value="marketing">Marketing</option>
+                            <option value="software">Software</option>
+                            <option value="supplies">Supplies</option>
+                            <option value="salary">Salary</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Budget Amount ($)</label>
+                        <input type="number" class="form-input" id="budgetAmount" placeholder="5000" min="0" step="100">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Period</label>
+                        <select class="form-input" id="budgetPeriod">
+                            <option value="monthly">Monthly</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="yearly">Yearly</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Alert Threshold</label>
+                    <div class="threshold-slider-container">
+                        <input type="range" class="threshold-slider" id="budgetThreshold" min="50" max="100" value="80">
+                        <span class="threshold-value" id="thresholdValue">80%</span>
+                    </div>
+                    <small class="form-hint">Get warned when spending reaches this percentage</small>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Color</label>
+                    <div class="color-swatches" id="budgetColorSwatches">
+                        <button class="color-swatch" data-color="hsl(280, 60%, 55%)" style="background: hsl(280, 60%, 55%)"></button>
+                        <button class="color-swatch" data-color="hsl(220, 70%, 55%)" style="background: hsl(220, 70%, 55%)"></button>
+                        <button class="color-swatch" data-color="hsl(150, 70%, 45%)" style="background: hsl(150, 70%, 45%)"></button>
+                        <button class="color-swatch" data-color="hsl(30, 90%, 55%)" style="background: hsl(30, 90%, 55%)"></button>
+                        <button class="color-swatch" data-color="hsl(0, 80%, 60%)" style="background: hsl(0, 80%, 60%)"></button>
+                        <button class="color-swatch" data-color="hsl(180, 60%, 45%)" style="background: hsl(180, 60%, 45%)"></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelBudgetModal">Cancel</button>
+                <button class="btn btn-primary" id="submitBudget">Create Budget</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Budget Modal -->
+    <div class="modal-overlay" id="viewBudgetModal">
+        <div class="modal modal-view-budget">
+            <button class="modal-close" id="closeViewBudgetModal">&times;</button>
+            
+            <!-- Budget Header -->
+            <div class="budget-modal-header" id="budgetViewHeader">
+                <div class="budget-progress-ring">
+                    <svg viewBox="0 0 120 120">
+                        <circle class="progress-ring-bg" cx="60" cy="60" r="52"></circle>
+                        <circle class="progress-ring-fill" id="budgetProgressRing" cx="60" cy="60" r="52"></circle>
+                    </svg>
+                    <div class="progress-ring-text">
+                        <span class="progress-percent" id="budgetViewPercent">0%</span>
+                        <span class="progress-label">used</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Budget Info -->
+            <div class="budget-modal-info">
+                <h2 class="budget-modal-name" id="budgetViewName">Budget Name</h2>
+                <div class="budget-modal-amount">
+                    <span class="spent" id="budgetViewSpent">$0</span>
+                    <span class="separator">/</span>
+                    <span class="total" id="budgetViewTotal">$0</span>
+                </div>
+                <span class="budget-modal-status" id="budgetViewStatus">On Track</span>
+            </div>
+            
+            <!-- Budget Details -->
+            <div class="budget-modal-details">
+                <div class="budget-detail-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                    <div class="detail-content">
+                        <span class="detail-label">Period</span>
+                        <span class="detail-value" id="budgetViewPeriod">Monthly</span>
+                    </div>
+                </div>
+                <div class="budget-detail-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z"/></svg>
+                    <div class="detail-content">
+                        <span class="detail-label">Remaining</span>
+                        <span class="detail-value" id="budgetViewRemaining">$0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Transactions -->
+            <div class="budget-modal-transactions">
+                <h4>Recent Transactions</h4>
+                <div class="budget-transactions-list" id="budgetTransactionsList">
+                    <!-- Transactions will be loaded dynamically -->
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="budget-modal-footer">
+                <button class="btn btn-outline btn-danger" id="deleteBudgetBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                    Delete
+                </button>
+                <button class="btn btn-outline" id="closeViewBudgetBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Goal Modal -->
+    <div class="modal-overlay" id="addGoalModal">
+        <div class="modal modal-goal">
+            <div class="modal-header">
+                <h3 id="goalModalTitle">Create Financial Goal</h3>
+                <button class="modal-close" id="closeGoalModal">&times;</button>
+            </div>
+            
+            <div class="goal-modal-content">
+                <div class="form-group">
+                    <label class="form-label">Goal Name</label>
+                    <input type="text" class="form-input" id="goalName" placeholder="e.g., Q1 Revenue Target">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Target Amount ($)</label>
+                        <input type="number" class="form-input" id="goalAmount" placeholder="100000" min="0" step="1000">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Deadline</label>
+                        <input type="date" class="form-input" id="goalDeadline">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Goal Type</label>
+                    <div class="goal-type-options">
+                        <label class="goal-type-option">
+                            <input type="radio" name="goalType" value="income" checked>
+                            <div class="goal-type-card">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+                                <span>Income Target</span>
+                                <small>Track total income earned</small>
+                            </div>
+                        </label>
+                        <label class="goal-type-option">
+                            <input type="radio" name="goalType" value="savings">
+                            <div class="goal-type-card">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                                <span>Savings Goal</span>
+                                <small>Track net savings</small>
+                            </div>
+                        </label>
+                        <label class="goal-type-option">
+                            <input type="radio" name="goalType" value="expense_reduction">
+                            <div class="goal-type-card">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 18l2.29-2.29-4.88-4.88-4 4L2 7.41 3.41 6l6 6 4-4 6.3 6.29L22 12v6z"/></svg>
+                                <span>Reduce Spending</span>
+                                <small>Cut expenses in a category</small>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group" id="goalCategoryGroup" style="display: none;">
+                    <label class="form-label">Category to Reduce</label>
+                    <select class="form-input" id="goalCategory">
+                        <option value="marketing">Marketing</option>
+                        <option value="software">Software</option>
+                        <option value="supplies">Supplies</option>
+                        <option value="salary">Salary</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Color</label>
+                    <div class="color-swatches" id="goalColorSwatches">
+                        <button class="color-swatch selected" data-color="hsl(150, 70%, 45%)" style="background: hsl(150, 70%, 45%)"></button>
+                        <button class="color-swatch" data-color="hsl(220, 70%, 55%)" style="background: hsl(220, 70%, 55%)"></button>
+                        <button class="color-swatch" data-color="hsl(30, 90%, 55%)" style="background: hsl(30, 90%, 55%)"></button>
+                        <button class="color-swatch" data-color="hsl(280, 60%, 55%)" style="background: hsl(280, 60%, 55%)"></button>
+                        <button class="color-swatch" data-color="hsl(0, 80%, 60%)" style="background: hsl(0, 80%, 60%)"></button>
+                        <button class="color-swatch" data-color="hsl(180, 60%, 45%)" style="background: hsl(180, 60%, 45%)"></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelGoalModal">Cancel</button>
+                <button class="btn btn-primary" id="submitGoal">Create Goal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Goal Modal -->
+    <div class="modal-overlay" id="viewGoalModal">
+        <div class="modal modal-view-goal">
+            <button class="modal-close" id="closeViewGoalModal">&times;</button>
+            
+            <!-- Goal Header -->
+            <div class="goal-modal-header" id="goalViewHeader">
+                <div class="goal-icon-wrapper">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+                </div>
+            </div>
+            
+            <!-- Goal Info -->
+            <div class="goal-modal-info">
+                <h2 class="goal-modal-name" id="goalViewName">Goal Name</h2>
+                <span class="goal-modal-type" id="goalViewType">Income Target</span>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="goal-modal-progress">
+                <div class="goal-progress-bar-container">
+                    <div class="goal-progress-bar" id="goalProgressBar"></div>
+                </div>
+                <div class="goal-progress-labels">
+                    <span class="goal-current" id="goalViewCurrent">$0</span>
+                    <span class="goal-target" id="goalViewTarget">$0</span>
+                </div>
+                <div class="goal-progress-percent" id="goalViewPercent">0% complete</div>
+            </div>
+            
+            <!-- Goal Details -->
+            <div class="goal-modal-details">
+                <div class="goal-detail-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                    <div class="detail-content">
+                        <span class="detail-label">Deadline</span>
+                        <span class="detail-value" id="goalViewDeadline">Dec 31, 2025</span>
+                    </div>
+                </div>
+                <div class="goal-detail-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                    <div class="detail-content">
+                        <span class="detail-label">Days Remaining</span>
+                        <span class="detail-value" id="goalViewDays">0 days</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Goal Status -->
+            <div class="goal-modal-status-section">
+                <span class="goal-status-badge" id="goalViewStatus">On Track</span>
+            </div>
+            
+            <!-- Footer -->
+            <div class="goal-modal-footer">
+                <button class="btn btn-outline btn-danger" id="deleteGoalBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                    Delete
+                </button>
+                <button class="btn btn-outline" id="closeViewGoalBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Socket.IO Client -->
     <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
 
@@ -1012,6 +1433,7 @@
     <script src="scripts/components/team.js"></script>
     <script src="scripts/components/tasks.js"></script>
     <script src="scripts/components/transactions.js"></script>
+    <script src="scripts/components/finance.js"></script>
     <script src="scripts/components/settings.js"></script>
     <script src="scripts/components/notifications.js"></script>
     <script src="scripts/components/search.js"></script>

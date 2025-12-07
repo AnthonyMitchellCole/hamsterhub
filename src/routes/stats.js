@@ -339,4 +339,229 @@ router.get('/progress', (req, res) => {
     });
 });
 
+// GET /api/stats/finance - Comprehensive financial overview for Finance page
+router.get('/finance', (req, res) => {
+    const transData = readDB('transactions.json');
+    const budgetData = readDB('budgets.json');
+    
+    if (!transData) {
+        return res.status(500).json({ error: 'Failed to read transactions data' });
+    }
+    
+    const transactions = transData.transactions || [];
+    const budgets = budgetData?.budgets || [];
+    const goals = budgetData?.goals || [];
+    
+    const now = new Date();
+    const currentMonth = now.getMonth();
+    const currentYear = now.getFullYear();
+    const prevMonth = currentMonth === 0 ? 11 : currentMonth - 1;
+    const prevYear = currentMonth === 0 ? currentYear - 1 : currentYear;
+    
+    // Filter completed transactions
+    const completed = transactions.filter(t => t.status === 'completed');
+    
+    // Calculate totals
+    let totalIncome = 0;
+    let totalExpenses = 0;
+    let currentMonthIncome = 0;
+    let currentMonthExpenses = 0;
+    let prevMonthIncome = 0;
+    let prevMonthExpenses = 0;
+    
+    // Category spending tracking
+    const categorySpending = {};
+    
+    completed.forEach(t => {
+        const transDate = new Date(t.date);
+        const transMonth = transDate.getMonth();
+        const transYear = transDate.getFullYear();
+        
+        if (t.type === 'income') {
+            totalIncome += t.amount;
+            if (transMonth === currentMonth && transYear === currentYear) {
+                currentMonthIncome += t.amount;
+            }
+            if (transMonth === prevMonth && transYear === prevYear) {
+                prevMonthIncome += t.amount;
+            }
+        } else {
+            totalExpenses += t.amount;
+            if (transMonth === currentMonth && transYear === currentYear) {
+                currentMonthExpenses += t.amount;
+            }
+            if (transMonth === prevMonth && transYear === prevYear) {
+                prevMonthExpenses += t.amount;
+            }
+            // Track category spending
+            if (!categorySpending[t.category]) {
+                categorySpending[t.category] = 0;
+            }
+            categorySpending[t.category] += t.amount;
+        }
+    });
+    
+    // Net income calculations
+    const netIncome = totalIncome - totalExpenses;
+    const currentMonthNet = currentMonthIncome - currentMonthExpenses;
+    const prevMonthNet = prevMonthIncome - prevMonthExpenses;
+    
+    // Calculate net income change percentage
+    let netIncomeChange = 0;
+    if (prevMonthNet !== 0) {
+        netIncomeChange = Math.round(((currentMonthNet - prevMonthNet) / Math.abs(prevMonthNet)) * 100);
+    } else if (currentMonthNet > 0) {
+        netIncomeChange = 100;
+    }
+    
+    // Savings rate (net income / income * 100)
+    const savingsRate = currentMonthIncome > 0 ? 
+        Math.round((currentMonthNet / currentMonthIncome) * 100) : 0;
+    const prevSavingsRate = prevMonthIncome > 0 ?
+        Math.round((prevMonthNet / prevMonthIncome) * 100) : 0;
+    const savingsRateChange = savingsRate - prevSavingsRate;
+    
+    // Top spending categories (sorted by amount)
+    const topCategories = Object.entries(categorySpending)
+        .map(([category, amount]) => ({ category, amount }))
+        .sort((a, b) => b.amount - a.amount)
+        .slice(0, 5);
+    
+    // Budget health calculation
+    const activeBudgets = budgets.filter(b => b.isActive);
+    let budgetsOnTrack = 0;
+    let budgetsWarning = 0;
+    let budgetsOver = 0;
+    
+    activeBudgets.forEach(budget => {
+        // Calculate spent for this budget's category in current period
+        const monthStart = new Date(currentYear, currentMonth, 1);
+        const spent = completed
+            .filter(t => {
+                const transDate = new Date(t.date);
+                return t.type === 'expense' &&
+                       t.category === budget.category &&
+                       transDate >= monthStart;
+            })
+            .reduce((sum, t) => sum + t.amount, 0);
+        
+        const percentUsed = budget.amount > 0 ? (spent / budget.amount) * 100 : 0;
+        
+        if (percentUsed >= 100) {
+            budgetsOver++;
+        } else if (percentUsed >= budget.alertThreshold) {
+            budgetsWarning++;
+        } else {
+            budgetsOnTrack++;
+        }
+    });
+    
+    // Goal progress summary
+    const activeGoals = goals.filter(g => g.isActive);
+    let goalsCompleted = 0;
+    let goalsOnTrack = 0;
+    let goalsAtRisk = 0;
+    
+    activeGoals.forEach(goal => {
+        let currentAmount = 0;
+        
+        if (goal.type === 'income') {
+            currentAmount = totalIncome;
+        } else if (goal.type === 'savings') {
+            currentAmount = Math.max(0, netIncome);
+        } else if (goal.type === 'expense_reduction' && goal.category) {
+            const spent = categorySpending[goal.category] || 0;
+            currentAmount = Math.max(0, goal.targetAmount - spent);
+        }
+        
+        const percentComplete = goal.targetAmount > 0 ? 
+            (currentAmount / goal.targetAmount) * 100 : 0;
+        
+        const deadline = new Date(goal.deadline);
+        const daysRemaining = Math.ceil((deadline - now) / (1000 * 60 * 60 * 24));
+        
+        if (percentComplete >= 100) {
+            goalsCompleted++;
+        } else if (daysRemaining < 30 && percentComplete < 75) {
+            goalsAtRisk++;
+        } else {
+            goalsOnTrack++;
+        }
+    });
+    
+    // Monthly cash flow data (last 6 months)
+    const cashFlowData = [];
+    for (let i = 5; i >= 0; i--) {
+        const monthDate = new Date(currentYear, currentMonth - i, 1);
+        const monthEnd = new Date(monthDate.getFullYear(), monthDate.getMonth() + 1, 0);
+        
+        const monthIncome = completed
+            .filter(t => {
+                const transDate = new Date(t.date);
+                return t.type === 'income' &&
+                       transDate >= monthDate &&
+                       transDate <= monthEnd;
+            })
+            .reduce((sum, t) => sum + t.amount, 0);
+        
+        const monthExpenses = completed
+            .filter(t => {
+                const transDate = new Date(t.date);
+                return t.type === 'expense' &&
+                       transDate >= monthDate &&
+                       transDate <= monthEnd;
+            })
+            .reduce((sum, t) => sum + t.amount, 0);
+        
+        const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        
+        cashFlowData.push({
+            month: monthNames[monthDate.getMonth()],
+            income: monthIncome,
+            expenses: monthExpenses,
+            net: monthIncome - monthExpenses
+        });
+    }
+    
+    res.json({
+        // Overview stats
+        netIncome,
+        netIncomeChange,
+        currentMonthNet,
+        currentMonthIncome,
+        currentMonthExpenses,
+        
+        // Savings
+        savingsRate,
+        savingsRateChange,
+        
+        // Budget health
+        budgetHealth: {
+            total: activeBudgets.length,
+            onTrack: budgetsOnTrack,
+            warning: budgetsWarning,
+            over: budgetsOver
+        },
+        
+        // Goal progress
+        goalProgress: {
+            total: activeGoals.length,
+            completed: goalsCompleted,
+            onTrack: goalsOnTrack,
+            atRisk: goalsAtRisk
+        },
+        
+        // Top categories
+        topSpendingCategories: topCategories,
+        
+        // Cash flow chart data
+        cashFlow: {
+            labels: cashFlowData.map(d => d.month),
+            income: cashFlowData.map(d => d.income),
+            expenses: cashFlowData.map(d => d.expenses),
+            net: cashFlowData.map(d => d.net)
+        }
+    });
+});
+
 module.exports = router;
