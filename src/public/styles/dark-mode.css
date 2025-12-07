@@ -300,3 +300,18 @@
 [data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
     background: var(--gray-light);
 }
+
+/* ========================================
+   Sidebar Theme Toggle Dark Mode
+   ======================================== */
+
+[data-theme="dark"] .sidebar-theme-switch:focus-within .theme-switch__container {
+    outline-color: var(--primary);
+}
+
+[data-theme="dark"] .sidebar-theme-switch:hover .theme-switch__checkbox:checked + .theme-switch__container {
+    box-shadow: 
+        0em -0.062em 0.062em rgba(0, 0, 0, 0.4),
+        0em 0.062em 0.125em rgba(255, 255, 255, 0.2),
+        0 0 1.25em rgba(100, 130, 200, 0.6);
+}

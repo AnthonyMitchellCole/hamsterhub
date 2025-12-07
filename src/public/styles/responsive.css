@@ -22,6 +22,12 @@
     .toggle-label {
         opacity: 0;
     }
+
+    /* Theme toggle - smaller on collapsed sidebar */
+    .sidebar-theme-switch {
+        --toggle-size: 10px;
+        padding: 0.5rem 0;
+    }
     
     .main-content {
         margin-left: var(--sidebar-collapsed);

@@ -58,6 +58,31 @@ const NavigationModule = {
             self.navigateTo(page, $(this));
         });
 
+        // Sidebar theme toggle
+        $('#sidebarThemeToggle .theme-switch__checkbox').on('change', async function() {
+            const isDark = $(this).is(':checked');
+            SoundManager.play('tick');
+            
+            // Apply theme immediately
+            ThemeManager.applyTheme(isDark);
+            
+            // Sync settings page toggle
+            $('#darkModeToggle').toggleClass('active', isDark);
+            
+            // Save preference to backend
+            if (AppState.currentUser) {
+                try {
+                    await HamsterAPI.user.updatePreferences({ darkMode: isDark });
+                    AppState.currentUser.preferences.darkMode = isDark;
+                } catch (error) {
+                    console.error('Failed to save theme preference:', error);
+                    // Revert on error
+                    ThemeManager.applyTheme(!isDark);
+                    $('#darkModeToggle').toggleClass('active', !isDark);
+                }
+            }
+        });
+
         // Escape key handler for closing modals/drawers
         $(document).on('keydown', function(e) {
             if (e.key === 'Escape') {

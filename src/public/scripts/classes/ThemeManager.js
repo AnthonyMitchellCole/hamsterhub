@@ -15,8 +15,21 @@ const ThemeManager = {
         }
         // Sync to localStorage for early theme detection on next load
         localStorage.setItem('hamsterhub-darkMode', isDark ? 'true' : 'false');
+        // Sync sidebar theme toggle checkbox
+        this.syncSidebarToggle(isDark);
         // Update Chart.js colors if charts exist
         this.updateChartTheme(isDark);
+    },
+
+    /**
+     * Sync sidebar theme toggle checkbox state
+     * @param {boolean} isDark - Whether dark theme is active
+     */
+    syncSidebarToggle(isDark) {
+        const checkbox = document.querySelector('#sidebarThemeToggle .theme-switch__checkbox');
+        if (checkbox) {
+            checkbox.checked = isDark;
+        }
     },
 
     /**
