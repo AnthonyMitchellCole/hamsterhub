@@ -102,6 +102,47 @@ All data is stored as JSON in `/data`. Files can be directly edited when server 
 - **Database**: JSON files (no external DB required)
 - **Font**: Nunito (Google Fonts CDN)
 
+## CSS Guidelines
+
+### File Size Limit
+- **Maximum 500 lines per CSS file** - Split larger files into focused modules
+
+### CSS File Structure
+CSS files are loaded in order in `app.html`. Location: `/src/public/styles/`
+
+| File | Purpose | ~Lines |
+|------|---------|--------|
+| `variables.css` | CSS custom properties, dark/light themes | 95 |
+| `style.css` | Reset & base styles | 75 |
+| `spinner.css` | Loading overlay & hamster animation | 274 |
+| `app.css` | Layout (sidebar, header, main content) | 325 |
+| `cards.css` | Cards, stats, activity feed, quick actions | 160 |
+| `buttons.css` | Buttons & charts section | 70 |
+| `team.css` | Team grid & cards | 110 |
+| `tasks.css` | Tasks list, cards, filters, progress | 190 |
+| `transactions.css` | Transaction list & cards | 145 |
+| `forms.css` | Form inputs, toggles, volume control | 290 |
+| `settings.css` | Settings page layout | 95 |
+| `modals.css` | Modal base & team member modal | 345 |
+| `modal-transaction.css` | Transaction view modal | 420 |
+| `notifications.css` | Notification drawer | 310 |
+| `search.css` | Global search dropdown | 340 |
+| `gametime.css` | Game time controls | 160 |
+| `dark-mode.css` | Dark theme overrides | 175 |
+| `responsive.css` | Media queries | 90 |
+
+### Organization Principles
+1. **One component/feature per file** - Keep styles focused
+2. **Dark mode in separate file** - All `[data-theme="dark"]` overrides in `dark-mode.css`
+3. **Responsive styles separate** - All `@media` queries in `responsive.css`
+4. **Shared animations** - Keyframes can be duplicated across files if only used locally; common ones go in the file where first defined
+
+### When Adding New CSS
+1. Identify the appropriate existing file, or create a new focused file
+2. If a file approaches 500 lines, split it by sub-component
+3. Add new files to `app.html` in logical order (before dark-mode.css and responsive.css)
+4. Update this table when adding new CSS files
+
 ## Notes
 - Port configurable via `PORT` env variable
 - CORS enabled for all origins

@@ -1,0 +1,170 @@
+/* ========================================
+    Game Time Controls
+    ======================================== */
+
+.game-time-container {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding-right: 1rem;
+    border-right: 1px solid var(--gray-lighter);
+    margin-right: 0.5rem;
+}
+
+/* Play/Pause Toggle Button */
+.game-time-toggle {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    background: var(--bg-main);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    cursor: pointer;
+}
+
+.game-time-toggle:hover {
+    background: var(--cream);
+    transform: scale(1.05);
+}
+
+.game-time-toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: var(--gray-dark);
+    transition: all var(--transition-fast);
+}
+
+/* Show play icon by default, hide pause */
+.game-time-toggle .play-icon {
+    display: block;
+}
+
+.game-time-toggle .pause-icon {
+    display: none;
+}
+
+/* When playing, show pause icon and hide play */
+.game-time-toggle.playing .play-icon {
+    display: none;
+}
+
+.game-time-toggle.playing .pause-icon {
+    display: block;
+}
+
+.game-time-toggle.playing {
+    background: var(--primary);
+    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.35);
+}
+
+.game-time-toggle.playing svg {
+    fill: white;
+}
+
+.game-time-toggle.playing:hover {
+    background: var(--primary-dark);
+    transform: scale(1.05);
+}
+
+/* Playing state pulse animation */
+@keyframes playingPulse {
+    0%, 100% {
+        box-shadow: 0 4px 12px rgba(230, 126, 34, 0.35);
+    }
+    50% {
+        box-shadow: 0 4px 20px rgba(230, 126, 34, 0.55);
+    }
+}
+
+.game-time-toggle.playing {
+    animation: playingPulse 2s ease-in-out infinite;
+}
+
+/* Time Display */
+.game-time-display {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.125rem;
+    min-width: 110px;
+}
+
+.game-time-day {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    line-height: 1;
+}
+
+.game-time-date {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.game-time-clock {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+/* Tick animation for clock */
+@keyframes timeTick {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.game-time-clock.time-tick {
+    animation: timeTick 0.2s ease-out;
+}
+
+/* Status indicator dot when playing */
+.game-time-container::before {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: hsl(150, 70%, 45%);
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0);
+    transition: all var(--transition-fast);
+}
+
+.game-time-toggle.playing ~ .game-time-display .game-time-clock::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: hsl(150, 70%, 45%);
+    border-radius: 50%;
+    margin-right: 0.375rem;
+    animation: statusPulse 2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.2);
+    }
+}
