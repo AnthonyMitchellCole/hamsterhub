@@ -14,8 +14,9 @@
       "type": "transaction_added",
       "title": "New Income Recorded",
       "message": "Payment of $2,500 received from Acorn Industries",
-      "read": false,
+      "read": true,
       "link": "transactions",
+      "linkId": "1",
       "createdAt": "2025-12-06T09:30:00Z"
     },
     {
@@ -25,6 +26,7 @@
       "message": "Hazel has joined HamsterHub as a Marketing Specialist",
       "read": true,
       "link": "team",
+      "linkId": "3",
       "createdAt": "2025-12-06T09:00:00Z"
     },
     {

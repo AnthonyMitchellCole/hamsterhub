@@ -387,6 +387,164 @@ $(document).ready(function() {
     });
 
     // ========================================
+    // View Transaction Modal Functions
+    // ========================================
+    function openTransactionModal(transactionId) {
+        const transaction = transactions.find(t => t.id === transactionId || t.id === String(transactionId));
+        if (!transaction) return;
+
+        const isIncome = transaction.type === 'income';
+        const typeClass = isIncome ? 'type-income' : 'type-expense';
+
+        // Update header styling based on type
+        $('#transactionModalHeader').removeClass('type-income type-expense').addClass(typeClass);
+        
+        // Update icon
+        const iconSvg = isIncome
+            ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>'
+            : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 18l2.29-2.29-4.88-4.88-4 4L2 7.41 3.41 6l6 6 4-4 6.3 6.29L22 12v6z"/></svg>';
+        $('#transactionModalIcon')
+            .html(iconSvg)
+            .removeClass('type-income type-expense')
+            .addClass(typeClass);
+
+        // Update amount
+        const amountPrefix = isIncome ? '+' : '-';
+        $('#transactionModalAmount')
+            .text(amountPrefix + '$' + transaction.amount.toLocaleString())
+            .removeClass('type-income type-expense')
+            .addClass(typeClass);
+
+        // Update status
+        $('#transactionModalStatus')
+            .text(transaction.status)
+            .removeClass('completed pending cancelled')
+            .addClass(transaction.status);
+
+        // Update info
+        $('#transactionModalDescription').text(transaction.description);
+        $('#transactionModalCategory').text(transaction.category);
+
+        // Update date
+        $('#transactionDateValue').text(formatFullDate(transaction.date));
+
+        // Update reference
+        if (transaction.reference) {
+            $('#transactionReferenceValue').text(transaction.reference);
+            $('#transactionModalReference').removeClass('hidden');
+        } else {
+            $('#transactionModalReference').addClass('hidden');
+        }
+
+        // Update created/updated times
+        $('#transactionCreatedValue').text(formatDateTime(transaction.createdAt));
+        $('#transactionUpdatedValue').text(formatDateTime(transaction.updatedAt));
+
+        // Update client section
+        if (transaction.client && transaction.client.name) {
+            const clientInitial = transaction.client.name.charAt(0).toUpperCase();
+            $('#transactionClientAvatar').text(clientInitial);
+            $('#transactionClientName').text(transaction.client.name);
+            $('#transactionClientEmail').text(transaction.client.email || 'No email provided');
+            $('#transactionModalClient').removeClass('hidden');
+        } else {
+            $('#transactionModalClient').addClass('hidden');
+        }
+
+        // Update assignee section
+        if (transaction.assignedTo) {
+            const assignee = teamMembers.find(m => m.id === transaction.assignedTo || m.id === String(transaction.assignedTo));
+            if (assignee) {
+                const assigneeInitial = assignee.name.charAt(0).toUpperCase();
+                $('#transactionAssigneeAvatar')
+                    .text(assigneeInitial)
+                    .css('background', `linear-gradient(135deg, ${assignee.avatarColor}, ${adjustHsl(assignee.avatarColor, 15)})`);
+                $('#transactionAssigneeName').text(assignee.name);
+                $('#transactionAssigneeRole').text(assignee.role);
+                $('#transactionAssigneeCard').data('member-id', assignee.id);
+                $('#transactionModalAssignee').removeClass('hidden');
+            } else {
+                $('#transactionModalAssignee').addClass('hidden');
+            }
+        } else {
+            $('#transactionModalAssignee').addClass('hidden');
+        }
+
+        // Update tags section
+        if (transaction.tags && transaction.tags.length > 0) {
+            renderTransactionModalTags(transaction.tags);
+            $('#transactionModalTags').removeClass('hidden');
+        } else {
+            $('#transactionModalTags').addClass('hidden');
+        }
+
+        // Show modal
+        $('#viewTransactionModal').addClass('active');
+        $('body').css('overflow', 'hidden');
+    }
+
+    function closeTransactionModal() {
+        $('#viewTransactionModal').removeClass('active');
+        $('body').css('overflow', '');
+    }
+
+    function renderTransactionModalTags(tags) {
+        const $container = $('#transactionTagsList');
+        $container.empty();
+
+        tags.forEach((tag, index) => {
+            const delay = index * 0.05;
+            const html = `<span class="transaction-tag" style="animation-delay: ${delay}s">${tag}</span>`;
+            $container.append(html);
+        });
+    }
+
+    function formatFullDate(dateString) {
+        if (!dateString) return 'N/A';
+        const date = new Date(dateString);
+        const options = { month: 'short', day: 'numeric', year: 'numeric' };
+        return date.toLocaleDateString('en-US', options);
+    }
+
+    function formatDateTime(dateString) {
+        if (!dateString) return 'N/A';
+        const date = new Date(dateString);
+        const dateOptions = { month: 'short', day: 'numeric', year: 'numeric' };
+        const timeOptions = { hour: 'numeric', minute: '2-digit', hour12: true };
+        return date.toLocaleDateString('en-US', dateOptions) + ' at ' + date.toLocaleTimeString('en-US', timeOptions);
+    }
+
+    // Transaction card click - open transaction modal
+    $(document).on('click', '.transaction-card', function() {
+        const transactionId = $(this).data('id');
+        openTransactionModal(transactionId);
+    });
+
+    // Close transaction modal handlers
+    $('#closeViewTransactionModal, #closeTransactionModalBtn').on('click', function() {
+        closeTransactionModal();
+    });
+
+    $('#viewTransactionModal').on('click', function(e) {
+        if ($(e.target).is('#viewTransactionModal')) {
+            closeTransactionModal();
+        }
+    });
+
+    // Click on assignee to view team member
+    $('#transactionAssigneeCard').on('click', function() {
+        const memberId = $(this).data('member-id');
+        if (memberId) {
+            closeTransactionModal();
+            // Navigate to team page and open member modal
+            $('[data-page="team"]').click();
+            setTimeout(() => {
+                openMemberModal(memberId);
+            }, 400);
+        }
+    });
+
+    // ========================================
     // Tasks Functions
     // ========================================
     async function loadTasks() {
@@ -1140,7 +1298,7 @@ $(document).ready(function() {
             const readClass = notification.read ? 'read' : 'unread';
 
             const html = `
-                <div class="notification-item ${readClass}" data-id="${notification.id}" data-link="${notification.link || ''}" style="animation-delay: ${index * 0.05}s">
+                <div class="notification-item ${readClass}" data-id="${notification.id}" data-link="${notification.link || ''}" data-link-id="${notification.linkId || ''}" style="animation-delay: ${index * 0.05}s">
                     <div class="notification-item-icon" style="background: ${config.bg}; color: ${config.color};">
                         ${config.icon}
                     </div>
@@ -1189,6 +1347,18 @@ $(document).ready(function() {
             if (link) {
                 closeNotificationDrawer();
                 $(`[data-page="${link}"]`).click();
+                
+                // Open specific item modal if linkId exists
+                const linkId = $(this).data('link-id');
+                if (linkId) {
+                    setTimeout(() => {
+                        if (link === 'transactions') {
+                            openTransactionModal(linkId);
+                        } else if (link === 'team') {
+                            openMemberModal(linkId);
+                        }
+                    }, 400);
+                }
             }
         });
 
@@ -1308,6 +1478,9 @@ $(document).ready(function() {
             }
             if ($('#viewMemberModal').hasClass('active')) {
                 closeMemberModal();
+            }
+            if ($('#viewTransactionModal').hasClass('active')) {
+                closeTransactionModal();
             }
         }
     });
@@ -1599,15 +1772,10 @@ $(document).ready(function() {
             }, 400);
         }
         
-        // For transactions - highlight/scroll to item
+        // For transactions - open modal
         if (type === 'transaction') {
             setTimeout(() => {
-                const $transCard = $(`.transaction-card[data-id="${id}"]`);
-                if ($transCard.length) {
-                    $transCard[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    $transCard.addClass('highlight-flash');
-                    setTimeout(() => $transCard.removeClass('highlight-flash'), 2000);
-                }
+                openTransactionModal(id);
             }, 400);
         }
     }
