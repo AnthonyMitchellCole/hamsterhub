@@ -95,9 +95,11 @@ class GameClock {
         console.log('🕐 Game clock paused (speed reset to 1x)');
     }
 
-    // Set speed multiplier (1, 2, or 3)
+    // Set speed multiplier (1, 2, 3, or 10)
     setSpeed(multiplier) {
-        this.speedMultiplier = Math.max(1, Math.min(3, Math.floor(multiplier)));
+        const validSpeeds = [1, 2, 3, 10];
+        const speed = Math.floor(multiplier);
+        this.speedMultiplier = validSpeeds.includes(speed) ? speed : 1;
         this.saveState();
         this.broadcast();
         console.log(`🕐 Game clock speed set to ${this.speedMultiplier}x`);

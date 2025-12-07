@@ -127,7 +127,7 @@ $(document).ready(function() {
         $speed.attr('title', 'Speed: ' + speed + 'x');
         
         // Update classes for styling
-        $speed.removeClass('speed-1x speed-2x speed-3x');
+        $speed.removeClass('speed-1x speed-2x speed-3x speed-10x');
         $speed.addClass('speed-' + speed + 'x');
         
         // Add animation class briefly
@@ -135,10 +135,11 @@ $(document).ready(function() {
         setTimeout(() => $speed.removeClass('speed-change'), 300);
     }
 
-    // Cycle through speeds: 1 -> 2 -> 3 -> 1
+    // Cycle through speeds: 1 -> 2 -> 3 -> 10 -> 1
     function cycleGameTimeSpeed() {
         const currentSpeed = gameTimeState.speedMultiplier;
-        const newSpeed = currentSpeed >= 3 ? 1 : currentSpeed + 1;
+        const speedCycle = { 1: 2, 2: 3, 3: 10, 10: 1 };
+        const newSpeed = speedCycle[currentSpeed] || 1;
         socket.emit('set-speed', newSpeed);
     }
 

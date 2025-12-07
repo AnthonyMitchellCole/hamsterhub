@@ -163,6 +163,25 @@
     background: var(--primary-dark);
 }
 
+/* Speed 10x - Maximum/Intense state */
+.game-time-speed.speed-10x {
+    background: linear-gradient(135deg, hsl(15, 90%, 50%) 0%, hsl(0, 85%, 55%) 100%);
+    box-shadow: 0 3px 12px rgba(220, 80, 50, 0.45);
+}
+
+.game-time-speed.speed-10x .speed-label {
+    color: white;
+    font-size: 0.75rem;
+}
+
+.game-time-speed.speed-10x .speed-icon {
+    fill: white;
+}
+
+.game-time-speed.speed-10x:hover {
+    background: linear-gradient(135deg, hsl(15, 90%, 45%) 0%, hsl(0, 85%, 50%) 100%);
+}
+
 /* Speed change animation */
 @keyframes speedPop {
     0% {
@@ -192,6 +211,20 @@
 
 .game-time-speed.speed-3x {
     animation: speedPulse 1.5s ease-in-out infinite;
+}
+
+/* Faster pulse for 10x speed */
+@keyframes speedPulse10x {
+    0%, 100% {
+        box-shadow: 0 3px 12px rgba(220, 80, 50, 0.45);
+    }
+    50% {
+        box-shadow: 0 3px 20px rgba(220, 80, 50, 0.7);
+    }
+}
+
+.game-time-speed.speed-10x {
+    animation: speedPulse10x 1s ease-in-out infinite;
 }
 
 /* Time Display */
