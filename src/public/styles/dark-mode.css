@@ -210,6 +210,76 @@
     border-color: var(--bg-card);
 }
 
+/* Chart Navigation */
+[data-theme="dark"] .chart-nav-btn {
+    background: var(--bg-main);
+    border-color: var(--gray-lighter);
+}
+
+[data-theme="dark"] .chart-nav-btn:hover {
+    background: var(--gray-lighter);
+    border-color: var(--primary);
+}
+
+[data-theme="dark"] .chart-nav-btn svg {
+    fill: var(--text-muted);
+}
+
+[data-theme="dark"] .chart-nav-btn:hover svg {
+    fill: var(--primary);
+}
+
+[data-theme="dark"] .chart-nav-btn.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Chart Dots */
+[data-theme="dark"] .chart-dot {
+    background: var(--bg-main);
+    border-color: var(--gray-lighter);
+}
+
+[data-theme="dark"] .chart-dot svg {
+    fill: var(--text-muted);
+}
+
+[data-theme="dark"] .chart-dot span {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .chart-dot:hover {
+    background: var(--gray-lighter);
+    border-color: var(--primary-light);
+}
+
+[data-theme="dark"] .chart-dot:hover svg {
+    fill: var(--primary-light);
+}
+
+[data-theme="dark"] .chart-dot:hover span {
+    color: var(--primary-light);
+}
+
+[data-theme="dark"] .chart-dot.active {
+    background: linear-gradient(135deg, hsl(30, 40%, 22%) 0%, hsl(30, 35%, 18%) 100%);
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.25);
+}
+
+[data-theme="dark"] .chart-dot.active svg {
+    fill: var(--primary);
+}
+
+[data-theme="dark"] .chart-dot.active span {
+    color: var(--primary);
+}
+
+/* Chart Subtitle */
+[data-theme="dark"] .chart-subtitle {
+    color: var(--text-muted);
+}
+
 /* Scrollbars for dark mode */
 [data-theme="dark"] ::-webkit-scrollbar {
     width: 8px;

@@ -7,8 +7,20 @@ $(document).ready(function() {
     let transactions = [];
     let notifications = [];
     let currentUser = null;
+    
+    // Chart instances
     let weeklyChart = null;
     let taskChart = null;
+    let transactionLineChart = null;
+    let transactionRadialChart = null;
+    
+    // Chart carousel state
+    let currentChartPage = 0;
+    const totalChartPages = 2;
+    let chartDataCache = {
+        tasks: null,
+        transactions: null
+    };
 
     // ========================================
     // Game Time State & Socket.IO
@@ -226,17 +238,24 @@ $(document).ready(function() {
         const gridColor = isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)';
         const textColor = isDark ? 'hsl(0, 0%, 80%)' : 'hsl(0, 0%, 40%)';
         
-        if (weeklyChart) {
-            weeklyChart.options.scales.y.grid.color = gridColor;
-            weeklyChart.options.scales.y.ticks.color = textColor;
-            weeklyChart.options.scales.x.ticks.color = textColor;
-            weeklyChart.options.plugins.legend.labels.color = textColor;
-            weeklyChart.update('none'); // 'none' mode for instant update without animation
-        }
-        if (taskChart) {
-            taskChart.options.plugins.legend.labels.color = textColor;
-            taskChart.update('none');
-        }
+        // Update line charts (weekly and transaction)
+        [weeklyChart, transactionLineChart].forEach(chart => {
+            if (chart) {
+                chart.options.scales.y.grid.color = gridColor;
+                chart.options.scales.y.ticks.color = textColor;
+                chart.options.scales.x.ticks.color = textColor;
+                chart.options.plugins.legend.labels.color = textColor;
+                chart.update('none');
+            }
+        });
+        
+        // Update radial/doughnut charts
+        [taskChart, transactionRadialChart].forEach(chart => {
+            if (chart) {
+                chart.options.plugins.legend.labels.color = textColor;
+                chart.update('none');
+            }
+        });
     }
 
     // ========================================
@@ -277,15 +296,21 @@ $(document).ready(function() {
     // ========================================
     async function loadDashboard() {
         try {
-            const [stats, chartData, activities] = await Promise.all([
+            const [stats, taskChartData, transactionChartData, activities] = await Promise.all([
                 HamsterAPI.stats.getDashboard(),
                 HamsterAPI.stats.getCharts(),
+                HamsterAPI.stats.getTransactionCharts(),
                 HamsterAPI.activities.getRecent(4)
             ]);
             
+            // Cache chart data
+            chartDataCache.tasks = taskChartData;
+            chartDataCache.transactions = transactionChartData;
+            
             renderStats(stats);
-            renderCharts(chartData);
+            renderAllCharts();
             renderActivities(activities);
+            initChartNavigation();
         } catch (error) {
             console.error('Failed to load dashboard:', error);
         }
@@ -322,10 +347,167 @@ $(document).ready(function() {
             .text('↑ ' + stats.projectsCompleted + ' completed');
     }
 
-    function renderCharts(chartData) {
+    // Render all charts (both pages)
+    function renderAllCharts() {
+        renderTransactionCharts(chartDataCache.transactions);
+        renderTaskCharts(chartDataCache.tasks);
+    }
+
+    // Render Transaction Charts (Page 0)
+    function renderTransactionCharts(chartData) {
+        if (!chartData) return;
+        
+        // Destroy existing charts if they exist
+        if (transactionLineChart) transactionLineChart.destroy();
+        if (transactionRadialChart) transactionRadialChart.destroy();
+
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const gridColor = isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)';
+        const textColor = isDark ? 'hsl(0, 0%, 80%)' : 'hsl(0, 0%, 40%)';
+
+        // Revenue Trend Line Chart
+        const lineCtx = document.getElementById('transactionLineChart');
+        if (lineCtx) {
+            transactionLineChart = new Chart(lineCtx, {
+                type: 'line',
+                data: {
+                    labels: chartData.weekly.labels,
+                    datasets: [{
+                        label: 'Income',
+                        data: chartData.weekly.income,
+                        borderColor: 'hsl(150, 70%, 45%)',
+                        backgroundColor: 'hsla(150, 70%, 45%, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: 'hsl(150, 70%, 45%)',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    }, {
+                        label: 'Expenses',
+                        data: chartData.weekly.expenses,
+                        borderColor: 'hsl(0, 70%, 60%)',
+                        backgroundColor: 'hsla(0, 70%, 60%, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: 'hsl(0, 70%, 60%)',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    animation: {
+                        duration: 800,
+                        easing: 'easeOutQuart'
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 20,
+                                font: { family: 'Nunito', size: 12 },
+                                color: textColor
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': $' + context.raw.toLocaleString();
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: gridColor },
+                            ticks: { 
+                                font: { family: 'Nunito' },
+                                color: textColor,
+                                callback: function(value) {
+                                    return '$' + value.toLocaleString();
+                                }
+                            }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { family: 'Nunito' }, color: textColor }
+                        }
+                    },
+                    interaction: { intersect: false, mode: 'index' }
+                }
+            });
+        }
+
+        // Income by Category Radial Chart
+        const radialCtx = document.getElementById('transactionRadialChart');
+        if (radialCtx) {
+            // If no data, show placeholder
+            const hasData = chartData.categoryBreakdown.data.some(v => v > 0);
+            
+            transactionRadialChart = new Chart(radialCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: hasData ? chartData.categoryBreakdown.labels : ['No Data'],
+                    datasets: [{
+                        data: hasData ? chartData.categoryBreakdown.data : [1],
+                        backgroundColor: hasData ? chartData.categoryBreakdown.colors : ['hsl(0, 0%, 85%)'],
+                        borderColor: isDark ? 'hsl(220, 15%, 25%)' : '#fff',
+                        borderWidth: 3,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    cutout: '65%',
+                    animation: {
+                        duration: 800,
+                        easing: 'easeOutQuart'
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 15,
+                                font: { family: 'Nunito', size: 11 },
+                                color: textColor
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    if (!hasData) return 'No transactions yet';
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((context.raw / total) * 100);
+                                    return context.label + ': $' + context.raw.toLocaleString() + ' (' + percentage + '%)';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    // Render Task Charts (Page 1)
+    function renderTaskCharts(chartData) {
+        if (!chartData) return;
+        
         // Destroy existing charts if they exist
         if (weeklyChart) weeklyChart.destroy();
         if (taskChart) taskChart.destroy();
+
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const gridColor = isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)';
+        const textColor = isDark ? 'hsl(0, 0%, 80%)' : 'hsl(0, 0%, 40%)';
 
         // Weekly Progress Chart
         const weeklyCtx = document.getElementById('weeklyChart');
@@ -349,11 +531,11 @@ $(document).ready(function() {
                     }, {
                         label: 'Tasks Added',
                         data: chartData.weekly.tasksAdded,
-                        borderColor: 'hsl(0, 90%, 75%)',
-                        backgroundColor: 'hsla(0, 90%, 75%, 0.1)',
+                        borderColor: 'hsl(220, 70%, 55%)',
+                        backgroundColor: 'hsla(220, 70%, 55%, 0.1)',
                         tension: 0.4,
                         fill: true,
-                        pointBackgroundColor: 'hsl(0, 90%, 75%)',
+                        pointBackgroundColor: 'hsl(220, 70%, 55%)',
                         pointBorderColor: '#fff',
                         pointBorderWidth: 2,
                         pointRadius: 5,
@@ -363,25 +545,30 @@ $(document).ready(function() {
                 options: {
                     responsive: true,
                     maintainAspectRatio: true,
+                    animation: {
+                        duration: 800,
+                        easing: 'easeOutQuart'
+                    },
                     plugins: {
                         legend: {
                             position: 'top',
                             labels: {
                                 usePointStyle: true,
                                 padding: 20,
-                                font: { family: 'Nunito', size: 12 }
+                                font: { family: 'Nunito', size: 12 },
+                                color: textColor
                             }
                         }
                     },
                     scales: {
                         y: {
                             beginAtZero: true,
-                            grid: { color: 'rgba(0, 0, 0, 0.05)' },
-                            ticks: { font: { family: 'Nunito' } }
+                            grid: { color: gridColor },
+                            ticks: { font: { family: 'Nunito' }, color: textColor }
                         },
                         x: {
                             grid: { display: false },
-                            ticks: { font: { family: 'Nunito' } }
+                            ticks: { font: { family: 'Nunito' }, color: textColor }
                         }
                     },
                     interaction: { intersect: false, mode: 'index' }
@@ -399,7 +586,7 @@ $(document).ready(function() {
                     datasets: [{
                         data: chartData.taskDistribution.data,
                         backgroundColor: chartData.taskDistribution.colors,
-                        borderColor: '#fff',
+                        borderColor: isDark ? 'hsl(220, 15%, 25%)' : '#fff',
                         borderWidth: 3,
                         hoverOffset: 10
                     }]
@@ -408,13 +595,18 @@ $(document).ready(function() {
                     responsive: true,
                     maintainAspectRatio: true,
                     cutout: '65%',
+                    animation: {
+                        duration: 800,
+                        easing: 'easeOutQuart'
+                    },
                     plugins: {
                         legend: {
                             position: 'bottom',
                             labels: {
                                 usePointStyle: true,
-                                padding: 20,
-                                font: { family: 'Nunito', size: 12 }
+                                padding: 15,
+                                font: { family: 'Nunito', size: 11 },
+                                color: textColor
                             }
                         }
                     }
@@ -422,6 +614,79 @@ $(document).ready(function() {
             });
         }
     }
+
+    // ========================================
+    // Chart Navigation
+    // ========================================
+    function initChartNavigation() {
+        // Set initial state
+        updateChartNavState();
+    }
+
+    function switchChartPage(newPage, direction = 'auto') {
+        if (newPage === currentChartPage) return;
+        if (newPage < 0 || newPage >= totalChartPages) return;
+        
+        SoundManager.play('lightPop');
+        
+        const $pages = $('.charts-page');
+        const $currentPage = $pages.filter('.active');
+        const $newPage = $pages.filter(`[data-page="${newPage}"]`);
+        
+        // Determine direction if auto
+        if (direction === 'auto') {
+            direction = newPage > currentChartPage ? 'right' : 'left';
+        }
+        
+        // Animate out current page
+        $currentPage.removeClass('active slide-in-left slide-in-right');
+        $currentPage.addClass(direction === 'right' ? 'slide-out-left' : 'slide-out-right');
+        
+        // After animation, hide current and show new
+        setTimeout(() => {
+            $currentPage.removeClass('slide-out-left slide-out-right').css('display', 'none');
+            
+            // Show and animate in new page
+            $newPage.css('display', 'block');
+            $newPage.addClass('active ' + (direction === 'right' ? 'slide-in-right' : 'slide-in-left'));
+            
+            // Clean up animation classes after animation completes
+            setTimeout(() => {
+                $newPage.removeClass('slide-in-left slide-in-right');
+            }, 400);
+        }, 200);
+        
+        currentChartPage = newPage;
+        updateChartNavState();
+    }
+
+    function updateChartNavState() {
+        // Update dots
+        $('.chart-dot').removeClass('active pulse');
+        $(`.chart-dot[data-page="${currentChartPage}"]`).addClass('active pulse');
+        
+        // Update arrow buttons visibility/state
+        $('#chartPrevBtn').toggleClass('disabled', currentChartPage === 0);
+        $('#chartNextBtn').toggleClass('disabled', currentChartPage === totalChartPages - 1);
+    }
+
+    // Chart navigation event handlers
+    $(document).on('click', '#chartPrevBtn', function() {
+        if (currentChartPage > 0) {
+            switchChartPage(currentChartPage - 1, 'left');
+        }
+    });
+
+    $(document).on('click', '#chartNextBtn', function() {
+        if (currentChartPage < totalChartPages - 1) {
+            switchChartPage(currentChartPage + 1, 'right');
+        }
+    });
+
+    $(document).on('click', '.chart-dot', function() {
+        const page = parseInt($(this).data('page'));
+        switchChartPage(page);
+    });
 
     function renderActivities(activities) {
         const $list = $('.activity-list');

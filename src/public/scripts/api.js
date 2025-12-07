@@ -144,6 +144,10 @@ const API = {
             return API.request('/stats/charts');
         },
 
+        async getTransactionCharts() {
+            return API.request('/stats/charts/transactions');
+        },
+
         async getProgress() {
             return API.request('/stats/progress');
         },

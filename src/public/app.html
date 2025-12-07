@@ -252,19 +252,67 @@
                         </div>
                     </div>
 
-                    <!-- Charts Section -->
-                    <div class="charts-grid">
-                        <div class="chart-container">
-                            <div class="card-header">
-                                <h3 class="card-title">Weekly Progress</h3>
+                    <!-- Charts Section with Carousel -->
+                    <div class="charts-section">
+                        <!-- Chart Navigation -->
+                        <div class="charts-nav">
+                            <button class="chart-nav-btn prev" id="chartPrevBtn" title="Previous Charts">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                            </button>
+                            <div class="chart-nav-dots">
+                                <button class="chart-dot active" data-page="0" title="Revenue Charts">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z"/></svg>
+                                    <span>Revenue</span>
+                                </button>
+                                <button class="chart-dot" data-page="1" title="Task Charts">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                    <span>Tasks</span>
+                                </button>
                             </div>
-                            <canvas id="weeklyChart"></canvas>
+                            <button class="chart-nav-btn next" id="chartNextBtn" title="Next Charts">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                            </button>
                         </div>
-                        <div class="chart-container">
-                            <div class="card-header">
-                                <h3 class="card-title">Task Distribution</h3>
+                        
+                        <!-- Charts Carousel -->
+                        <div class="charts-carousel">
+                            <!-- Page 0: Transaction/Revenue Charts -->
+                            <div class="charts-page active" data-page="0">
+                                <div class="charts-grid">
+                                    <div class="chart-container">
+                                        <div class="card-header">
+                                            <h3 class="card-title">Revenue Trend</h3>
+                                            <span class="chart-subtitle">Last 7 days</span>
+                                        </div>
+                                        <canvas id="transactionLineChart"></canvas>
+                                    </div>
+                                    <div class="chart-container">
+                                        <div class="card-header">
+                                            <h3 class="card-title">Income by Category</h3>
+                                        </div>
+                                        <canvas id="transactionRadialChart"></canvas>
+                                    </div>
+                                </div>
                             </div>
-                            <canvas id="taskChart"></canvas>
+                            
+                            <!-- Page 1: Task Charts -->
+                            <div class="charts-page" data-page="1">
+                                <div class="charts-grid">
+                                    <div class="chart-container">
+                                        <div class="card-header">
+                                            <h3 class="card-title">Weekly Progress</h3>
+                                            <span class="chart-subtitle">Tasks activity</span>
+                                        </div>
+                                        <canvas id="weeklyChart"></canvas>
+                                    </div>
+                                    <div class="chart-container">
+                                        <div class="card-header">
+                                            <h3 class="card-title">Task Distribution</h3>
+                                        </div>
+                                        <canvas id="taskChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 

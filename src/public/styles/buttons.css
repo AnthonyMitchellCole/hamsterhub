@@ -53,11 +53,15 @@
 }
 
 /* Charts Section */
+.charts-section {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
 .charts-grid {
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: 1.5rem;
-    margin-bottom: 2rem;
 }
 
 .chart-container {
@@ -69,4 +73,192 @@
 
 .chart-container canvas {
     max-height: 300px;
+}
+
+.chart-subtitle {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Chart Navigation */
+.charts-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.chart-nav-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 2px solid var(--gray-lighter);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+}
+
+.chart-nav-btn:hover {
+    border-color: var(--primary);
+    background: var(--cream);
+    transform: scale(1.08);
+}
+
+.chart-nav-btn:active {
+    transform: scale(0.95);
+}
+
+.chart-nav-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--text-secondary);
+    transition: fill var(--transition-fast);
+}
+
+.chart-nav-btn:hover svg {
+    fill: var(--primary);
+}
+
+.chart-nav-btn.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Chart Navigation Dots */
+.chart-nav-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.chart-dot {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    border: 2px solid var(--gray-lighter);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+}
+
+.chart-dot svg {
+    width: 18px;
+    height: 18px;
+    fill: var(--text-muted);
+    transition: fill var(--transition-fast);
+}
+
+.chart-dot span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+}
+
+.chart-dot:hover {
+    border-color: var(--primary-light);
+    background: var(--cream);
+}
+
+.chart-dot:hover svg {
+    fill: var(--primary);
+}
+
+.chart-dot:hover span {
+    color: var(--primary);
+}
+
+.chart-dot.active {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, var(--cream), var(--cream-dark));
+    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.2);
+}
+
+.chart-dot.active svg {
+    fill: var(--primary);
+}
+
+.chart-dot.active span {
+    color: var(--primary-dark);
+}
+
+/* Charts Carousel */
+.charts-carousel {
+    position: relative;
+    overflow: hidden;
+}
+
+.charts-page {
+    display: none;
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.charts-page.active {
+    display: block;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Slide animation classes for transitions */
+.charts-page.slide-out-left {
+    opacity: 0;
+    transform: translateX(-30px);
+}
+
+.charts-page.slide-out-right {
+    opacity: 0;
+    transform: translateX(30px);
+}
+
+.charts-page.slide-in-left {
+    animation: slideInLeft 0.4s ease forwards;
+}
+
+.charts-page.slide-in-right {
+    animation: slideInRight 0.4s ease forwards;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Dot pulse animation on change */
+.chart-dot.pulse {
+    animation: dotPulse 0.3s ease;
+}
+
+@keyframes dotPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
 }

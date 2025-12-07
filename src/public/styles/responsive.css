@@ -47,6 +47,34 @@
         width: 100vw;
     }
 
+    /* Chart Navigation - Compact on mobile */
+    .charts-nav {
+        gap: 0.5rem;
+    }
+
+    .chart-dot {
+        padding: 0.4rem 0.75rem;
+    }
+
+    .chart-dot span {
+        font-size: 0.75rem;
+    }
+
+    .chart-dot svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .chart-nav-btn {
+        width: 32px;
+        height: 32px;
+    }
+
+    .chart-nav-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+
     /* Game Time - Compact view on mobile */
     .game-time-container {
         gap: 0.5rem;

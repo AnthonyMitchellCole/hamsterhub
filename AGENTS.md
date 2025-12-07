@@ -24,7 +24,7 @@ hamsterhub/
 │   │   ├── tasks.js        # GET/POST/PUT/DELETE /api/tasks
 │   │   ├── transactions.js # GET/POST/PUT/DELETE /api/transactions
 │   │   ├── activities.js   # GET/POST /api/activities
-│   │   ├── stats.js        # GET /api/stats, /api/stats/charts
+│   │   ├── stats.js        # GET /api/stats, /api/stats/charts, /api/stats/charts/transactions
 │   │   └── user.js         # GET/PUT /api/user
 │   ├── utils/
 │   │   └── db.js           # JSON file read/write helpers
@@ -49,8 +49,9 @@ hamsterhub/
 - `GET /api/tasks` - All tasks (supports `?status=done` filter)
 - `GET /api/transactions` - All transactions (supports `?type=income&status=completed&startDate=&endDate=`)
 - `GET /api/transactions/summary` - Revenue totals and stats for dashboard
-- `GET /api/stats` - Dashboard statistics (revenue now calculated from transactions)
-- `GET /api/stats/charts` - Chart data
+- `GET /api/stats` - Dashboard statistics (all data calculated from real database)
+- `GET /api/stats/charts` - Task chart data (weekly progress, task distribution)
+- `GET /api/stats/charts/transactions` - Transaction chart data (revenue trend, category breakdown)
 - `GET /api/activities?limit=10` - Recent activities
 - `GET /api/user` - Current user profile
 - `POST /api/team` - Add member `{name, role, email}`
@@ -63,7 +64,7 @@ hamsterhub/
 ## Browser Testing
 1. Navigate to `http://localhost:3000`
 2. Wait for hamster loading animation to complete
-3. **Dashboard**: Verify stats cards show data (revenue from transactions), charts render, activities list populated
+3. **Dashboard**: Verify stats cards show data (revenue from transactions), chart carousel with Revenue/Tasks pages, activities list
 4. **Team**: Click "Team" in sidebar, verify 8 member cards display with skills
 5. **Tasks**: Click "Tasks", verify task list with checkboxes and progress bar
 6. **Transactions**: Click "Transactions", verify transaction list with summary cards (Total Revenue, Income, Expenses, Pending)
@@ -117,7 +118,7 @@ CSS files are loaded in order in `app.html`. Location: `/src/public/styles/`
 | `spinner.css` | Loading overlay & hamster animation | 274 |
 | `app.css` | Layout (sidebar, header, main content) | 325 |
 | `cards.css` | Cards, stats, activity feed, quick actions | 160 |
-| `buttons.css` | Buttons & charts section | 70 |
+| `buttons.css` | Buttons, charts section & chart carousel | 210 |
 | `team.css` | Team grid & cards | 110 |
 | `tasks.css` | Tasks list, cards, filters, progress | 190 |
 | `transactions.css` | Transaction list & cards | 145 |
@@ -128,8 +129,8 @@ CSS files are loaded in order in `app.html`. Location: `/src/public/styles/`
 | `notifications.css` | Notification drawer | 310 |
 | `search.css` | Global search dropdown | 340 |
 | `gametime.css` | Game time controls | 160 |
-| `dark-mode.css` | Dark theme overrides | 175 |
-| `responsive.css` | Media queries | 90 |
+| `dark-mode.css` | Dark theme overrides | 290 |
+| `responsive.css` | Media queries | 115 |
 
 ### Organization Principles
 1. **One component/feature per file** - Keep styles focused
@@ -148,5 +149,6 @@ CSS files are loaded in order in `app.html`. Location: `/src/public/styles/`
 - CORS enabled for all origins
 - Static files served from `/src/public`
 - Activity logging automatic on task/member changes
-- Dashboard revenue is calculated dynamically from transactions data
+- Dashboard stats and charts are calculated dynamically from real database data
+- Dashboard has paginated charts: Page 1 = Revenue charts (income/expense trend, category breakdown), Page 2 = Task charts (weekly progress, task distribution)
 
