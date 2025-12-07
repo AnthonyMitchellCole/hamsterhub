@@ -254,6 +254,34 @@ const API = {
             });
         },
     },
+
+    // ========================================
+    // Game Time API
+    // ========================================
+    gametime: {
+        async get() {
+            return API.request('/gametime');
+        },
+
+        async play() {
+            return API.request('/gametime/play', {
+                method: 'PUT',
+            });
+        },
+
+        async pause() {
+            return API.request('/gametime/pause', {
+                method: 'PUT',
+            });
+        },
+
+        async setTime(virtualTime) {
+            return API.request('/gametime/set', {
+                method: 'PUT',
+                body: { virtualTime },
+            });
+        },
+    },
 };
 
 // Make API available globally

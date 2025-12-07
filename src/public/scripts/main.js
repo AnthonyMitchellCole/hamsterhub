@@ -11,6 +11,111 @@ $(document).ready(function() {
     let taskChart = null;
 
     // ========================================
+    // Game Time State & Socket.IO
+    // ========================================
+    let socket = null;
+    let gameTimeState = {
+        virtualTime: new Date('2025-01-01T09:00:00'),
+        isRunning: false
+    };
+
+    // Initialize Socket.IO connection
+    function initSocket() {
+        socket = io();
+        
+        socket.on('connect', () => {
+            console.log('🔌 Connected to server');
+        });
+        
+        socket.on('time-update', (data) => {
+            gameTimeState.virtualTime = new Date(data.virtualTime);
+            gameTimeState.isRunning = data.isRunning;
+            updateGameTimeDisplay();
+            updateGameTimeToggle();
+        });
+        
+        socket.on('disconnect', () => {
+            console.log('🔌 Disconnected from server');
+        });
+    }
+
+    // Format game time for display
+    function formatGameTime(date) {
+        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        
+        const dayOfWeek = days[date.getDay()];
+        const month = months[date.getMonth()];
+        const dayOfMonth = date.getDate();
+        const year = date.getFullYear();
+        
+        let hours = date.getHours();
+        const minutes = date.getMinutes().toString().padStart(2, '0');
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12;
+        hours = hours ? hours : 12; // 0 should be 12
+        
+        return {
+            day: dayOfWeek,
+            date: `${month} ${dayOfMonth}, ${year}`,
+            time: `${hours}:${minutes} ${ampm}`
+        };
+    }
+
+    // Update game time display elements
+    function updateGameTimeDisplay() {
+        const formatted = formatGameTime(gameTimeState.virtualTime);
+        
+        const $day = $('#gameTimeDay');
+        const $date = $('#gameTimeDate');
+        const $clock = $('#gameTimeClock');
+        
+        // Only update if values changed to avoid unnecessary DOM manipulation
+        if ($day.text() !== formatted.day) {
+            $day.text(formatted.day);
+        }
+        if ($date.text() !== formatted.date) {
+            $date.text(formatted.date);
+        }
+        if ($clock.text() !== formatted.time) {
+            $clock.text(formatted.time);
+            // Add a subtle pulse animation on time change
+            $clock.addClass('time-tick');
+            setTimeout(() => $clock.removeClass('time-tick'), 200);
+        }
+    }
+
+    // Update toggle button state
+    function updateGameTimeToggle() {
+        const $toggle = $('#gameTimeToggle');
+        if (gameTimeState.isRunning) {
+            $toggle.addClass('playing');
+            $toggle.attr('title', 'Pause Time');
+        } else {
+            $toggle.removeClass('playing');
+            $toggle.attr('title', 'Play Time');
+        }
+    }
+
+    // Toggle game time play/pause
+    function toggleGameTime() {
+        if (gameTimeState.isRunning) {
+            socket.emit('pause');
+        } else {
+            socket.emit('play');
+        }
+    }
+
+    // Game time toggle button click handler
+    $('#gameTimeToggle').on('click', function() {
+        SoundManager.play('tick');
+        toggleGameTime();
+    });
+
+    // Initialize socket connection
+    initSocket();
+
+    // ========================================
     // Sound Manager
     // ========================================
     const SoundManager = {
