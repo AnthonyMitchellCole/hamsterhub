@@ -1,6 +1,18 @@
-# HamsterHub
+<div align="center">
 
-A simple business management dashboard.
+<img src="src/public/images/hamster.png" alt="HamsterHub Logo" width="80" height="80">
+
+# 🐹 HamsterHub
+
+**A playful business management dashboard**
+
+[![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=flat&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express-4.x-000000?style=flat&logo=express&logoColor=white)](https://expressjs.com/)
+[![License](https://img.shields.io/badge/License-MIT-orange?style=flat)](LICENSE)
+
+</div>
+
+---
 
 ## Setup
 
