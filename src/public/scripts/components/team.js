@@ -572,6 +572,9 @@ const TeamModule = {
         $btn.addClass('generating');
         $btnText.text('Generating...');
         
+        // Show hamster spinner overlay
+        $('#memberModalLoading').addClass('active');
+        
         try {
             const result = await HamsterAPI.ai.generateMember();
             
@@ -612,6 +615,9 @@ const TeamModule = {
         } finally {
             this.isGenerating = false;
             $btn.removeClass('generating');
+            
+            // Hide hamster spinner overlay
+            $('#memberModalLoading').removeClass('active');
         }
     },
 

@@ -223,3 +223,88 @@
         transform: translate(-50%, -50%) scale(3);
     }
 }
+
+/* ========================================
+    Modal Loading Overlay with Hamster Spinner
+    ======================================== */
+
+.modal-loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        135deg,
+        hsla(280, 70%, 55%, 0.95),
+        hsla(220, 70%, 55%, 0.95)
+    );
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+
+.modal-loading-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-loading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    animation: loadingContentFadeIn 0.4s ease forwards;
+}
+
+@keyframes loadingContentFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Scaled-down hamster spinner for modal */
+.wheel-and-hamster--sm {
+    font-size: 8px;
+}
+
+.modal-loading-text {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    animation: loadingTextPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes loadingTextPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* ========================================
+    Modal Loading Overlay - Dark Mode
+    ======================================== */
+
+[data-theme="dark"] .modal-loading-overlay {
+    background: linear-gradient(
+        135deg,
+        hsla(280, 60%, 35%, 0.97),
+        hsla(220, 60%, 35%, 0.97)
+    );
+}
