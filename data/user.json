@@ -7,7 +7,7 @@
   "avatar": "RR",
   "profileColor": "hsl(30, 90%, 55%)",
   "preferences": {
-    "darkMode": false,
+    "darkMode": true,
     "emailNotifications": false,
     "desktopNotifications": false,
     "soundEffects": true,

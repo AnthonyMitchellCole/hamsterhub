@@ -35,7 +35,13 @@ REQUIREMENTS:
 - email: lowercase firstname only @hamsterhub.com
 - status: must be exactly "online", "busy", or "offline"
 - avatarColor: must be one of the exact HSL values listed above
-- skills: array of 2-4 skill objects
+- skills: array of 2-6 skill objects with this probability distribution:
+  * 2 skills: 35% chance (most common - junior/focused employees)
+  * 3 skills: 30% chance (common - typical employees)
+  * 4 skills: 20% chance (experienced employees)
+  * 5 skills: 10% chance (senior employees)
+  * 6 skills: 5% chance (rare - highly versatile experts)
+  Pick a number based on these odds to create variety. Match skill count to the role's seniority.
 - Each skill level must be a number between 50 and 100
 
 RESPOND WITH ONLY THE JSON OBJECT. NO OTHER TEXT.`;
