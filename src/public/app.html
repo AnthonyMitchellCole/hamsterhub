@@ -1099,7 +1099,54 @@
                     <!-- Skills rendered dynamically -->
                 </div>
             </div>
-            
+
+            <!-- Related Records Tabs -->
+            <div class="member-modal-records">
+                <div class="member-records-tabs">
+                    <button class="member-records-tab active" data-tab="tasks">
+                        <svg viewBox="0 0 24 24" width="14" height="14"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/></svg>
+                        Tasks <span class="tab-count" id="memberTasksCount">0</span>
+                    </button>
+                    <button class="member-records-tab" data-tab="trans">
+                        <svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z" fill="currentColor"/></svg>
+                        Transactions <span class="tab-count" id="memberTransCount">0</span>
+                    </button>
+                    <button class="member-records-tab" data-tab="act">
+                        <svg viewBox="0 0 24 24" width="14" height="14"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z" fill="currentColor"/></svg>
+                        Activities <span class="tab-count" id="memberActCount">0</span>
+                    </button>
+                </div>
+                <div class="member-records-content">
+                    <div class="member-records-panel active" id="memberTasksPanel">
+                        <div class="member-records-list" id="memberTasksList">
+                            <!-- Tasks rendered dynamically -->
+                        </div>
+                        <div class="member-records-empty" id="memberTasksEmpty">
+                            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/></svg>
+                            <span>No tasks assigned</span>
+                        </div>
+                    </div>
+                    <div class="member-records-panel" id="memberTransPanel">
+                        <div class="member-records-list" id="memberTransList">
+                            <!-- Transactions rendered dynamically -->
+                        </div>
+                        <div class="member-records-empty" id="memberTransEmpty">
+                            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z" fill="currentColor"/></svg>
+                            <span>No transactions</span>
+                        </div>
+                    </div>
+                    <div class="member-records-panel" id="memberActPanel">
+                        <div class="member-records-list" id="memberActList">
+                            <!-- Activities rendered dynamically -->
+                        </div>
+                        <div class="member-records-empty" id="memberActEmpty">
+                            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z" fill="currentColor"/></svg>
+                            <span>No activities</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Footer -->
             <div class="member-modal-footer">
                 <button class="btn btn-primary" id="editMemberModalBtn">

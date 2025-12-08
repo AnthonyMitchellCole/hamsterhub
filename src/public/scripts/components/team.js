@@ -97,6 +97,45 @@ const TeamModule = {
         $('#memberSubmitBtn').on('click', async function() {
             await self.handleSubmitMember();
         });
+
+        // Member modal records tab switching
+        $('.member-records-tab').on('click', function() {
+            const tab = $(this).data('tab');
+            
+            // Update active tab
+            $('.member-records-tab').removeClass('active');
+            $(this).addClass('active');
+            
+            // Update active panel
+            $('.member-records-panel').removeClass('active');
+            $(`#member${tab.charAt(0).toUpperCase() + tab.slice(1)}Panel`).addClass('active');
+            
+            SoundManager.play('tick');
+        });
+
+        // Record item click handlers - navigate to relevant page
+        $(document).on('click', '.member-record-item.task-record', function() {
+            const taskId = $(this).data('id');
+            self.closeMemberModal();
+            $('[data-page="tasks"]').click();
+            SoundManager.play('lightPop');
+        });
+
+        $(document).on('click', '.member-record-item.trans-record', function() {
+            const transId = $(this).data('id');
+            self.closeMemberModal();
+            $('[data-page="transactions"]').click();
+            setTimeout(() => {
+                TransactionsModule.openTransactionModal(transId);
+            }, 400);
+            SoundManager.play('lightPop');
+        });
+
+        $(document).on('click', '.member-record-item.activity-record', function() {
+            self.closeMemberModal();
+            $('[data-page="activities"]').click();
+            SoundManager.play('lightPop');
+        });
     },
 
     /**
@@ -192,9 +231,18 @@ const TeamModule = {
         // Render skills
         this.renderMemberModalSkills(member.skills, member.avatarColor);
 
+        // Reset tabs to default (Tasks)
+        $('.member-records-tab').removeClass('active');
+        $('.member-records-tab[data-tab="tasks"]').addClass('active');
+        $('.member-records-panel').removeClass('active');
+        $('#memberTasksPanel').addClass('active');
+
         // Show modal
         $('#viewMemberModal').addClass('active');
         $('body').css('overflow', 'hidden');
+
+        // Render related records (tasks, transactions, activities)
+        this.renderMemberRelatedRecords(member.id);
     },
 
     /**
@@ -203,6 +251,182 @@ const TeamModule = {
     closeMemberModal() {
         $('#viewMemberModal').removeClass('active');
         $('body').css('overflow', '');
+    },
+
+    /**
+     * Render related records in member modal
+     * @param {string} memberId - Member ID
+     */
+    async renderMemberRelatedRecords(memberId) {
+        // Filter tasks assigned to this member
+        const memberTasks = (AppState.tasks || []).filter(t => 
+            t.assignedTo === memberId || t.assignedTo === String(memberId)
+        );
+        
+        // Filter transactions assigned to this member
+        const memberTrans = (AppState.transactions || []).filter(t => 
+            t.assignedTo === memberId || t.assignedTo === String(memberId)
+        );
+        
+        // Load activities if not already loaded
+        if (!AppState.activities || AppState.activities.length === 0) {
+            try {
+                AppState.activities = await HamsterAPI.activities.getRecent(50);
+            } catch (error) {
+                console.error('Failed to load activities:', error);
+                AppState.activities = [];
+            }
+        }
+        
+        // Filter activities by this member
+        const memberActs = (AppState.activities || []).filter(a => 
+            a.actor === memberId || a.actor === String(memberId)
+        );
+
+        // Update counts
+        $('#memberTasksCount').text(memberTasks.length);
+        $('#memberTransCount').text(memberTrans.length);
+        $('#memberActCount').text(memberActs.length);
+
+        // Render tasks
+        this.renderMemberTaskRecords(memberTasks);
+        
+        // Render transactions
+        this.renderMemberTransRecords(memberTrans);
+        
+        // Render activities
+        this.renderMemberActivityRecords(memberActs);
+    },
+
+    /**
+     * Render task records in member modal
+     * @param {Array} tasks - Task items
+     */
+    renderMemberTaskRecords(tasks) {
+        const $list = $('#memberTasksList');
+        const $panel = $('#memberTasksPanel');
+        $list.empty();
+
+        if (tasks.length === 0) {
+            $panel.addClass('empty');
+            return;
+        }
+
+        $panel.removeClass('empty');
+
+        // Sort: incomplete first, then by priority
+        const priorityOrder = { high: 0, medium: 1, low: 2 };
+        const sorted = [...tasks].sort((a, b) => {
+            if (a.status === 'done' && b.status !== 'done') return 1;
+            if (a.status !== 'done' && b.status === 'done') return -1;
+            return priorityOrder[a.priority] - priorityOrder[b.priority];
+        });
+
+        sorted.forEach((task, index) => {
+            const delay = index * 0.05;
+            const isCompleted = task.status === 'done';
+            const priorityLabel = task.priority.charAt(0).toUpperCase() + task.priority.slice(1);
+            const dueText = task.dueDate ? AppState.formatDate(task.dueDate) : 'No date';
+
+            const html = `
+                <div class="member-record-item task-record ${isCompleted ? 'completed' : ''}" 
+                     data-id="${task.id}" style="animation-delay: ${delay}s">
+                    <span class="record-status ${task.status}"></span>
+                    <span class="record-title">${task.title}</span>
+                    <span class="record-priority ${task.priority}">${priorityLabel}</span>
+                    <span class="record-date">${dueText}</span>
+                </div>
+            `;
+            $list.append(html);
+        });
+    },
+
+    /**
+     * Render transaction records in member modal
+     * @param {Array} transactions - Transaction items
+     */
+    renderMemberTransRecords(transactions) {
+        const $list = $('#memberTransList');
+        const $panel = $('#memberTransPanel');
+        $list.empty();
+
+        if (transactions.length === 0) {
+            $panel.addClass('empty');
+            return;
+        }
+
+        $panel.removeClass('empty');
+
+        // Sort by date (newest first)
+        const sorted = [...transactions].sort((a, b) => 
+            new Date(b.date) - new Date(a.date)
+        );
+
+        sorted.forEach((trans, index) => {
+            const delay = index * 0.05;
+            const isIncome = trans.type === 'income';
+            const amountPrefix = isIncome ? '+' : '-';
+            const iconSvg = isIncome
+                ? '<svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z" fill="currentColor"/></svg>'
+                : '<svg viewBox="0 0 24 24"><path d="M16 18l2.29-2.29-4.88-4.88-4 4L2 7.41 3.41 6l6 6 4-4 6.3 6.29L22 12v6z" fill="currentColor"/></svg>';
+
+            const html = `
+                <div class="member-record-item trans-record" data-id="${trans.id}" style="animation-delay: ${delay}s">
+                    <span class="record-icon type-${trans.type}">${iconSvg}</span>
+                    <span class="record-title">${trans.description}</span>
+                    <span class="record-amount type-${trans.type}">${amountPrefix}$${trans.amount.toLocaleString()}</span>
+                    <span class="record-badge ${trans.status}">${trans.status}</span>
+                </div>
+            `;
+            $list.append(html);
+        });
+    },
+
+    /**
+     * Render activity records in member modal
+     * @param {Array} activities - Activity items
+     */
+    renderMemberActivityRecords(activities) {
+        const $list = $('#memberActList');
+        const $panel = $('#memberActPanel');
+        $list.empty();
+
+        if (activities.length === 0) {
+            $panel.addClass('empty');
+            return;
+        }
+
+        $panel.removeClass('empty');
+
+        // Sort by timestamp (newest first)
+        const sorted = [...activities].sort((a, b) => 
+            new Date(b.timestamp) - new Date(a.timestamp)
+        );
+
+        // Activity type icons
+        const typeIcons = {
+            task_completed: '<svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"/></svg>',
+            task_added: '<svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="currentColor"/></svg>',
+            member_joined: '<svg viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/></svg>',
+            member_updated: '<svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" fill="currentColor"/></svg>',
+            report_generated: '<svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" fill="currentColor"/></svg>',
+            default: '<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/></svg>'
+        };
+
+        sorted.forEach((activity, index) => {
+            const delay = index * 0.05;
+            const iconSvg = typeIcons[activity.type] || typeIcons.default;
+            const timeAgo = AppState.getTimeAgo(activity.timestamp);
+
+            const html = `
+                <div class="member-record-item activity-record" data-id="${activity.id}" style="animation-delay: ${delay}s">
+                    <span class="record-icon">${iconSvg}</span>
+                    <span class="record-desc">${activity.description}</span>
+                    <span class="record-time">${timeAgo}</span>
+                </div>
+            `;
+            $list.append(html);
+        });
     },
 
     /**

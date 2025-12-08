@@ -707,3 +707,105 @@
 [data-theme="dark"] .status-option input[type="radio"]:checked + .status-option-label {
     box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
 }
+
+/* ========================================
+   Member Modal Records Dark Mode
+   ======================================== */
+
+[data-theme="dark"] .member-records-tabs {
+    background: var(--bg-main);
+}
+
+[data-theme="dark"] .member-records-tab {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .member-records-tab:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .member-records-tab.active {
+    background: var(--bg-card);
+    color: var(--primary-light);
+}
+
+[data-theme="dark"] .tab-count {
+    background: var(--gray-lighter);
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .member-records-tab.active .tab-count {
+    background: var(--primary);
+    color: white;
+}
+
+[data-theme="dark"] .member-record-item {
+    background: var(--bg-main);
+}
+
+[data-theme="dark"] .member-record-item:hover {
+    background: var(--gray-lighter);
+}
+
+[data-theme="dark"] .record-icon {
+    background: var(--gray-lighter);
+}
+
+[data-theme="dark"] .record-icon.type-income {
+    background: hsl(150, 40%, 20%);
+}
+
+[data-theme="dark"] .record-icon.type-income svg {
+    fill: hsl(150, 70%, 55%);
+}
+
+[data-theme="dark"] .record-icon.type-expense {
+    background: hsl(0, 40%, 22%);
+}
+
+[data-theme="dark"] .record-icon.type-expense svg {
+    fill: hsl(0, 70%, 65%);
+}
+
+[data-theme="dark"] .record-priority.high {
+    background: hsl(0, 40%, 22%);
+    color: hsl(0, 70%, 65%);
+}
+
+[data-theme="dark"] .record-priority.medium {
+    background: hsl(45, 40%, 22%);
+    color: hsl(45, 90%, 55%);
+}
+
+[data-theme="dark"] .record-priority.low {
+    background: hsl(150, 40%, 20%);
+    color: hsl(150, 70%, 55%);
+}
+
+[data-theme="dark"] .record-badge.completed {
+    background: hsl(150, 40%, 20%);
+    color: hsl(150, 70%, 55%);
+}
+
+[data-theme="dark"] .record-badge.pending {
+    background: hsl(45, 40%, 22%);
+    color: hsl(45, 90%, 55%);
+}
+
+[data-theme="dark"] .record-badge.cancelled {
+    background: var(--gray-lighter);
+    color: var(--gray);
+}
+
+[data-theme="dark"] .member-records-empty svg {
+    fill: var(--gray);
+}
+
+[data-theme="dark"] .member-records-list::-webkit-scrollbar-thumb {
+    background: var(--gray-lighter);
+}
+
+[data-theme="dark"] .member-records-list::-webkit-scrollbar-thumb:hover {
+    background: var(--gray-light);
+}

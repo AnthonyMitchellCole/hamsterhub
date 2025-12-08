@@ -815,3 +815,355 @@
         transform: scale(1.4);
     }
 }
+
+/* ========================================
+    Member Modal - Related Records Section
+    ======================================== */
+
+.member-modal-records {
+    padding: 0 2rem 1rem;
+    animation: fadeSlideUp 0.4s ease forwards;
+    animation-delay: 0.35s;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+/* Tab Bar */
+.member-records-tabs {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.25rem;
+    background: var(--bg-main);
+    border-radius: var(--radius-md);
+    margin-bottom: 0.75rem;
+}
+
+.member-records-tab {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0.5rem 0.75rem;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.member-records-tab svg {
+    flex-shrink: 0;
+    opacity: 0.6;
+    transition: opacity var(--transition-fast);
+}
+
+.member-records-tab:hover {
+    color: var(--text-secondary);
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.member-records-tab:hover svg {
+    opacity: 0.8;
+}
+
+.member-records-tab.active {
+    background: var(--bg-card);
+    color: var(--primary-dark);
+    box-shadow: var(--shadow-sm);
+}
+
+.member-records-tab.active svg {
+    opacity: 1;
+}
+
+.tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 0.375rem;
+    background: var(--gray-lighter);
+    border-radius: 9px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    transition: all var(--transition-fast);
+}
+
+.member-records-tab.active .tab-count {
+    background: var(--primary);
+    color: white;
+}
+
+/* Tab Content */
+.member-records-content {
+    position: relative;
+}
+
+.member-records-panel {
+    display: none;
+    animation: recordPanelIn 0.25s ease forwards;
+}
+
+.member-records-panel.active {
+    display: block;
+}
+
+@keyframes recordPanelIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Records List */
+.member-records-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    max-height: 180px;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+}
+
+/* Custom Scrollbar for Records */
+.member-records-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.member-records-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.member-records-list::-webkit-scrollbar-thumb {
+    background: var(--gray-light);
+    border-radius: 2px;
+}
+
+.member-records-list::-webkit-scrollbar-thumb:hover {
+    background: var(--gray);
+}
+
+/* Record Item Base */
+.member-record-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--bg-main);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    animation: recordSlideIn 0.3s ease forwards;
+    opacity: 0;
+    transform: translateX(-10px);
+}
+
+@keyframes recordSlideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.member-record-item:hover {
+    background: var(--cream);
+    transform: translateX(3px);
+}
+
+/* Record Status Dot (for tasks) */
+.record-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--gray-light);
+}
+
+.record-status.done {
+    background: hsl(150, 70%, 45%);
+}
+
+.record-status.todo {
+    background: var(--primary);
+}
+
+.record-status.in_progress {
+    background: hsl(220, 70%, 55%);
+}
+
+/* Record Icon (for transactions/activities) */
+.record-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--gray-lighter);
+}
+
+.record-icon svg {
+    width: 12px;
+    height: 12px;
+    fill: var(--text-muted);
+}
+
+.record-icon.type-income {
+    background: hsl(150, 70%, 90%);
+}
+
+.record-icon.type-income svg {
+    fill: hsl(150, 70%, 40%);
+}
+
+.record-icon.type-expense {
+    background: var(--accent-light);
+}
+
+.record-icon.type-expense svg {
+    fill: var(--accent-dark);
+}
+
+/* Record Title/Description */
+.record-title {
+    flex: 1;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.member-record-item.completed .record-title {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.record-desc {
+    flex: 1;
+    font-size: 0.8rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+/* Record Priority Badge */
+.record-priority {
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    flex-shrink: 0;
+}
+
+.record-priority.high {
+    background: var(--accent-light);
+    color: var(--accent-dark);
+}
+
+.record-priority.medium {
+    background: hsl(45, 90%, 85%);
+    color: hsl(45, 90%, 30%);
+}
+
+.record-priority.low {
+    background: hsl(150, 70%, 90%);
+    color: hsl(150, 70%, 30%);
+}
+
+/* Record Amount (for transactions) */
+.record-amount {
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.record-amount.type-income {
+    color: hsl(150, 70%, 40%);
+}
+
+.record-amount.type-expense {
+    color: var(--accent-dark);
+}
+
+/* Record Date/Time */
+.record-date,
+.record-time {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* Record Status Badge (for transactions) */
+.record-badge {
+    padding: 0.15rem 0.4rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    flex-shrink: 0;
+}
+
+.record-badge.completed {
+    background: hsl(150, 70%, 90%);
+    color: hsl(150, 70%, 30%);
+}
+
+.record-badge.pending {
+    background: hsl(45, 90%, 85%);
+    color: hsl(45, 90%, 30%);
+}
+
+.record-badge.cancelled {
+    background: var(--gray-lighter);
+    color: var(--gray-dark);
+}
+
+/* Empty State */
+.member-records-empty {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.member-records-empty svg {
+    fill: var(--gray-light);
+    opacity: 0.5;
+}
+
+.member-records-empty span {
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.member-records-panel.empty .member-records-list {
+    display: none;
+}
+
+.member-records-panel.empty .member-records-empty {
+    display: flex;
+}
