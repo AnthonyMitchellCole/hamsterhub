@@ -6,6 +6,11 @@ const TeamModule = {
     // Selected color for new member
     selectedMemberColor: 'hsl(280, 60%, 55%)',
     
+    // Edit mode tracking
+    editingMemberId: null,  // null = add mode, string = edit mode
+    currentViewingMemberId: null,  // Track which member is being viewed
+    selectedMemberStatus: 'online',
+    
     // Skills management
     skills: [],
     maxSkills: 6,
@@ -49,19 +54,16 @@ const TeamModule = {
             }
         });
 
-        // Add Member button
+        // Edit Member button (from view modal)
+        $('#editMemberModalBtn').on('click', function() {
+            SoundManager.play('lightPop');
+            self.openEditMemberModal(self.currentViewingMemberId);
+        });
+
+        // Add Member button (opens in add mode)
         $('#addMemberBtn').on('click', function() {
             SoundManager.play('lightPop');
-            $('#addMemberModal').addClass('active');
-            $('#addMemberModal input:not(.skill-name-input):not(.skill-level-slider)').val(''); // Clear inputs except skill inputs
-            
-            // Reset color selection
-            $('#memberColorSwatches .color-swatch').removeClass('selected');
-            $('#memberColorSwatches .color-swatch').first().addClass('selected');
-            self.selectedMemberColor = $('#memberColorSwatches .color-swatch').first().data('color');
-            
-            // Reset skills
-            self.clearSkillsInput();
+            self.openMemberFormModal(null);
         });
 
         // Member color swatches click handler
@@ -72,20 +74,28 @@ const TeamModule = {
             SoundManager.play('tick');
         });
 
-        // Add Member Modal close handlers
+        // Status selector change handler
+        $('input[name="memberStatus"]').on('change', function() {
+            self.selectedMemberStatus = $(this).val();
+            SoundManager.play('tick');
+        });
+
+        // Add/Edit Member Modal close handlers
         $('#closeModal, #cancelModal').on('click', function() {
             $('#addMemberModal').removeClass('active');
+            self.editingMemberId = null;
         });
 
         $('#addMemberModal').on('click', function(e) {
             if ($(e.target).is('#addMemberModal')) {
                 $(this).removeClass('active');
+                self.editingMemberId = null;
             }
         });
 
-        // Add Member Submit
-        $('#addMemberModal .btn-primary').on('click', async function() {
-            await self.handleAddMember();
+        // Member Submit (Add or Edit)
+        $('#memberSubmitBtn').on('click', async function() {
+            await self.handleSubmitMember();
         });
     },
 
@@ -151,12 +161,15 @@ const TeamModule = {
     },
 
     /**
-     * Open member modal
+     * Open member modal (view mode)
      * @param {string|number} memberId - Member ID
      */
     openMemberModal(memberId) {
         const member = AppState.teamMembers.find(m => m.id === memberId || m.id === String(memberId));
         if (!member) return;
+
+        // Store current viewing member ID for edit button
+        this.currentViewingMemberId = member.id;
 
         // Populate avatar
         const initial = member.name.charAt(0).toUpperCase();
@@ -228,52 +241,167 @@ const TeamModule = {
     },
 
     /**
-     * Handle add member form submission
+     * Open member form modal (add or edit mode)
+     * @param {string|null} memberId - Member ID for edit mode, null for add mode
      */
-    async handleAddMember() {
-        const name = $('#addMemberModal input').eq(0).val().trim();
-        const role = $('#addMemberModal input').eq(1).val().trim();
-        const email = $('#addMemberModal input').eq(2).val().trim();
+    openMemberFormModal(memberId = null) {
+        this.editingMemberId = memberId;
+        
+        if (memberId) {
+            // Edit mode - populate form with member data
+            const member = AppState.teamMembers.find(m => m.id === memberId || m.id === String(memberId));
+            if (!member) return;
+
+            // Set modal title and button text
+            $('#memberFormTitle').text('Edit Team Member');
+            $('#memberSubmitBtn').text('Save Changes');
+
+            // Populate form fields
+            $('#memberNameInput').val(member.name);
+            $('#memberRoleInput').val(member.role);
+            $('#memberEmailInput').val(member.email || '');
+
+            // Set status
+            this.selectedMemberStatus = member.status || 'online';
+            $(`input[name="memberStatus"][value="${this.selectedMemberStatus}"]`).prop('checked', true);
+
+            // Set color swatch
+            this.selectedMemberColor = member.avatarColor || 'hsl(280, 60%, 55%)';
+            $('#memberColorSwatches .color-swatch').removeClass('selected');
+            const $matchingSwatch = $(`#memberColorSwatches .color-swatch[data-color="${this.selectedMemberColor}"]`);
+            if ($matchingSwatch.length) {
+                $matchingSwatch.addClass('selected');
+            } else {
+                // If no exact match, select first and update color
+                $('#memberColorSwatches .color-swatch').first().addClass('selected');
+            }
+
+            // Load existing skills
+            this.skills = member.skills ? [...member.skills] : [];
+            this.renderSkillTags();
+            this.updateAddButton();
+        } else {
+            // Add mode - clear form
+            $('#memberFormTitle').text('Add New Team Member');
+            $('#memberSubmitBtn').text('Add Member');
+
+            // Clear form fields
+            $('#memberNameInput').val('');
+            $('#memberRoleInput').val('');
+            $('#memberEmailInput').val('');
+
+            // Reset status to online
+            this.selectedMemberStatus = 'online';
+            $('input[name="memberStatus"][value="online"]').prop('checked', true);
+
+            // Reset color selection
+            $('#memberColorSwatches .color-swatch').removeClass('selected');
+            $('#memberColorSwatches .color-swatch').first().addClass('selected');
+            this.selectedMemberColor = $('#memberColorSwatches .color-swatch').first().data('color');
+
+            // Clear skills
+            this.clearSkillsInput();
+        }
+
+        // Show modal
+        $('#addMemberModal').addClass('active');
+    },
+
+    /**
+     * Open edit member modal from view modal
+     * @param {string} memberId - Member ID to edit
+     */
+    openEditMemberModal(memberId) {
+        // Close view modal first with a slight delay for smooth transition
+        $('#viewMemberModal').removeClass('active');
+        $('body').css('overflow', '');
+        
+        // Open edit form modal after brief transition
+        setTimeout(() => {
+            this.openMemberFormModal(memberId);
+        }, 150);
+    },
+
+    /**
+     * Handle member form submission (add or edit)
+     */
+    async handleSubmitMember() {
+        const name = $('#memberNameInput').val().trim();
+        const role = $('#memberRoleInput').val().trim();
+        const email = $('#memberEmailInput').val().trim();
         
         if (!name || !role) {
             alert('Please enter name and role');
             return;
         }
         
-        // Use custom skills or defaults if none added
+        // Get selected status
+        const status = this.selectedMemberStatus;
+        
+        // Use custom skills or defaults if none added (only for new members)
         const memberSkills = this.skills.length > 0 
             ? [...this.skills] 
-            : [{ name: 'Getting Started', level: 50 }, { name: 'Enthusiasm', level: 100 }];
+            : (this.editingMemberId ? [] : [{ name: 'Getting Started', level: 50 }, { name: 'Enthusiasm', level: 100 }]);
         
         try {
-            const newMember = await HamsterAPI.team.create({
-                name,
-                role,
-                email,
-                status: 'online',
-                avatarColor: this.selectedMemberColor,
-                skills: memberSkills
-            });
+            if (this.editingMemberId) {
+                // Edit mode - update existing member
+                const updatedMember = await HamsterAPI.team.update(this.editingMemberId, {
+                    name,
+                    role,
+                    email,
+                    status,
+                    avatarColor: this.selectedMemberColor,
+                    skills: memberSkills
+                });
+                
+                // Log activity
+                await HamsterAPI.activities.log({
+                    type: 'member_updated',
+                    actor: this.editingMemberId,
+                    actorName: name.split(' ')[0],
+                    description: 'updated their profile'
+                });
+                
+                // Update in local state
+                const index = AppState.teamMembers.findIndex(m => m.id === this.editingMemberId);
+                if (index !== -1) {
+                    AppState.teamMembers[index] = updatedMember;
+                }
+                
+                SoundManager.play('heavyPop');
+            } else {
+                // Add mode - create new member
+                const newMember = await HamsterAPI.team.create({
+                    name,
+                    role,
+                    email,
+                    status,
+                    avatarColor: this.selectedMemberColor,
+                    skills: memberSkills
+                });
+                
+                // Log activity
+                await HamsterAPI.activities.log({
+                    type: 'member_joined',
+                    actor: newMember.id,
+                    actorName: name.split(' ')[0],
+                    description: 'joined the team'
+                });
+                
+                AppState.teamMembers.push(newMember);
+                SoundManager.play('heavyPop');
+            }
             
-            // Log activity
-            await HamsterAPI.activities.log({
-                type: 'member_joined',
-                actor: newMember.id,
-                actorName: name.split(' ')[0],
-                description: 'joined the team'
-            });
-            
-            AppState.teamMembers.push(newMember);
             this.render();
-            
-            SoundManager.play('heavyPop');
             $('#addMemberModal').removeClass('active');
+            this.editingMemberId = null;
             
             // Refresh dashboard
             Dashboard.load();
         } catch (error) {
-            console.error('Failed to add member:', error);
-            alert('Failed to add team member. Please try again.');
+            console.error('Failed to save member:', error);
+            alert('Failed to save team member. Please try again.');
         }
     },
 

@@ -877,24 +877,41 @@
         </main>
     </div>
 
-    <!-- Add Member Modal -->
+    <!-- Add/Edit Member Modal -->
     <div class="modal-overlay" id="addMemberModal">
         <div class="modal">
             <div class="modal-header">
-                <h3>Add New Team Member</h3>
+                <h3 id="memberFormTitle">Add New Team Member</h3>
                 <button class="modal-close" id="closeModal">&times;</button>
             </div>
             <div class="form-group">
                 <label class="form-label">Full Name</label>
-                <input type="text" class="form-input" placeholder="Enter hamster name...">
+                <input type="text" class="form-input" id="memberNameInput" placeholder="Enter hamster name...">
             </div>
             <div class="form-group">
                 <label class="form-label">Role</label>
-                <input type="text" class="form-input" placeholder="Enter role...">
+                <input type="text" class="form-input" id="memberRoleInput" placeholder="Enter role...">
             </div>
             <div class="form-group">
                 <label class="form-label">Email</label>
-                <input type="email" class="form-input" placeholder="Enter email...">
+                <input type="email" class="form-input" id="memberEmailInput" placeholder="Enter email...">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Status</label>
+                <div class="status-selector" id="memberStatusSelector">
+                    <label class="status-option">
+                        <input type="radio" name="memberStatus" value="online" checked>
+                        <span class="status-option-label online"><span class="status-dot"></span> Online</span>
+                    </label>
+                    <label class="status-option">
+                        <input type="radio" name="memberStatus" value="busy">
+                        <span class="status-option-label busy"><span class="status-dot"></span> Busy</span>
+                    </label>
+                    <label class="status-option">
+                        <input type="radio" name="memberStatus" value="offline">
+                        <span class="status-option-label offline"><span class="status-dot"></span> Offline</span>
+                    </label>
+                </div>
             </div>
             <div class="form-group">
                 <label class="form-label">Profile Color</label>
@@ -934,7 +951,7 @@
             </div>
             <div class="modal-footer">
                 <button class="btn btn-outline" id="cancelModal">Cancel</button>
-                <button class="btn btn-primary">Add Member</button>
+                <button class="btn btn-primary" id="memberSubmitBtn">Add Member</button>
             </div>
         </div>
     </div>
@@ -1085,6 +1102,10 @@
             
             <!-- Footer -->
             <div class="member-modal-footer">
+                <button class="btn btn-primary" id="editMemberModalBtn">
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" fill="currentColor"/></svg>
+                    Edit
+                </button>
                 <button class="btn btn-outline" id="closeMemberModalBtn">Close</button>
             </div>
         </div>

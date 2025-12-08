@@ -719,3 +719,99 @@
     color: var(--text-muted);
     margin-top: 0.5rem;
 }
+
+/* ========================================
+    Status Selector - Add/Edit Member Modal
+    ======================================== */
+
+.status-selector {
+    display: flex;
+    gap: 0.625rem;
+    flex-wrap: wrap;
+}
+
+.status-option {
+    cursor: pointer;
+}
+
+.status-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.status-option-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-lg);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 2px solid transparent;
+    transition: all var(--transition-fast);
+}
+
+.status-option-label .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    transition: transform var(--transition-fast);
+}
+
+/* Status Colors */
+.status-option-label.online {
+    background: hsl(150, 70%, 92%);
+    color: hsl(150, 70%, 35%);
+}
+
+.status-option-label.busy {
+    background: var(--accent-light);
+    color: var(--accent-dark);
+}
+
+.status-option-label.offline {
+    background: var(--gray-lighter);
+    color: var(--gray-dark);
+}
+
+/* Hover States */
+.status-option:hover .status-option-label {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.status-option:hover .status-option-label.online {
+    background: hsl(150, 70%, 88%);
+}
+
+.status-option:hover .status-option-label.busy {
+    background: hsl(0, 90%, 82%);
+}
+
+.status-option:hover .status-option-label.offline {
+    background: var(--gray-light);
+}
+
+/* Selected/Checked State */
+.status-option input[type="radio"]:checked + .status-option-label {
+    border-color: currentColor;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.status-option input[type="radio"]:checked + .status-option-label .status-dot {
+    transform: scale(1.2);
+    animation: statusDotPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes statusDotPulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.4);
+    }
+}

@@ -672,3 +672,38 @@
 [data-theme="dark"] .btn-add-skill:disabled {
     background: var(--gray-lighter);
 }
+
+/* ========================================
+   Status Selector Dark Mode
+   ======================================== */
+
+[data-theme="dark"] .status-option-label.online {
+    background: hsl(150, 40%, 20%);
+    color: hsl(150, 70%, 60%);
+}
+
+[data-theme="dark"] .status-option-label.busy {
+    background: hsl(0, 40%, 22%);
+    color: hsl(0, 70%, 65%);
+}
+
+[data-theme="dark"] .status-option-label.offline {
+    background: var(--gray-lighter);
+    color: var(--gray);
+}
+
+[data-theme="dark"] .status-option:hover .status-option-label.online {
+    background: hsl(150, 45%, 25%);
+}
+
+[data-theme="dark"] .status-option:hover .status-option-label.busy {
+    background: hsl(0, 45%, 27%);
+}
+
+[data-theme="dark"] .status-option:hover .status-option-label.offline {
+    background: var(--gray-light);
+}
+
+[data-theme="dark"] .status-option input[type="radio"]:checked + .status-option-label {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
