@@ -5,6 +5,7 @@
   "email": "ratchet.rocket@hamsterhub.com",
   "role": "Administrator",
   "avatar": "RR",
+  "profileColor": "hsl(0, 80%, 60%)",
   "preferences": {
     "darkMode": false,
     "emailNotifications": false,

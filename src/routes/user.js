@@ -20,12 +20,13 @@ router.put('/', (req, res) => {
         return res.status(500).json({ error: 'Failed to read user data' });
     }
     
-    const { firstName, lastName, email, preferences } = req.body;
+    const { firstName, lastName, email, profileColor, preferences } = req.body;
     
     // Update only provided fields
     if (firstName !== undefined) user.firstName = firstName;
     if (lastName !== undefined) user.lastName = lastName;
     if (email !== undefined) user.email = email;
+    if (profileColor !== undefined) user.profileColor = profileColor;
     
     // Update preferences (merge with existing)
     if (preferences !== undefined) {

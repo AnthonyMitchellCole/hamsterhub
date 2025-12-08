@@ -777,6 +777,23 @@
                                     <label class="form-label">Role</label>
                                     <input type="text" class="form-input" value="Administrator" readonly style="background: var(--bg-main);">
                                 </div>
+                                <div class="form-group profile-color-group">
+                                    <label class="form-label">Profile Color</label>
+                                    <div class="profile-color-picker">
+                                        <div class="color-swatches" id="profileColorSwatches">
+                                            <button class="color-swatch selected" data-color="hsl(280, 60%, 55%)" style="background: hsl(280, 60%, 55%)"></button>
+                                            <button class="color-swatch" data-color="hsl(220, 70%, 55%)" style="background: hsl(220, 70%, 55%)"></button>
+                                            <button class="color-swatch" data-color="hsl(150, 70%, 45%)" style="background: hsl(150, 70%, 45%)"></button>
+                                            <button class="color-swatch" data-color="hsl(30, 90%, 55%)" style="background: hsl(30, 90%, 55%)"></button>
+                                            <button class="color-swatch" data-color="hsl(0, 80%, 60%)" style="background: hsl(0, 80%, 60%)"></button>
+                                            <button class="color-swatch" data-color="hsl(180, 60%, 45%)" style="background: hsl(180, 60%, 45%)"></button>
+                                        </div>
+                                        <div class="profile-color-preview">
+                                            <div class="preview-avatar" id="profileColorPreview">JD</div>
+                                            <span class="preview-label">Preview</span>
+                                        </div>
+                                    </div>
+                                </div>
                                 <button class="btn btn-primary">Save Changes</button>
                             </div>
 
@@ -878,6 +895,17 @@
             <div class="form-group">
                 <label class="form-label">Email</label>
                 <input type="email" class="form-input" placeholder="Enter email...">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Profile Color</label>
+                <div class="color-swatches" id="memberColorSwatches">
+                    <button class="color-swatch selected" data-color="hsl(280, 60%, 55%)" style="background: hsl(280, 60%, 55%)"></button>
+                    <button class="color-swatch" data-color="hsl(220, 70%, 55%)" style="background: hsl(220, 70%, 55%)"></button>
+                    <button class="color-swatch" data-color="hsl(150, 70%, 45%)" style="background: hsl(150, 70%, 45%)"></button>
+                    <button class="color-swatch" data-color="hsl(30, 90%, 55%)" style="background: hsl(30, 90%, 55%)"></button>
+                    <button class="color-swatch" data-color="hsl(0, 80%, 60%)" style="background: hsl(0, 80%, 60%)"></button>
+                    <button class="color-swatch" data-color="hsl(180, 60%, 45%)" style="background: hsl(180, 60%, 45%)"></button>
+                </div>
             </div>
             <div class="modal-footer">
                 <button class="btn btn-outline" id="cancelModal">Cancel</button>

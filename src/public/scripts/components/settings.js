@@ -3,6 +3,9 @@
  * Manages the settings page and user preferences
  */
 const SettingsModule = {
+    // Selected profile color
+    selectedProfileColor: 'hsl(280, 60%, 55%)',
+
     /**
      * Initialize settings module
      */
@@ -104,6 +107,21 @@ const SettingsModule = {
             await self.handleSaveProfile();
         });
 
+        // Profile color swatches click handler
+        $('#profileColorSwatches').on('click', '.color-swatch', function() {
+            $('#profileColorSwatches .color-swatch').removeClass('selected');
+            $(this).addClass('selected');
+            self.selectedProfileColor = $(this).data('color');
+            SoundManager.play('tick');
+            
+            // Update preview avatar with selected color and trigger pulse animation
+            self.updatePreviewAvatar(self.selectedProfileColor);
+            const $preview = $('#profileColorPreview');
+            $preview.removeClass('pulse');
+            void $preview[0].offsetWidth; // Trigger reflow to restart animation
+            $preview.addClass('pulse');
+        });
+
         // Settings navigation - smooth scroll
         $('.settings-nav-item').on('click', function() {
             const targetSection = $(this).data('settings');
@@ -189,6 +207,20 @@ const SettingsModule = {
         
         // Update volume control disabled state based on sound effects
         this.updateVolumeControlState(AppState.currentUser.preferences.soundEffects);
+
+        // Update profile color selection
+        const profileColor = AppState.currentUser.profileColor || 'hsl(280, 60%, 55%)';
+        this.selectedProfileColor = profileColor;
+        $('#profileColorSwatches .color-swatch').removeClass('selected');
+        $(`#profileColorSwatches .color-swatch[data-color="${profileColor}"]`).addClass('selected');
+        
+        // If no exact match found, select the first one
+        if ($('#profileColorSwatches .color-swatch.selected').length === 0) {
+            $('#profileColorSwatches .color-swatch').first().addClass('selected');
+        }
+        
+        // Update preview avatar
+        this.updatePreviewAvatar(profileColor);
     },
 
     /**
@@ -216,11 +248,42 @@ const SettingsModule = {
     },
 
     /**
+     * Update preview avatar with color
+     * @param {string} color - HSL color string
+     */
+    updatePreviewAvatar(color) {
+        if (!AppState.currentUser) return;
+        const gradientColor = AppState.adjustHsl(color, 15);
+        $('#profileColorPreview')
+            .text(AppState.currentUser.avatar)
+            .css('background', `linear-gradient(135deg, ${color}, ${gradientColor})`);
+    },
+
+    /**
+     * Apply profile color to all user avatars in the app
+     * @param {string} color - HSL color string
+     */
+    applyProfileColor(color) {
+        const gradientColor = AppState.adjustHsl(color, 15);
+        const gradient = `linear-gradient(135deg, ${color}, ${gradientColor})`;
+        
+        // Update header avatar
+        $('.user-avatar').css('background', gradient);
+        
+        // Update settings profile avatar
+        $('.profile-avatar').css('background', gradient);
+    },
+
+    /**
      * Update user UI elements throughout the app
      */
     updateUserUI() {
         if (!AppState.currentUser) return;
         $('.user-avatar').text(AppState.currentUser.avatar);
+        
+        // Apply profile color
+        const profileColor = AppState.currentUser.profileColor || 'hsl(280, 60%, 55%)';
+        this.applyProfileColor(profileColor);
     },
 
     /**
@@ -231,11 +294,13 @@ const SettingsModule = {
         const firstName = $('#page-settings input').eq(0).val();
         const lastName = $('#page-settings input').eq(1).val();
         const email = $('#page-settings input').eq(2).val();
+        const profileColor = this.selectedProfileColor;
         
         try {
-            const updated = await HamsterAPI.user.update({ firstName, lastName, email });
+            const updated = await HamsterAPI.user.update({ firstName, lastName, email, profileColor });
             AppState.currentUser = updated;
             this.updateUserUI();
+            this.render();
             SoundManager.play('heavyPop');
             alert('Profile saved successfully!');
         } catch (error) {

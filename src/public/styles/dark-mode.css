@@ -435,6 +435,15 @@
     border-color: var(--text-primary);
 }
 
+/* Profile Color Preview */
+[data-theme="dark"] .preview-avatar {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .preview-label {
+    color: var(--text-muted);
+}
+
 [data-theme="dark"] .goal-type-card {
     background: var(--bg-main);
 }

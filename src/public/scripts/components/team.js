@@ -3,6 +3,9 @@
  * Manages the team members page and related modals
  */
 const TeamModule = {
+    // Selected color for new member
+    selectedMemberColor: 'hsl(280, 60%, 55%)',
+
     /**
      * Initialize team module
      */
@@ -39,6 +42,19 @@ const TeamModule = {
             SoundManager.play('lightPop');
             $('#addMemberModal').addClass('active');
             $('#addMemberModal input').val(''); // Clear inputs
+            
+            // Reset color selection
+            $('#memberColorSwatches .color-swatch').removeClass('selected');
+            $('#memberColorSwatches .color-swatch').first().addClass('selected');
+            self.selectedMemberColor = $('#memberColorSwatches .color-swatch').first().data('color');
+        });
+
+        // Member color swatches click handler
+        $('#memberColorSwatches').on('click', '.color-swatch', function() {
+            $('#memberColorSwatches .color-swatch').removeClass('selected');
+            $(this).addClass('selected');
+            self.selectedMemberColor = $(this).data('color');
+            SoundManager.play('tick');
         });
 
         // Add Member Modal close handlers
@@ -215,6 +231,7 @@ const TeamModule = {
                 role,
                 email,
                 status: 'online',
+                avatarColor: this.selectedMemberColor,
                 skills: [
                     { name: 'Getting Started', level: 50 },
                     { name: 'Enthusiasm', level: 100 }
