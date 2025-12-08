@@ -24,7 +24,7 @@ const AppState = {
     // ========================================
     
     /**
-     * Get relative time string from timestamp
+     * Get relative time string from timestamp (using real time)
      * @param {string|Date} timestamp - The timestamp to convert
      * @returns {string} Relative time string (e.g., "5 minutes ago")
      */
@@ -40,6 +40,38 @@ const AppState = {
         if (diffMins < 60) return `${diffMins} minute${diffMins > 1 ? 's' : ''} ago`;
         if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? 's' : ''} ago`;
         return `${diffDays} day${diffDays > 1 ? 's' : ''} ago`;
+    },
+
+    /**
+     * Get relative time string from timestamp using game time
+     * @param {string|Date} timestamp - The timestamp to convert
+     * @returns {string} Relative time string (e.g., "5 minutes ago")
+     */
+    getGameTimeAgo(timestamp) {
+        // Use game time if available, otherwise fall back to real time
+        const now = (window.GameTimeManager && GameTimeManager.state.virtualTime) 
+            ? GameTimeManager.state.virtualTime 
+            : new Date();
+        const then = new Date(timestamp);
+        const diffMs = now - then;
+        
+        // Handle future timestamps (game time might be before activity timestamp)
+        if (diffMs < 0) {
+            return 'In the future';
+        }
+        
+        const diffMins = Math.floor(diffMs / 60000);
+        const diffHours = Math.floor(diffMs / 3600000);
+        const diffDays = Math.floor(diffMs / 86400000);
+        const diffWeeks = Math.floor(diffDays / 7);
+        const diffMonths = Math.floor(diffDays / 30);
+
+        if (diffMins < 1) return 'Just now';
+        if (diffMins < 60) return `${diffMins} minute${diffMins > 1 ? 's' : ''} ago`;
+        if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? 's' : ''} ago`;
+        if (diffDays < 7) return `${diffDays} day${diffDays > 1 ? 's' : ''} ago`;
+        if (diffWeeks < 4) return `${diffWeeks} week${diffWeeks > 1 ? 's' : ''} ago`;
+        return `${diffMonths} month${diffMonths > 1 ? 's' : ''} ago`;
     },
 
     /**

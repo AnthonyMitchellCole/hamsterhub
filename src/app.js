@@ -133,8 +133,9 @@ class GameClock {
 // Create the game clock instance
 const gameClock = new GameClock(io);
 
-// Set the game clock in the routes module
+// Set the game clock in the routes modules
 gametimeRoutes.setGameClock(gameClock);
+activitiesRoutes.setGameClock(gameClock);
 
 // Middleware
 app.use(cors());

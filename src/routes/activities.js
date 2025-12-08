@@ -1,9 +1,28 @@
 const express = require('express');
 const router = express.Router();
-const { readDB, writeDB, generateId, getTimestamp } = require('../utils/db');
+const { readDB, writeDB, generateId } = require('../utils/db');
 
 const DB_FILE = 'activities.json';
 const MAX_ACTIVITIES = 50; // Keep only the most recent activities
+
+// The gameClock instance will be set by app.js
+let gameClock = null;
+
+// Set the game clock instance (called from app.js)
+function setGameClock(clock) {
+    gameClock = clock;
+}
+
+/**
+ * Get current timestamp using game time if available, otherwise real time
+ * @returns {string} ISO timestamp
+ */
+function getGameTimestamp() {
+    if (gameClock) {
+        return gameClock.getState().virtualTime;
+    }
+    return new Date().toISOString();
+}
 
 // GET /api/activities - Get recent activities
 router.get('/', (req, res) => {
@@ -41,7 +60,7 @@ router.post('/', (req, res) => {
         actor: actor || null,
         actorName: actorName || null,
         description,
-        timestamp: getTimestamp()
+        timestamp: getGameTimestamp()
     };
     
     // Add to beginning of array
@@ -60,4 +79,5 @@ router.post('/', (req, res) => {
 });
 
 module.exports = router;
+module.exports.setGameClock = setGameClock;
 

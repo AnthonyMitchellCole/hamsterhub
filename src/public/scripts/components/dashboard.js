@@ -18,6 +18,14 @@ const Dashboard = {
      * Attach event handlers for quick actions
      */
     attachEventHandlers() {
+        // View All Activities button
+        $('#page-dashboard .card-header .btn-outline').filter(function() {
+            return $(this).text().trim() === 'View All';
+        }).on('click', function() {
+            SoundManager.play('button');
+            $('[data-page="activities"]').click();
+        });
+
         // Quick action: Add New Task
         $('.quick-actions .btn-primary').on('click', function() {
             SoundManager.play('button');
@@ -290,7 +298,7 @@ const Dashboard = {
 
         activities.forEach(activity => {
             const config = iconMap[activity.type] || iconMap.task_completed;
-            const timeAgo = AppState.getTimeAgo(activity.timestamp);
+            const timeAgo = AppState.getGameTimeAgo(activity.timestamp);
             const actorText = activity.actorName ? `<strong>${activity.actorName}</strong> ` : '';
             
             const html = `

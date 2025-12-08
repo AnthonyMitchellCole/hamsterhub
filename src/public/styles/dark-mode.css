@@ -488,3 +488,70 @@
     background: hsl(45, 30%, 22%);
     color: hsl(45, 90%, 60%);
 }
+
+/* ========================================
+   Activities Page Dark Mode
+   ======================================== */
+
+/* Activity Stats Cards */
+[data-theme="dark"] .activity-stat-card {
+    background: var(--bg-card);
+}
+
+[data-theme="dark"] .activity-stat-icon.purple {
+    background: hsl(280, 40%, 22%);
+    color: hsl(280, 60%, 65%);
+}
+
+[data-theme="dark"] .activity-stat-icon.green {
+    background: hsl(150, 40%, 18%);
+    color: hsl(150, 70%, 55%);
+}
+
+[data-theme="dark"] .activity-stat-icon.blue {
+    background: hsl(220, 40%, 22%);
+    color: hsl(220, 70%, 65%);
+}
+
+[data-theme="dark"] .activity-stat-icon.orange {
+    background: hsl(30, 40%, 22%);
+    color: hsl(30, 90%, 60%);
+}
+
+/* Activities List Container */
+[data-theme="dark"] .activities-list-container {
+    background: var(--bg-card);
+}
+
+/* Activity Card */
+[data-theme="dark"] .activity-card {
+    background: var(--bg-main);
+}
+
+[data-theme="dark"] .activity-card:hover {
+    background: var(--bg-card);
+}
+
+/* Activity Type Badges - Darker backgrounds for dark mode */
+[data-theme="dark"] .activity-type-badge {
+    opacity: 0.9;
+}
+
+/* Activity Card Icon backgrounds */
+[data-theme="dark"] .activity-card-icon {
+    opacity: 0.95;
+}
+
+/* Load More Button */
+[data-theme="dark"] .activities-load-more {
+    border-top-color: var(--gray-lighter);
+}
+
+/* Empty State */
+[data-theme="dark"] .activities-empty-icon {
+    background: var(--gray-lighter);
+}
+
+[data-theme="dark"] .activities-empty-icon svg {
+    fill: var(--gray);
+}

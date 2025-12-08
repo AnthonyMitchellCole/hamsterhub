@@ -43,6 +43,7 @@
     <link rel="stylesheet" href="styles/notifications.css">
     <link rel="stylesheet" href="styles/search.css">
     <link rel="stylesheet" href="styles/gametime.css">
+    <link rel="stylesheet" href="styles/activities.css">
     <link rel="stylesheet" href="styles/theme-toggle.css">
     <link rel="stylesheet" href="styles/dark-mode.css">
     <link rel="stylesheet" href="styles/responsive.css">
@@ -114,6 +115,12 @@
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>
                     </span>
                     <span class="nav-label">Finance</span>
+                </div>
+                <div class="nav-item" data-page="activities">
+                    <span class="nav-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+                    </span>
+                    <span class="nav-label">Activities</span>
                 </div>
                 <div class="nav-item" data-page="settings">
                     <span class="nav-icon">
@@ -633,6 +640,88 @@
                         </div>
                         <div class="spending-categories-list" id="spendingCategoriesList">
                             <!-- Category items will be loaded dynamically -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Activities Page -->
+                <section class="page" id="page-activities">
+                    <div class="activities-header">
+                        <div>
+                            <h2 style="margin-bottom: 0.5rem;">Activity Log</h2>
+                            <p style="color: var(--text-secondary); margin: 0;">Track all actions and events in your workspace</p>
+                        </div>
+                        <div style="display: flex; gap: 1rem; align-items: center;">
+                            <div class="filter-tabs" id="activityFilters">
+                                <button class="filter-tab active" data-filter="all">All</button>
+                                <button class="filter-tab" data-filter="task_completed">Tasks</button>
+                                <button class="filter-tab" data-filter="member_joined">Team</button>
+                                <button class="filter-tab" data-filter="report_generated">Reports</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Stats Overview -->
+                    <div class="activity-stats-overview">
+                        <div class="activity-stat-card">
+                            <div class="activity-stat-icon purple">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+                            </div>
+                            <div class="activity-stat-info">
+                                <span class="activity-stat-value" id="totalActivities">0</span>
+                                <span class="activity-stat-label">Total Activities</span>
+                            </div>
+                        </div>
+                        <div class="activity-stat-card">
+                            <div class="activity-stat-icon green">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            </div>
+                            <div class="activity-stat-info">
+                                <span class="activity-stat-value" id="taskActivities">0</span>
+                                <span class="activity-stat-label">Task Updates</span>
+                            </div>
+                        </div>
+                        <div class="activity-stat-card">
+                            <div class="activity-stat-icon blue">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                            </div>
+                            <div class="activity-stat-info">
+                                <span class="activity-stat-value" id="teamActivities">0</span>
+                                <span class="activity-stat-label">Team Events</span>
+                            </div>
+                        </div>
+                        <div class="activity-stat-card">
+                            <div class="activity-stat-icon orange">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+                            </div>
+                            <div class="activity-stat-info">
+                                <span class="activity-stat-value" id="reportActivities">0</span>
+                                <span class="activity-stat-label">Reports Generated</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity List -->
+                    <div class="activities-list-container">
+                        <div class="activities-list" id="activitiesList">
+                            <!-- Activities will be loaded dynamically -->
+                        </div>
+                        
+                        <!-- Load More Button -->
+                        <div class="activities-load-more" id="loadMoreContainer" style="display: none;">
+                            <button class="btn btn-outline" id="loadMoreBtn">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
+                                Load More Activities
+                            </button>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div class="activities-empty" id="activitiesEmpty" style="display: none;">
+                            <div class="activities-empty-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+                            </div>
+                            <p>No activities yet</p>
+                            <span>Activities will appear here as you and your team work</span>
                         </div>
                     </div>
                 </section>
@@ -1449,6 +1538,7 @@
     <script src="scripts/components/settings.js"></script>
     <script src="scripts/components/notifications.js"></script>
     <script src="scripts/components/search.js"></script>
+    <script src="scripts/components/activities.js"></script>
     
     <!-- Main Application Initialization -->
     <script src="scripts/main.js"></script>

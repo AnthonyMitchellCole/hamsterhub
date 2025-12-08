@@ -15,6 +15,7 @@ const NavigationModule = {
         'tasks': 'Tasks',
         'transactions': 'Transactions',
         'finance': 'Finance',
+        'activities': 'Activity Log',
         'settings': 'Settings'
     },
 
@@ -138,6 +139,9 @@ const NavigationModule = {
                 break;
             case 'finance':
                 await FinanceModule.load();
+                break;
+            case 'activities':
+                await ActivitiesModule.load();
                 break;
             case 'settings':
                 await SettingsModule.load();
