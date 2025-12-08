@@ -2,7 +2,7 @@
 
 <img src="src/public/images/hamster.png" alt="HamsterHub Logo" width="80" height="80">
 
-# 🐹 HamsterHub
+# HamsterHub
 
 **A playful business management dashboard**
 
