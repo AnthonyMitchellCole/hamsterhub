@@ -11,6 +11,9 @@ const TeamModule = {
     currentViewingMemberId: null,  // Track which member is being viewed
     selectedMemberStatus: 'online',
     
+    // AI Generation state
+    isGenerating: false,
+    
     // Skills management
     skills: [],
     maxSkills: 6,
@@ -64,6 +67,14 @@ const TeamModule = {
         $('#addMemberBtn').on('click', function() {
             SoundManager.play('lightPop');
             self.openMemberFormModal(null);
+        });
+
+        // AI Generate Member button
+        $('#generateMemberBtn').on('click', function() {
+            if (!self.isGenerating) {
+                SoundManager.play('lightPop');
+                self.generateRandomMember();
+            }
         });
 
         // Member color swatches click handler
@@ -544,6 +555,125 @@ const TeamModule = {
         setTimeout(() => {
             this.openMemberFormModal(memberId);
         }, 150);
+    },
+
+    /**
+     * Generate a random team member using AI
+     */
+    async generateRandomMember() {
+        if (this.isGenerating) return;
+        
+        const $btn = $('#generateMemberBtn');
+        const $btnText = $btn.find('.btn-generate-text');
+        const originalText = $btnText.text();
+        
+        // Set loading state
+        this.isGenerating = true;
+        $btn.addClass('generating');
+        $btnText.text('Generating...');
+        
+        try {
+            const result = await HamsterAPI.ai.generateMember();
+            
+            if (result.success && result.data) {
+                const member = result.data;
+                
+                // Populate form fields with animation
+                this.populateFormWithAIData(member);
+                
+                // Success feedback
+                SoundManager.play('heavyPop');
+                ToastManager.success(`AI generated a new hamster in ${result.attempts} attempt${result.attempts > 1 ? 's' : ''}!`);
+                
+                // Add success animation to button
+                $btn.addClass('success');
+                $btnText.text('Generated!');
+                
+                setTimeout(() => {
+                    $btn.removeClass('success');
+                    $btnText.text(originalText);
+                }, 1500);
+            } else {
+                throw new Error(result.error || 'Failed to generate member');
+            }
+        } catch (error) {
+            console.error('AI Generation failed:', error);
+            SoundManager.play('tick');
+            ToastManager.error(error.message || 'Failed to generate member. Please try again.');
+            
+            // Error animation
+            $btn.addClass('error');
+            $btnText.text('Failed');
+            
+            setTimeout(() => {
+                $btn.removeClass('error');
+                $btnText.text(originalText);
+            }, 1500);
+        } finally {
+            this.isGenerating = false;
+            $btn.removeClass('generating');
+        }
+    },
+
+    /**
+     * Populate form fields with AI-generated data
+     * @param {object} member - Generated member data
+     */
+    populateFormWithAIData(member) {
+        // Animate each field population
+        const fields = [
+            { selector: '#memberNameInput', value: member.name, delay: 0 },
+            { selector: '#memberRoleInput', value: member.role, delay: 100 },
+            { selector: '#memberEmailInput', value: member.email, delay: 200 }
+        ];
+        
+        fields.forEach(({ selector, value, delay }) => {
+            setTimeout(() => {
+                const $input = $(selector);
+                $input.addClass('ai-populated');
+                $input.val(value);
+                setTimeout(() => $input.removeClass('ai-populated'), 500);
+            }, delay);
+        });
+        
+        // Set status with delay
+        setTimeout(() => {
+            this.selectedMemberStatus = member.status || 'online';
+            $(`input[name="memberStatus"][value="${this.selectedMemberStatus}"]`).prop('checked', true);
+            $(`.status-option-label.${this.selectedMemberStatus}`).addClass('ai-populated');
+            setTimeout(() => $(`.status-option-label`).removeClass('ai-populated'), 500);
+        }, 300);
+        
+        // Set color swatch with delay
+        setTimeout(() => {
+            if (member.avatarColor) {
+                this.selectedMemberColor = member.avatarColor;
+                $('#memberColorSwatches .color-swatch').removeClass('selected');
+                const $matchingSwatch = $(`#memberColorSwatches .color-swatch[data-color="${member.avatarColor}"]`);
+                if ($matchingSwatch.length) {
+                    $matchingSwatch.addClass('selected ai-populated');
+                    setTimeout(() => $matchingSwatch.removeClass('ai-populated'), 500);
+                } else {
+                    // Select first if no match
+                    $('#memberColorSwatches .color-swatch').first().addClass('selected');
+                }
+            }
+        }, 400);
+        
+        // Populate skills with delay
+        setTimeout(() => {
+            this.skills = [];
+            this.renderSkillTags();
+            
+            if (member.skills && Array.isArray(member.skills)) {
+                member.skills.forEach((skill, index) => {
+                    setTimeout(() => {
+                        this.addSkill(skill.name, skill.level);
+                    }, index * 150);
+                });
+            }
+            this.updateAddButton();
+        }, 500);
     },
 
     /**

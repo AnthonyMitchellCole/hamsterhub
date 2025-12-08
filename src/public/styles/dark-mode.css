@@ -843,3 +843,42 @@
     background: hsl(220, 40%, 22%);
     color: hsl(220, 70%, 60%);
 }
+
+/* ========================================
+   AI Generate Button Dark Mode
+   ======================================== */
+
+[data-theme="dark"] .btn-generate-ai {
+    background: linear-gradient(135deg, hsl(280, 60%, 45%), hsl(220, 60%, 45%));
+}
+
+[data-theme="dark"] .btn-generate-ai:hover {
+    background: linear-gradient(135deg, hsl(280, 65%, 50%), hsl(220, 65%, 50%));
+    box-shadow: 0 4px 15px rgba(120, 80, 180, 0.5);
+}
+
+[data-theme="dark"] .btn-generate-ai.generating {
+    background: linear-gradient(135deg, hsl(280, 50%, 35%), hsl(220, 50%, 35%));
+}
+
+[data-theme="dark"] .btn-generate-ai.success {
+    background: linear-gradient(135deg, hsl(150, 60%, 35%), hsl(150, 50%, 30%));
+}
+
+[data-theme="dark"] .btn-generate-ai.error {
+    background: linear-gradient(135deg, hsl(0, 60%, 45%), hsl(0, 50%, 40%));
+}
+
+/* AI Populated Animation Dark Mode */
+[data-theme="dark"] .form-input.ai-populated {
+    border-color: hsl(280, 60%, 50%);
+    box-shadow: 0 0 0 3px hsla(280, 60%, 50%, 0.2);
+}
+
+[data-theme="dark"] .status-option-label.ai-populated {
+    box-shadow: 0 0 0 3px hsla(280, 60%, 50%, 0.2);
+}
+
+[data-theme="dark"] .color-swatch.ai-populated {
+    box-shadow: 0 0 0 4px hsla(280, 60%, 50%, 0.35);
+}

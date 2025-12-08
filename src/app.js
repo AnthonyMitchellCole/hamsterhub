@@ -1,3 +1,6 @@
+// Load environment variables first
+require('dotenv').config();
+
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
@@ -16,6 +19,7 @@ const notificationsRoutes = require('./routes/notifications');
 const gametimeRoutes = require('./routes/gametime');
 const exportRoutes = require('./routes/export');
 const budgetsRoutes = require('./routes/budgets');
+const aiRoutes = require('./routes/ai');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -156,6 +160,7 @@ app.use('/api/notifications', notificationsRoutes);
 app.use('/api/gametime', gametimeRoutes);
 app.use('/api/export', exportRoutes);
 app.use('/api/budgets', budgetsRoutes);
+app.use('/api/ai', aiRoutes);
 
 // Serve the main HTML file for the root route
 app.get('/', (req, res) => {

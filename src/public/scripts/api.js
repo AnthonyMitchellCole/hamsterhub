@@ -356,6 +356,29 @@ const API = {
             });
         },
     },
+
+    // ========================================
+    // AI API
+    // ========================================
+    ai: {
+        /**
+         * Generate a random team member using AI
+         * @returns {Promise<{success: boolean, data?: object, error?: string, attempts: number}>}
+         */
+        async generateMember() {
+            return API.request('/ai/generate-member', {
+                method: 'POST',
+            });
+        },
+
+        /**
+         * Check AI configuration status
+         * @returns {Promise<{configured: boolean, model?: string, message: string}>}
+         */
+        async getStatus() {
+            return API.request('/ai/status');
+        },
+    },
 };
 
 // Make API available globally
