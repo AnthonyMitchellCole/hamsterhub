@@ -591,3 +591,84 @@
 [data-theme="dark"] .activities-empty-icon svg {
     fill: var(--gray);
 }
+
+/* ========================================
+   Skills Input Dark Mode
+   ======================================== */
+
+[data-theme="dark"] .skills-input-container {
+    background: var(--bg-card);
+    border-color: var(--gray-lighter);
+}
+
+[data-theme="dark"] .skills-input-container:focus-within {
+    border-color: var(--primary);
+}
+
+[data-theme="dark"] .skills-tags-list:not(:empty) {
+    border-bottom-color: var(--gray-lighter);
+}
+
+[data-theme="dark"] .skill-tag {
+    background: linear-gradient(135deg, hsl(30, 30%, 22%) 0%, hsl(30, 25%, 18%) 100%);
+    border-color: var(--primary-light);
+}
+
+[data-theme="dark"] .skill-tag-name {
+    color: var(--primary-light);
+}
+
+[data-theme="dark"] .skill-tag-bar {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .skill-tag-level {
+    color: var(--primary-light);
+}
+
+[data-theme="dark"] .skill-tag-remove:hover {
+    background: hsl(0, 50%, 25%);
+}
+
+[data-theme="dark"] .skill-tag-remove:hover svg {
+    fill: hsl(0, 70%, 65%);
+}
+
+[data-theme="dark"] .skill-suggestions {
+    background: var(--bg-card);
+    border-color: var(--primary-light);
+    box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .skill-suggestion-item {
+    border-bottom-color: var(--gray-lighter);
+}
+
+[data-theme="dark"] .skill-suggestion-item:hover,
+[data-theme="dark"] .skill-suggestion-item.highlighted {
+    background: var(--cream);
+}
+
+[data-theme="dark"] .skill-suggestion-item.disabled {
+    background: var(--bg-main);
+}
+
+[data-theme="dark"] .skill-level-slider {
+    background: var(--gray-lighter);
+}
+
+[data-theme="dark"] .skill-level-slider:hover {
+    background: var(--gray-light);
+}
+
+[data-theme="dark"] .skill-level-slider::-webkit-slider-thumb {
+    border-color: var(--bg-card);
+}
+
+[data-theme="dark"] .skill-level-slider::-moz-range-thumb {
+    border-color: var(--bg-card);
+}
+
+[data-theme="dark"] .btn-add-skill:disabled {
+    background: var(--gray-lighter);
+}

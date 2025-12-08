@@ -347,3 +347,375 @@
 .member-modal-footer .btn {
     min-width: 120px;
 }
+
+/* ========================================
+    Skills Input - Add Member Modal
+    ======================================== */
+
+.skills-input-container {
+    background: var(--bg-main);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    border: 2px solid var(--gray-lighter);
+    transition: border-color var(--transition-fast);
+}
+
+.skills-input-container:focus-within {
+    border-color: var(--primary);
+}
+
+/* Skills Tags List */
+.skills-tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-height: 0;
+}
+
+.skills-tags-list:not(:empty) {
+    margin-bottom: 0.875rem;
+    padding-bottom: 0.875rem;
+    border-bottom: 1px solid var(--gray-lighter);
+}
+
+/* Individual Skill Tag */
+.skill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.625rem 0.5rem 0.875rem;
+    background: linear-gradient(135deg, var(--cream), var(--cream-dark));
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--primary-light);
+    animation: skillTagPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    transform-origin: center;
+}
+
+@keyframes skillTagPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.skill-tag.removing {
+    animation: skillTagRemove 0.25s ease forwards;
+}
+
+@keyframes skillTagRemove {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.5) translateX(-10px);
+    }
+}
+
+.skill-tag.shake {
+    animation: skillShake 0.4s ease;
+}
+
+@keyframes skillShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+}
+
+.skill-tag-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 80px;
+}
+
+.skill-tag-name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    line-height: 1;
+}
+
+.skill-tag-bar {
+    height: 4px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.skill-tag-progress {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.skill-tag-level {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--primary);
+    min-width: 28px;
+    text-align: right;
+}
+
+.skill-tag-remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: all var(--transition-fast);
+}
+
+.skill-tag-remove svg {
+    width: 14px;
+    height: 14px;
+    fill: var(--text-muted);
+    transition: fill var(--transition-fast);
+}
+
+.skill-tag-remove:hover {
+    background: hsl(0, 70%, 92%);
+}
+
+.skill-tag-remove:hover svg {
+    fill: hsl(0, 70%, 50%);
+}
+
+/* Add Skill Row */
+.skill-add-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.skill-input-wrapper {
+    flex: 1;
+    position: relative;
+}
+
+.skill-input-wrapper .form-input {
+    padding-right: 2.5rem;
+    font-size: 0.875rem;
+}
+
+/* Skill Suggestions Dropdown */
+.skill-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg-card);
+    border: 2px solid var(--primary-light);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+    z-index: 100;
+    max-height: 180px;
+    overflow-y: auto;
+    display: none;
+    margin-top: 4px;
+}
+
+.skill-suggestions.active {
+    display: block;
+    animation: suggestionsDrop 0.2s ease;
+}
+
+@keyframes suggestionsDrop {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.skill-suggestion-item {
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border-bottom: 1px solid var(--gray-lighter);
+}
+
+.skill-suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.skill-suggestion-item:hover,
+.skill-suggestion-item.highlighted {
+    background: var(--cream);
+    color: var(--primary-dark);
+}
+
+.skill-suggestion-item.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--gray-lighter);
+}
+
+/* Level Slider Wrapper */
+.skill-level-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 140px;
+}
+
+/* Custom Range Slider - Matching Volume Slider */
+.skill-level-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 80px;
+    height: 6px;
+    background: var(--gray-lighter);
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.skill-level-slider:hover {
+    background: var(--gray-light);
+}
+
+.skill-level-slider::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, 
+        var(--primary) 0%, 
+        var(--primary) var(--level-percent, 75%), 
+        var(--gray-lighter) var(--level-percent, 75%), 
+        var(--gray-lighter) 100%
+    );
+}
+
+.skill-level-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    margin-top: -5px;
+    transition: all var(--transition-fast);
+}
+
+.skill-level-slider::-webkit-slider-thumb:hover {
+    background: var(--primary-dark);
+    transform: scale(1.15);
+    box-shadow: 0 3px 10px rgba(230, 126, 34, 0.35);
+}
+
+.skill-level-slider::-moz-range-track {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--gray-lighter);
+}
+
+.skill-level-slider::-moz-range-progress {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--primary);
+}
+
+.skill-level-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.skill-level-value {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    min-width: 36px;
+    text-align: center;
+    transition: all var(--transition-fast);
+}
+
+.skill-level-value.pulse {
+    animation: levelPulse 0.2s ease;
+}
+
+@keyframes levelPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+/* Add Skill Button */
+.btn-add-skill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.btn-add-skill svg {
+    width: 20px;
+    height: 20px;
+    fill: white;
+    transition: transform var(--transition-fast);
+}
+
+.btn-add-skill:hover {
+    background: var(--primary-dark);
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.35);
+}
+
+.btn-add-skill:hover svg {
+    transform: rotate(90deg);
+}
+
+.btn-add-skill:active {
+    transform: scale(0.95);
+}
+
+.btn-add-skill:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--gray-light);
+}
+
+.btn-add-skill:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* Form Hint */
+.form-hint {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+}

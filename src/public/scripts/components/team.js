@@ -5,12 +5,24 @@
 const TeamModule = {
     // Selected color for new member
     selectedMemberColor: 'hsl(280, 60%, 55%)',
+    
+    // Skills management
+    skills: [],
+    maxSkills: 6,
+    highlightedSuggestionIndex: -1,
+    skillSuggestions: [
+        'Leadership', 'Communication', 'Problem Solving', 'Coding', 'Design',
+        'Marketing', 'Analytics', 'Customer Service', 'Creativity', 'Testing',
+        'Project Management', 'Teamwork', 'Organization', 'Writing', 'Research',
+        'Data Analysis', 'UX Design', 'Budgeting', 'Negotiation', 'Presentation'
+    ],
 
     /**
      * Initialize team module
      */
     init() {
         this.attachEventHandlers();
+        this.initSkillsInput();
     },
 
     /**
@@ -41,12 +53,15 @@ const TeamModule = {
         $('#addMemberBtn').on('click', function() {
             SoundManager.play('lightPop');
             $('#addMemberModal').addClass('active');
-            $('#addMemberModal input').val(''); // Clear inputs
+            $('#addMemberModal input:not(.skill-name-input):not(.skill-level-slider)').val(''); // Clear inputs except skill inputs
             
             // Reset color selection
             $('#memberColorSwatches .color-swatch').removeClass('selected');
             $('#memberColorSwatches .color-swatch').first().addClass('selected');
             self.selectedMemberColor = $('#memberColorSwatches .color-swatch').first().data('color');
+            
+            // Reset skills
+            self.clearSkillsInput();
         });
 
         // Member color swatches click handler
@@ -225,6 +240,11 @@ const TeamModule = {
             return;
         }
         
+        // Use custom skills or defaults if none added
+        const memberSkills = this.skills.length > 0 
+            ? [...this.skills] 
+            : [{ name: 'Getting Started', level: 50 }, { name: 'Enthusiasm', level: 100 }];
+        
         try {
             const newMember = await HamsterAPI.team.create({
                 name,
@@ -232,10 +252,7 @@ const TeamModule = {
                 email,
                 status: 'online',
                 avatarColor: this.selectedMemberColor,
-                skills: [
-                    { name: 'Getting Started', level: 50 },
-                    { name: 'Enthusiasm', level: 100 }
-                ]
+                skills: memberSkills
             });
             
             // Log activity
@@ -258,6 +275,291 @@ const TeamModule = {
             console.error('Failed to add member:', error);
             alert('Failed to add team member. Please try again.');
         }
+    },
+
+    /**
+     * Initialize skills input handlers
+     */
+    initSkillsInput() {
+        const self = this;
+
+        // Update slider value display and track fill
+        $('#skillLevelSlider').on('input', function() {
+            const value = $(this).val();
+            $('#skillLevelValue').text(value + '%').addClass('pulse');
+            $(this).css('--level-percent', value + '%');
+            setTimeout(() => $('#skillLevelValue').removeClass('pulse'), 200);
+        });
+
+        // Initialize slider visual
+        const initialValue = $('#skillLevelSlider').val();
+        $('#skillLevelSlider').css('--level-percent', initialValue + '%');
+
+        // Add skill button click
+        $('#addSkillBtn').on('click', function() {
+            self.addSkillFromInput();
+        });
+
+        // Enter key in skill name input
+        $('#skillNameInput').on('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                self.addSkillFromInput();
+            } else if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                self.navigateSuggestions(1);
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                self.navigateSuggestions(-1);
+            } else if (e.key === 'Escape') {
+                self.hideSuggestions();
+            }
+        });
+
+        // Show suggestions on focus
+        $('#skillNameInput').on('focus', function() {
+            self.showSuggestions($(this).val());
+        });
+
+        // Filter suggestions on input
+        $('#skillNameInput').on('input', function() {
+            self.showSuggestions($(this).val());
+        });
+
+        // Hide suggestions on click outside
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.skill-input-wrapper').length) {
+                self.hideSuggestions();
+            }
+        });
+
+        // Click on suggestion item
+        $(document).on('click', '.skill-suggestion-item:not(.disabled)', function() {
+            const skillName = $(this).text();
+            $('#skillNameInput').val(skillName);
+            self.hideSuggestions();
+            self.addSkillFromInput();
+        });
+
+        // Remove skill tag
+        $(document).on('click', '.skill-tag-remove', function(e) {
+            e.stopPropagation();
+            const index = $(this).closest('.skill-tag').data('index');
+            self.removeSkill(index);
+        });
+    },
+
+    /**
+     * Add skill from input fields
+     */
+    addSkillFromInput() {
+        const name = $('#skillNameInput').val().trim();
+        const level = parseInt($('#skillLevelSlider').val());
+
+        if (this.addSkill(name, level)) {
+            $('#skillNameInput').val('');
+            $('#skillLevelSlider').val(75).css('--level-percent', '75%');
+            $('#skillLevelValue').text('75%');
+            this.hideSuggestions();
+        }
+    },
+
+    /**
+     * Add a skill with validation
+     * @param {string} name - Skill name
+     * @param {number} level - Skill level (0-100)
+     * @returns {boolean} Success
+     */
+    addSkill(name, level) {
+        // Validate
+        if (!name) {
+            this.shakeInput('#skillNameInput');
+            return false;
+        }
+
+        if (this.skills.length >= this.maxSkills) {
+            this.shakeInput('#memberSkillsContainer');
+            SoundManager.play('tick');
+            return false;
+        }
+
+        // Check for duplicates (case-insensitive)
+        const duplicate = this.skills.find(s => s.name.toLowerCase() === name.toLowerCase());
+        if (duplicate) {
+            // Find and shake the duplicate tag
+            const $tag = $(`.skill-tag[data-name="${duplicate.name}"]`);
+            $tag.addClass('shake');
+            setTimeout(() => $tag.removeClass('shake'), 400);
+            SoundManager.play('tick');
+            return false;
+        }
+
+        // Add skill
+        this.skills.push({ name, level });
+        this.renderSkillTags();
+        SoundManager.play('lightPop');
+        this.updateAddButton();
+        
+        return true;
+    },
+
+    /**
+     * Remove a skill by index
+     * @param {number} index - Index of skill to remove
+     */
+    removeSkill(index) {
+        const $tag = $(`.skill-tag[data-index="${index}"]`);
+        $tag.addClass('removing');
+        
+        SoundManager.play('tick');
+        
+        setTimeout(() => {
+            this.skills.splice(index, 1);
+            this.renderSkillTags();
+            this.updateAddButton();
+        }, 250);
+    },
+
+    /**
+     * Render skill tags in the container
+     */
+    renderSkillTags() {
+        const $container = $('#memberSkillsList');
+        $container.empty();
+
+        this.skills.forEach((skill, index) => {
+            const html = `
+                <div class="skill-tag" data-index="${index}" data-name="${skill.name}">
+                    <div class="skill-tag-info">
+                        <span class="skill-tag-name">${skill.name}</span>
+                        <div class="skill-tag-bar">
+                            <div class="skill-tag-progress" style="width: ${skill.level}%"></div>
+                        </div>
+                    </div>
+                    <span class="skill-tag-level">${skill.level}%</span>
+                    <button type="button" class="skill-tag-remove" title="Remove skill">
+                        <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                    </button>
+                </div>
+            `;
+            $container.append(html);
+        });
+    },
+
+    /**
+     * Show skill suggestions dropdown
+     * @param {string} filter - Filter text
+     */
+    showSuggestions(filter) {
+        const $dropdown = $('#skillSuggestions');
+        $dropdown.empty();
+
+        const filterLower = filter.toLowerCase();
+        const existingSkills = this.skills.map(s => s.name.toLowerCase());
+        
+        // Filter suggestions
+        let suggestions = this.skillSuggestions.filter(s => 
+            s.toLowerCase().includes(filterLower)
+        );
+
+        // Limit to 6 suggestions
+        suggestions = suggestions.slice(0, 6);
+
+        if (suggestions.length === 0 && filter) {
+            // Show "Add custom" option
+            $dropdown.html(`
+                <div class="skill-suggestion-item" data-custom="true">
+                    Add "${filter}"
+                </div>
+            `);
+        } else {
+            suggestions.forEach(suggestion => {
+                const isDisabled = existingSkills.includes(suggestion.toLowerCase());
+                const disabledClass = isDisabled ? 'disabled' : '';
+                const disabledTitle = isDisabled ? ' (already added)' : '';
+                $dropdown.append(`
+                    <div class="skill-suggestion-item ${disabledClass}" title="${suggestion}${disabledTitle}">
+                        ${suggestion}
+                    </div>
+                `);
+            });
+        }
+
+        this.highlightedSuggestionIndex = -1;
+        $dropdown.addClass('active');
+    },
+
+    /**
+     * Hide suggestions dropdown
+     */
+    hideSuggestions() {
+        $('#skillSuggestions').removeClass('active');
+        this.highlightedSuggestionIndex = -1;
+    },
+
+    /**
+     * Navigate suggestions with arrow keys
+     * @param {number} direction - 1 for down, -1 for up
+     */
+    navigateSuggestions(direction) {
+        const $items = $('#skillSuggestions .skill-suggestion-item:not(.disabled)');
+        if ($items.length === 0) return;
+
+        $items.removeClass('highlighted');
+        
+        this.highlightedSuggestionIndex += direction;
+        
+        if (this.highlightedSuggestionIndex < 0) {
+            this.highlightedSuggestionIndex = $items.length - 1;
+        } else if (this.highlightedSuggestionIndex >= $items.length) {
+            this.highlightedSuggestionIndex = 0;
+        }
+
+        const $highlighted = $items.eq(this.highlightedSuggestionIndex);
+        $highlighted.addClass('highlighted');
+
+        // If enter is pressed after navigation, select this item
+        $('#skillNameInput').off('keydown.select').on('keydown.select', (e) => {
+            if (e.key === 'Enter' && this.highlightedSuggestionIndex >= 0) {
+                e.preventDefault();
+                $highlighted.click();
+            }
+        });
+    },
+
+    /**
+     * Clear skills input state
+     */
+    clearSkillsInput() {
+        this.skills = [];
+        this.renderSkillTags();
+        $('#skillNameInput').val('');
+        $('#skillLevelSlider').val(75).css('--level-percent', '75%');
+        $('#skillLevelValue').text('75%');
+        this.hideSuggestions();
+        this.updateAddButton();
+    },
+
+    /**
+     * Update add button state
+     */
+    updateAddButton() {
+        const $btn = $('#addSkillBtn');
+        if (this.skills.length >= this.maxSkills) {
+            $btn.prop('disabled', true);
+        } else {
+            $btn.prop('disabled', false);
+        }
+    },
+
+    /**
+     * Shake an input to indicate error
+     * @param {string} selector - Input selector
+     */
+    shakeInput(selector) {
+        const $el = $(selector);
+        $el.addClass('shake');
+        setTimeout(() => $el.removeClass('shake'), 400);
     }
 };
 

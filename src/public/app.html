@@ -907,6 +907,31 @@
                     <button class="color-swatch" data-color="hsl(180, 60%, 45%)" style="background: hsl(180, 60%, 45%)"></button>
                 </div>
             </div>
+            <div class="form-group">
+                <label class="form-label">Skills</label>
+                <div class="skills-input-container" id="memberSkillsContainer">
+                    <!-- Added skills appear here as tags -->
+                    <div class="skills-tags-list" id="memberSkillsList"></div>
+                    
+                    <!-- Add skill input row -->
+                    <div class="skill-add-row">
+                        <div class="skill-input-wrapper">
+                            <input type="text" class="form-input skill-name-input" id="skillNameInput" 
+                                   placeholder="Enter skill name..." maxlength="30">
+                            <div class="skill-suggestions" id="skillSuggestions"></div>
+                        </div>
+                        <div class="skill-level-wrapper">
+                            <input type="range" class="skill-level-slider" id="skillLevelSlider" 
+                                   min="0" max="100" value="75">
+                            <span class="skill-level-value" id="skillLevelValue">75%</span>
+                        </div>
+                        <button type="button" class="btn-add-skill" id="addSkillBtn">
+                            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <span class="form-hint">Add skills with proficiency levels (max 6 skills)</span>
+            </div>
             <div class="modal-footer">
                 <button class="btn btn-outline" id="cancelModal">Cancel</button>
                 <button class="btn btn-primary">Add Member</button>
