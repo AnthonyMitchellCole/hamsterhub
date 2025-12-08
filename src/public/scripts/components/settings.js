@@ -122,6 +122,17 @@ const SettingsModule = {
             $preview.addClass('pulse');
         });
 
+        // Profile Saved Modal close handlers
+        $('#closeProfileSavedModal, #profileSavedDoneBtn').on('click', function() {
+            self.closeProfileSavedModal();
+        });
+
+        $('#profileSavedModal').on('click', function(e) {
+            if ($(e.target).is('#profileSavedModal')) {
+                self.closeProfileSavedModal();
+            }
+        });
+
         // Settings navigation - smooth scroll
         $('.settings-nav-item').on('click', function() {
             const targetSection = $(this).data('settings');
@@ -302,11 +313,44 @@ const SettingsModule = {
             this.updateUserUI();
             this.render();
             SoundManager.play('heavyPop');
-            alert('Profile saved successfully!');
+            this.showProfileSavedModal();
         } catch (error) {
             console.error('Failed to save profile:', error);
             alert('Failed to save profile. Please try again.');
         }
+    },
+
+    /**
+     * Show the Profile Saved success modal
+     */
+    showProfileSavedModal() {
+        if (!AppState.currentUser) return;
+        
+        const user = AppState.currentUser;
+        const profileColor = user.profileColor || 'hsl(280, 60%, 55%)';
+        const gradientColor = AppState.adjustHsl(profileColor, 15);
+        
+        // Update modal avatar
+        $('#profileSavedAvatar')
+            .text(user.avatar)
+            .css('background', `linear-gradient(135deg, ${profileColor}, ${gradientColor})`);
+        
+        // Update modal details
+        $('#profileSavedName').text(`${user.firstName} ${user.lastName}`);
+        $('#profileSavedEmail').text(user.email);
+        
+        // Show modal
+        $('#profileSavedModal').addClass('active');
+        $('body').css('overflow', 'hidden');
+    },
+
+    /**
+     * Close the Profile Saved modal
+     */
+    closeProfileSavedModal() {
+        $('#profileSavedModal').removeClass('active');
+        $('body').css('overflow', '');
+        SoundManager.play('lightPop');
     }
 };
 

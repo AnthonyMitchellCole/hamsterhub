@@ -1540,6 +1540,46 @@
         </div>
     </div>
 
+    <!-- Profile Saved Success Modal -->
+    <div class="modal-overlay" id="profileSavedModal">
+        <div class="modal modal-profile-saved">
+            <button class="modal-close" id="closeProfileSavedModal">&times;</button>
+            
+            <!-- Success Header -->
+            <div class="profile-saved-header">
+                <div class="profile-saved-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                </div>
+                <div class="profile-saved-avatar" id="profileSavedAvatar">JD</div>
+            </div>
+            
+            <!-- Success Content -->
+            <div class="profile-saved-content">
+                <h2>Profile Updated!</h2>
+                <p>Your changes have been saved successfully.</p>
+                
+                <div class="profile-saved-details">
+                    <div class="profile-saved-detail">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        <span id="profileSavedName">Jamie Doe</span>
+                    </div>
+                    <div class="profile-saved-detail">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        <span id="profileSavedEmail">jamie@example.com</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="profile-saved-footer">
+                <button class="btn btn-primary" id="profileSavedDoneBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Socket.IO Client -->
     <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
 
