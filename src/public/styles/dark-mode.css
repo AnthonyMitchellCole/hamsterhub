@@ -809,3 +809,37 @@
 [data-theme="dark"] .member-records-list::-webkit-scrollbar-thumb:hover {
     background: var(--gray-light);
 }
+
+/* ========================================
+   Toast Notifications Dark Mode
+   ======================================== */
+
+[data-theme="dark"] .toast {
+    background: var(--bg-card);
+    box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .toast-close:hover {
+    background: var(--gray-lighter);
+}
+
+/* Toast Type Variants - Dark Mode */
+[data-theme="dark"] .toast.success .toast-icon {
+    background: hsl(150, 40%, 20%);
+    color: hsl(150, 70%, 55%);
+}
+
+[data-theme="dark"] .toast.error .toast-icon {
+    background: hsl(0, 40%, 22%);
+    color: hsl(0, 70%, 60%);
+}
+
+[data-theme="dark"] .toast.warning .toast-icon {
+    background: hsl(45, 40%, 22%);
+    color: hsl(45, 90%, 55%);
+}
+
+[data-theme="dark"] .toast.info .toast-icon {
+    background: hsl(220, 40%, 22%);
+    color: hsl(220, 70%, 60%);
+}

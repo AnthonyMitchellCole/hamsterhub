@@ -1,0 +1,216 @@
+/* ========================================
+    Toast Notification System
+    ======================================== */
+
+/* Toast Container - Fixed bottom-right */
+.toast-container {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.75rem;
+    pointer-events: none;
+    max-width: 400px;
+    width: calc(100vw - 3rem);
+}
+
+/* Individual Toast */
+.toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+    padding: 1rem 1.25rem;
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    border-left: 4px solid var(--gray);
+    pointer-events: auto;
+    animation: toastSlideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    transform: translateX(100%);
+    opacity: 0;
+}
+
+@keyframes toastSlideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Toast Exit Animation */
+.toast.exiting {
+    animation: toastSlideOut 0.25s ease-in forwards;
+}
+
+@keyframes toastSlideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* Toast Icon */
+.toast-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.toast-icon svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+}
+
+/* Toast Content */
+.toast-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.toast-message {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.4;
+    margin: 0;
+    word-wrap: break-word;
+}
+
+/* Toast Close Button */
+.toast-close {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all var(--transition-fast);
+    flex-shrink: 0;
+    margin: -0.25rem -0.25rem -0.25rem 0;
+}
+
+.toast-close:hover {
+    background: var(--gray-lighter);
+    color: var(--text-primary);
+}
+
+.toast-close svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+}
+
+/* ========================================
+    Toast Type Variants
+    ======================================== */
+
+/* Success Toast */
+.toast.success {
+    border-left-color: hsl(150, 70%, 45%);
+}
+
+.toast.success .toast-icon {
+    background: hsl(150, 70%, 92%);
+    color: hsl(150, 70%, 35%);
+}
+
+/* Error Toast */
+.toast.error {
+    border-left-color: hsl(0, 70%, 55%);
+}
+
+.toast.error .toast-icon {
+    background: hsl(0, 70%, 92%);
+    color: hsl(0, 70%, 45%);
+}
+
+/* Warning Toast */
+.toast.warning {
+    border-left-color: hsl(45, 90%, 50%);
+}
+
+.toast.warning .toast-icon {
+    background: hsl(45, 90%, 88%);
+    color: hsl(45, 90%, 35%);
+}
+
+/* Info Toast */
+.toast.info {
+    border-left-color: hsl(220, 70%, 55%);
+}
+
+.toast.info .toast-icon {
+    background: hsl(220, 70%, 92%);
+    color: hsl(220, 70%, 45%);
+}
+
+/* ========================================
+    Toast Progress Bar (auto-dismiss indicator)
+    ======================================== */
+
+.toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: currentColor;
+    opacity: 0.3;
+    border-radius: 0 0 0 var(--radius-md);
+}
+
+.toast.success .toast-progress {
+    background: hsl(150, 70%, 45%);
+}
+
+.toast.error .toast-progress {
+    background: hsl(0, 70%, 55%);
+}
+
+.toast.warning .toast-progress {
+    background: hsl(45, 90%, 50%);
+}
+
+.toast.info .toast-progress {
+    background: hsl(220, 70%, 55%);
+}
+
+/* ========================================
+    Responsive Adjustments
+    ======================================== */
+
+@media (max-width: 480px) {
+    .toast-container {
+        bottom: 1rem;
+        right: 1rem;
+        left: 1rem;
+        width: auto;
+        max-width: none;
+    }
+    
+    .toast {
+        padding: 0.875rem 1rem;
+    }
+    
+    .toast-message {
+        font-size: 0.85rem;
+    }
+}

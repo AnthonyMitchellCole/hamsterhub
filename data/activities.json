@@ -1,6 +1,14 @@
 {
   "activities": [
     {
+      "id": "miwk1srltutx157ra",
+      "type": "task_added",
+      "actor": "admin",
+      "actorName": "Ratchet",
+      "description": "added a new task \"test\"",
+      "timestamp": "2025-12-08T17:00:00.000Z"
+    },
+    {
       "id": "miwby024rg0kgh693",
       "type": "report_generated",
       "actor": null,

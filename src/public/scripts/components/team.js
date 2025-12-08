@@ -555,7 +555,7 @@ const TeamModule = {
         const email = $('#memberEmailInput').val().trim();
         
         if (!name || !role) {
-            alert('Please enter name and role');
+            ToastManager.warning('Please enter name and role');
             return;
         }
         
@@ -594,6 +594,7 @@ const TeamModule = {
                 }
                 
                 SoundManager.play('heavyPop');
+                ToastManager.success('Team member updated successfully!');
             } else {
                 // Add mode - create new member
                 const newMember = await HamsterAPI.team.create({
@@ -615,6 +616,7 @@ const TeamModule = {
                 
                 AppState.teamMembers.push(newMember);
                 SoundManager.play('heavyPop');
+                ToastManager.success('Team member added successfully!');
             }
             
             this.render();
@@ -625,7 +627,7 @@ const TeamModule = {
             Dashboard.load();
         } catch (error) {
             console.error('Failed to save member:', error);
-            alert('Failed to save team member. Please try again.');
+            ToastManager.error('Failed to save team member. Please try again.');
         }
     },
 

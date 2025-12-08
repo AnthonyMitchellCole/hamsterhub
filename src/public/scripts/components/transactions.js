@@ -369,12 +369,12 @@ const TransactionsModule = {
 
         // Validation
         if (!amount || amount <= 0) {
-            alert('Please enter a valid amount');
+            ToastManager.warning('Please enter a valid amount');
             return;
         }
 
         if (!description) {
-            alert('Please enter a description');
+            ToastManager.warning('Please enter a description');
             return;
         }
 
@@ -409,13 +409,14 @@ const TransactionsModule = {
             await this.load();
 
             SoundManager.play('heavyPop');
+            ToastManager.success('Transaction added successfully!');
             $('#addTransactionModal').removeClass('active');
 
             // Refresh dashboard stats since revenue changed
             Dashboard.load();
         } catch (error) {
             console.error('Failed to add transaction:', error);
-            alert('Failed to add transaction. Please try again.');
+            ToastManager.error('Failed to add transaction. Please try again.');
         }
     }
 };

@@ -215,7 +215,7 @@ const TasksModule = {
         const priority = $('#taskPriority').val();
         
         if (!title) {
-            alert('Please enter a task title');
+            ToastManager.warning('Please enter a task title');
             return;
         }
         
@@ -242,13 +242,14 @@ const TasksModule = {
             await this.updateProgressBar();
             
             SoundManager.play('heavyPop');
+            ToastManager.success('Task created successfully!');
             $('#addTaskModal').removeClass('active');
             
             // Refresh dashboard
             Dashboard.load();
         } catch (error) {
             console.error('Failed to add task:', error);
-            alert('Failed to add task. Please try again.');
+            ToastManager.error('Failed to add task. Please try again.');
         }
     }
 };

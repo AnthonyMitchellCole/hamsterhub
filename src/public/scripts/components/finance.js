@@ -521,12 +521,12 @@ const FinanceModule = {
         const alertThreshold = parseInt($('#budgetThreshold').val());
 
         if (!name) {
-            alert('Please enter a budget name');
+            ToastManager.warning('Please enter a budget name');
             return;
         }
 
         if (!amount || amount <= 0) {
-            alert('Please enter a valid amount');
+            ToastManager.warning('Please enter a valid amount');
             return;
         }
 
@@ -542,11 +542,12 @@ const FinanceModule = {
             });
 
             SoundManager.play('heavyPop');
+            ToastManager.success('Budget created successfully!');
             $('#addBudgetModal').removeClass('active');
             await this.load();
         } catch (error) {
             console.error('Failed to create budget:', error);
-            alert('Failed to create budget. Please try again.');
+            ToastManager.error('Failed to create budget. Please try again.');
         }
     },
 
@@ -627,11 +628,12 @@ const FinanceModule = {
         try {
             await HamsterAPI.budgets.delete(this.currentBudgetId);
             SoundManager.play('heavyPop');
+            ToastManager.success('Budget deleted successfully!');
             $('#viewBudgetModal').removeClass('active');
             await this.load();
         } catch (error) {
             console.error('Failed to delete budget:', error);
-            alert('Failed to delete budget. Please try again.');
+            ToastManager.error('Failed to delete budget. Please try again.');
         }
     },
 
@@ -670,17 +672,17 @@ const FinanceModule = {
         const category = type === 'expense_reduction' ? $('#goalCategory').val() : null;
 
         if (!name) {
-            alert('Please enter a goal name');
+            ToastManager.warning('Please enter a goal name');
             return;
         }
 
         if (!targetAmount || targetAmount <= 0) {
-            alert('Please enter a valid target amount');
+            ToastManager.warning('Please enter a valid target amount');
             return;
         }
 
         if (!deadline) {
-            alert('Please select a deadline');
+            ToastManager.warning('Please select a deadline');
             return;
         }
 
@@ -695,11 +697,12 @@ const FinanceModule = {
             });
 
             SoundManager.play('heavyPop');
+            ToastManager.success('Financial goal created successfully!');
             $('#addGoalModal').removeClass('active');
             await this.load();
         } catch (error) {
             console.error('Failed to create goal:', error);
-            alert('Failed to create goal. Please try again.');
+            ToastManager.error('Failed to create goal. Please try again.');
         }
     },
 
@@ -766,11 +769,12 @@ const FinanceModule = {
         try {
             await HamsterAPI.goals.delete(this.currentGoalId);
             SoundManager.play('heavyPop');
+            ToastManager.success('Goal deleted successfully!');
             $('#viewGoalModal').removeClass('active');
             await this.load();
         } catch (error) {
             console.error('Failed to delete goal:', error);
-            alert('Failed to delete goal. Please try again.');
+            ToastManager.error('Failed to delete goal. Please try again.');
         }
     }
 };

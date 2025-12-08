@@ -316,7 +316,7 @@ const SettingsModule = {
             this.showProfileSavedModal();
         } catch (error) {
             console.error('Failed to save profile:', error);
-            alert('Failed to save profile. Please try again.');
+            ToastManager.error('Failed to save profile. Please try again.');
         }
     },
 

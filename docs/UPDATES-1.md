@@ -23,36 +23,36 @@ This document tracks all planned feature enhancements for HamsterHub. Check off 
 ### 1.1 Toast Notification System
 Replace all browser `alert()` calls with sleek toast notifications.
 
-- [ ] **Create ToastManager class**
-  - [ ] Create `src/public/scripts/classes/ToastManager.js`
-  - [ ] Implement `show(message, type, duration)` method
-  - [ ] Add icon mapping for types: `success`, `error`, `info`, `warning`
-  - [ ] Add auto-dismiss with configurable duration (default 3000ms)
-  - [ ] Add exit animation before removal
+- [x] **Create ToastManager class**
+  - [x] Create `src/public/scripts/classes/ToastManager.js`
+  - [x] Implement `show(message, type, duration)` method
+  - [x] Add icon mapping for types: `success`, `error`, `info`, `warning`
+  - [x] Add auto-dismiss with configurable duration (default 3000ms)
+  - [x] Add exit animation before removal
 
-- [ ] **Create toast styles**
-  - [ ] Create `src/public/styles/toast.css`
-  - [ ] Style `.toast-container` (fixed position, bottom-right)
-  - [ ] Style `.toast` base with slide-in animation
-  - [ ] Add colored left border for each type:
-    - [ ] `.toast.success` - green (`hsl(150, 70%, 45%)`)
-    - [ ] `.toast.error` - red (`hsl(0, 70%, 55%)`)
-    - [ ] `.toast.info` - blue (`hsl(220, 70%, 55%)`)
-    - [ ] `.toast.warning` - amber (`hsl(45, 90%, 50%)`)
-  - [ ] Add exit animation (`.toast.exiting`)
+- [x] **Create toast styles**
+  - [x] Create `src/public/styles/toast.css`
+  - [x] Style `.toast-container` (fixed position, bottom-right)
+  - [x] Style `.toast` base with slide-in animation
+  - [x] Add colored left border for each type:
+    - [x] `.toast.success` - green (`hsl(150, 70%, 45%)`)
+    - [x] `.toast.error` - red (`hsl(0, 70%, 55%)`)
+    - [x] `.toast.info` - blue (`hsl(220, 70%, 55%)`)
+    - [x] `.toast.warning` - amber (`hsl(45, 90%, 50%)`)
+  - [x] Add exit animation (`.toast.exiting`)
 
-- [ ] **Add toast container to HTML**
-  - [ ] Add `<div class="toast-container"></div>` to `app.html`
-  - [ ] Link `toast.css` in `app.html`
-  - [ ] Link `ToastManager.js` in `app.html`
+- [x] **Add toast container to HTML**
+  - [x] Add `<div class="toast-container"></div>` to `app.html`
+  - [x] Link `toast.css` in `app.html`
+  - [x] Link `ToastManager.js` in `app.html`
 
-- [ ] **Replace all alerts**
-  - [ ] Replace alert in `TeamModule.handleSubmitMember()`
-  - [ ] Replace alert in `TasksModule.handleAddTask()`
-  - [ ] Replace alert in `TransactionsModule.handleAddTransaction()`
-  - [ ] Replace alert in `FinanceModule.handleAddBudget()`
-  - [ ] Replace alert in `FinanceModule.handleAddGoal()`
-  - [ ] Replace alert in `SettingsModule.handleSaveProfile()`
+- [x] **Replace all alerts**
+  - [x] Replace alert in `TeamModule.handleSubmitMember()`
+  - [x] Replace alert in `TasksModule.handleAddTask()`
+  - [x] Replace alert in `TransactionsModule.handleAddTransaction()`
+  - [x] Replace alert in `FinanceModule.handleAddBudget()`
+  - [x] Replace alert in `FinanceModule.handleAddGoal()`
+  - [x] Replace alert in `SettingsModule.handleSaveProfile()`
   - [ ] Replace confirm dialogs with custom modal (optional)
 
 ---
@@ -703,11 +703,11 @@ GitHub-style contribution graph.
 
 | Phase | Total Items | Completed | Progress |
 |-------|-------------|-----------|----------|
-| Phase 1 | ~50 | 0 | 0% |
+| Phase 1 | ~50 | 24 | 48% |
 | Phase 2 | ~60 | 0 | 0% |
 | Phase 3 | ~70 | 0 | 0% |
 | Phase 4 | ~30 | 0 | 0% |
-| **Total** | **~210** | **0** | **0%** |
+| **Total** | **~210** | **24** | **11%** |
 
 ---
 
