@@ -206,7 +206,12 @@ CSS files are loaded in order in `app.html`. Location: `/src/public/styles/`
 | `notifications.css` | Notification drawer | 310 |
 | `search.css` | Global search dropdown | 340 |
 | `gametime.css` | Game time controls | 160 |
-| `dark-mode.css` | Dark theme overrides (includes finance) | 420 |
+| `toast.css` | Toast notification system | 220 |
+| `activities.css` | Activities page styles | ~100 |
+| `theme-toggle.css` | Theme toggle switch | ~100 |
+| `ai-generate.css` | AI generation button styles | ~100 |
+| `empty-states.css` | Empty state illustrations & animations | 280 |
+| `dark-mode.css` | Dark theme overrides (includes finance) | 990 |
 | `responsive.css` | Media queries | 115 |
 
 ### Organization Principles

@@ -33,12 +33,12 @@ const FinanceModule = {
         const self = this;
 
         // Add Budget button
-        $('#addBudgetBtn').on('click', function() {
+        $('#addBudgetBtn, #budgetsEmptyAddBtn').on('click', function() {
             self.openAddBudgetModal();
         });
 
         // Add Goal button
-        $('#addGoalBtn').on('click', function() {
+        $('#addGoalBtn, #goalsEmptyAddBtn').on('click', function() {
             self.openAddGoalModal();
         });
 
@@ -334,12 +334,12 @@ const FinanceModule = {
 
         if (this.budgets.length === 0) {
             $grid.hide();
-            $empty.show();
+            $empty.addClass('visible');
             return;
         }
 
         $grid.show();
-        $empty.hide();
+        $empty.removeClass('visible');
 
         this.budgets.forEach((budget, index) => {
             const percentUsed = Math.min(100, budget.percentUsed || 0);
@@ -385,12 +385,12 @@ const FinanceModule = {
 
         if (this.goals.length === 0) {
             $list.hide();
-            $empty.show();
+            $empty.addClass('visible');
             return;
         }
 
         $list.show();
-        $empty.hide();
+        $empty.removeClass('visible');
 
         const typeIcons = {
             income: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>',

@@ -27,7 +27,7 @@ const TasksModule = {
         });
 
         // Add Task buttons
-        $('#addTaskBtn, #page-tasks .tasks-header .btn-primary').on('click', function() {
+        $('#addTaskBtn, #page-tasks .tasks-header .btn-primary, #tasksEmptyAddBtn').on('click', function() {
             self.openAddModal();
         });
 
@@ -54,11 +54,12 @@ const TasksModule = {
     async load() {
         try {
             AppState.tasks = await HamsterAPI.tasks.getAll();
-            this.render();
-            await this.updateProgressBar();
         } catch (error) {
             console.error('Failed to load tasks:', error);
+            AppState.tasks = [];
         }
+        this.render();
+        await this.updateProgressBar();
     },
 
     /**
@@ -67,6 +68,7 @@ const TasksModule = {
      */
     render(filter = 'all') {
         const $list = $('.task-list');
+        const $empty = $('#tasksEmpty');
         $list.empty();
 
         let filteredTasks = [...AppState.tasks];
@@ -90,6 +92,16 @@ const TasksModule = {
             }
             return new Date(a.dueDate) - new Date(b.dueDate);
         });
+
+        // Show empty state if no tasks
+        if (filteredTasks.length === 0) {
+            $list.hide();
+            $empty.addClass('visible');
+            return;
+        }
+
+        $list.show();
+        $empty.removeClass('visible');
 
         filteredTasks.forEach(task => {
             const isCompleted = task.status === 'done';

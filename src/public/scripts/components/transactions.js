@@ -71,7 +71,7 @@ const TransactionsModule = {
         });
 
         // Add Transaction button
-        $('#addTransactionBtn').on('click', function() {
+        $('#addTransactionBtn, #transactionsEmptyAddBtn').on('click', function() {
             self.openAddModal();
         });
 
@@ -103,10 +103,11 @@ const TransactionsModule = {
             ]);
             AppState.transactions = allTransactions;
             this.renderSummary(summary);
-            this.render();
         } catch (error) {
             console.error('Failed to load transactions:', error);
+            AppState.transactions = [];
         }
+        this.render();
     },
 
     /**
@@ -155,6 +156,7 @@ const TransactionsModule = {
      */
     render(filter = 'all') {
         const $list = $('.transaction-list');
+        const $empty = $('#transactionsEmpty');
         $list.empty();
 
         let filteredTransactions = [...AppState.transactions];
@@ -171,10 +173,15 @@ const TransactionsModule = {
         // Sort by date (newest first)
         filteredTransactions.sort((a, b) => new Date(b.date) - new Date(a.date));
 
+        // Show empty state if no transactions
         if (filteredTransactions.length === 0) {
-            $list.append('<div class="card" style="text-align: center; padding: 3rem; color: var(--text-muted);">No transactions found</div>');
+            $list.hide();
+            $empty.addClass('visible');
             return;
         }
+
+        $list.show();
+        $empty.removeClass('visible');
 
         filteredTransactions.forEach(transaction => {
             const isIncome = transaction.type === 'income';

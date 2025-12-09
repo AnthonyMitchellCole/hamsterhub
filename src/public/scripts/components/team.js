@@ -64,7 +64,7 @@ const TeamModule = {
         });
 
         // Add Member button (opens in add mode)
-        $('#addMemberBtn').on('click', function() {
+        $('#addMemberBtn, #teamEmptyAddBtn').on('click', function() {
             SoundManager.play('lightPop');
             self.openMemberFormModal(null);
         });
@@ -155,10 +155,11 @@ const TeamModule = {
     async load() {
         try {
             AppState.teamMembers = await HamsterAPI.team.getAll();
-            this.render();
         } catch (error) {
             console.error('Failed to load team:', error);
+            AppState.teamMembers = [];
         }
+        this.render();
     },
 
     /**
@@ -166,7 +167,18 @@ const TeamModule = {
      */
     render() {
         const $grid = $('.team-grid');
+        const $empty = $('#teamEmpty');
         $grid.empty();
+
+        // Show empty state if no team members
+        if (AppState.teamMembers.length === 0) {
+            $grid.hide();
+            $empty.addClass('visible');
+            return;
+        }
+
+        $grid.show();
+        $empty.removeClass('visible');
 
         AppState.teamMembers.forEach(member => {
             const initial = member.name.charAt(0).toUpperCase();

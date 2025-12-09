@@ -47,6 +47,7 @@
     <link rel="stylesheet" href="styles/activities.css">
     <link rel="stylesheet" href="styles/theme-toggle.css">
     <link rel="stylesheet" href="styles/ai-generate.css">
+    <link rel="stylesheet" href="styles/empty-states.css">
     <link rel="stylesheet" href="styles/dark-mode.css">
     <link rel="stylesheet" href="styles/responsive.css">
 
@@ -204,9 +205,60 @@
                             <div class="search-dropdown-results" id="searchResults">
                                 <!-- Results populated dynamically -->
                             </div>
-                            <div class="search-dropdown-empty" id="searchEmpty">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                                <span>No results found</span>
+                            <div class="empty-state empty-state--search empty-state--compact" id="searchEmpty">
+                                <div class="empty-state-illustration" style="width: 80px; height: 80px;">
+                                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                        <!-- Hamster with magnifying glass -->
+                                        <g transform="translate(5, 20)">
+                                            <!-- Body -->
+                                            <ellipse cx="35" cy="50" rx="25" ry="20" class="hamster-body"/>
+                                            
+                                            <!-- Belly -->
+                                            <ellipse cx="35" cy="52" rx="16" ry="14" class="hamster-cream"/>
+                                            
+                                            <!-- Head -->
+                                            <ellipse cx="35" cy="30" rx="20" ry="17" class="hamster-body"/>
+                                            
+                                            <!-- Face -->
+                                            <ellipse cx="35" cy="34" rx="13" ry="10" class="hamster-belly"/>
+                                            
+                                            <!-- Ears -->
+                                            <ellipse cx="20" cy="16" rx="6" ry="8" class="hamster-ear"/>
+                                            <ellipse cx="50" cy="16" rx="6" ry="8" class="hamster-ear"/>
+                                            
+                                            <!-- Eyes (confused/searching) -->
+                                            <ellipse cx="28" cy="28" rx="4" ry="4" fill="white"/>
+                                            <ellipse cx="29" cy="29" rx="2.5" ry="2.5" class="hamster-eye"/>
+                                            <ellipse cx="42" cy="28" rx="4" ry="4" fill="white"/>
+                                            <ellipse cx="43" cy="29" rx="2.5" ry="2.5" class="hamster-eye"/>
+                                            
+                                            <!-- Raised eyebrow -->
+                                            <path d="M24 23 L32 25" stroke="hsl(30, 40%, 40%)" stroke-width="1.5" stroke-linecap="round"/>
+                                            
+                                            <!-- Nose -->
+                                            <ellipse cx="35" cy="38" rx="3" ry="2.5" class="hamster-nose"/>
+                                            
+                                            <!-- Mouth -->
+                                            <path d="M32 42 Q35 43 38 42" stroke="hsl(30, 60%, 40%)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                                            
+                                            <!-- Cheeks -->
+                                            <ellipse cx="22" cy="38" rx="4" ry="3" class="hamster-cheek"/>
+                                            <ellipse cx="48" cy="38" rx="4" ry="3" class="hamster-cheek"/>
+                                            
+                                            <!-- Arm holding magnifying glass -->
+                                            <ellipse cx="55" cy="45" rx="5" ry="8" class="hamster-body" transform="rotate(30, 55, 45)"/>
+                                        </g>
+                                        
+                                        <!-- Magnifying Glass -->
+                                        <g transform="translate(55, 10)">
+                                            <circle cx="20" cy="20" r="15" class="magnifier-glass" fill="hsla(220, 70%, 92%, 0.5)" stroke="var(--gray)" stroke-width="3"/>
+                                            <line x1="32" y1="32" x2="42" y2="42" class="magnifier" stroke="var(--gray)" stroke-width="4" stroke-linecap="round"/>
+                                            <text class="question-mark" x="20" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="var(--primary)">?</text>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <h3 class="empty-state-title" style="font-size: 1rem; margin-bottom: 0.25rem;">No results found</h3>
+                                <p class="empty-state-description" style="font-size: 0.8rem; margin-bottom: 0;">Try a different search term</p>
                             </div>
                         </div>
                     </div>
@@ -240,12 +292,58 @@
                 <div class="notification-drawer-body" id="notificationList">
                     <!-- Notifications will be loaded dynamically -->
                 </div>
-                <div class="notification-empty" id="notificationEmpty">
-                    <div class="notification-empty-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+                <div class="empty-state empty-state--notifications empty-state--compact visible" id="notificationEmpty">
+                    <div class="empty-state-illustration">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Sleeping Hamster -->
+                            <g transform="translate(10, 25)">
+                                <!-- Body (curled up) -->
+                                <ellipse cx="40" cy="45" rx="32" ry="25" class="hamster-body"/>
+                                
+                                <!-- Belly showing -->
+                                <ellipse cx="40" cy="48" rx="20" ry="17" class="hamster-cream"/>
+                                
+                                <!-- Head (tilted, sleeping) -->
+                                <ellipse cx="35" cy="28" rx="22" ry="18" class="hamster-body"/>
+                                
+                                <!-- Face cream -->
+                                <ellipse cx="35" cy="32" rx="14" ry="11" class="hamster-belly"/>
+                                
+                                <!-- Ears (relaxed) -->
+                                <ellipse cx="18" cy="15" rx="7" ry="8" class="hamster-ear"/>
+                                <ellipse cx="48" cy="18" rx="6" ry="7" class="hamster-ear"/>
+                                
+                                <!-- Closed sleeping eyes -->
+                                <path d="M26 28 Q30 31 34 28" stroke="hsl(0, 0%, 25%)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <path d="M40 30 Q44 33 48 30" stroke="hsl(0, 0%, 25%)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                
+                                <!-- Nose -->
+                                <ellipse cx="35" cy="38" rx="4" ry="3" class="hamster-nose"/>
+                                
+                                <!-- Peaceful smile -->
+                                <path d="M30 42 Q35 45 40 42" stroke="hsl(30, 60%, 45%)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                                
+                                <!-- Cheeks -->
+                                <ellipse cx="22" cy="38" rx="5" ry="4" class="hamster-cheek"/>
+                                <ellipse cx="50" cy="40" rx="5" ry="4" class="hamster-cheek"/>
+                                
+                                <!-- Curled paws -->
+                                <ellipse cx="58" cy="50" rx="6" ry="8" class="hamster-body"/>
+                                <ellipse cx="25" cy="60" rx="8" ry="5" class="hamster-belly"/>
+                                <ellipse cx="50" cy="62" rx="8" ry="5" class="hamster-belly"/>
+                                
+                                <!-- Tail -->
+                                <ellipse cx="72" cy="45" rx="5" ry="4" class="hamster-ear"/>
+                            </g>
+                            
+                            <!-- ZZZ floating -->
+                            <text class="zzz zzz-1" x="65" y="25" font-size="12" font-weight="bold">z</text>
+                            <text class="zzz zzz-2" x="72" y="18" font-size="14" font-weight="bold">z</text>
+                            <text class="zzz zzz-3" x="80" y="10" font-size="16" font-weight="bold">Z</text>
+                        </svg>
                     </div>
-                    <p>No notifications yet</p>
-                    <span>You're all caught up!</span>
+                    <h3 class="empty-state-title">All caught up!</h3>
+                    <p class="empty-state-description">No new notifications. Time for a well-deserved rest.</p>
                 </div>
             </div>
 
@@ -411,6 +509,81 @@
                     <div class="team-grid">
                         <!-- Team members will be loaded dynamically -->
                     </div>
+
+                    <!-- Team Empty State -->
+                    <div class="empty-state empty-state--team" id="teamEmpty">
+                        <div class="empty-state-illustration">
+                            <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Ground/Shadow -->
+                                <ellipse cx="75" cy="135" rx="45" ry="8" fill="hsl(30, 20%, 90%)" opacity="0.5"/>
+                                
+                                <!-- Hamster Body -->
+                                <ellipse cx="75" cy="95" rx="42" ry="35" class="hamster-body"/>
+                                
+                                <!-- Belly -->
+                                <ellipse cx="75" cy="100" rx="28" ry="25" class="hamster-cream"/>
+                                
+                                <!-- Left Ear -->
+                                <ellipse cx="45" cy="55" rx="12" ry="14" class="hamster-ear"/>
+                                <ellipse cx="45" cy="57" rx="6" ry="8" class="hamster-ear-inner"/>
+                                
+                                <!-- Right Ear -->
+                                <ellipse cx="105" cy="55" rx="12" ry="14" class="hamster-ear"/>
+                                <ellipse cx="105" cy="57" rx="6" ry="8" class="hamster-ear-inner"/>
+                                
+                                <!-- Head -->
+                                <ellipse cx="75" cy="65" rx="35" ry="30" class="hamster-body"/>
+                                
+                                <!-- Face Cream -->
+                                <ellipse cx="75" cy="72" rx="22" ry="18" class="hamster-belly"/>
+                                
+                                <!-- Left Eye -->
+                                <ellipse cx="60" cy="62" rx="6" ry="7" fill="white"/>
+                                <ellipse cx="61" cy="63" rx="4" ry="5" class="hamster-eye"/>
+                                <ellipse cx="62" cy="61" rx="1.5" ry="1.5" fill="white"/>
+                                
+                                <!-- Right Eye -->
+                                <ellipse cx="90" cy="62" rx="6" ry="7" fill="white"/>
+                                <ellipse cx="91" cy="63" rx="4" ry="5" class="hamster-eye"/>
+                                <ellipse cx="92" cy="61" rx="1.5" ry="1.5" fill="white"/>
+                                
+                                <!-- Nose -->
+                                <ellipse cx="75" cy="75" rx="5" ry="4" class="hamster-nose"/>
+                                
+                                <!-- Mouth (slight smile) -->
+                                <path d="M68 82 Q75 88 82 82" stroke="hsl(30, 60%, 40%)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                
+                                <!-- Cheeks -->
+                                <ellipse cx="52" cy="75" rx="8" ry="6" class="hamster-cheek"/>
+                                <ellipse cx="98" cy="75" rx="8" ry="6" class="hamster-cheek"/>
+                                
+                                <!-- Left Arm (waving) -->
+                                <g class="hamster-arm-wave">
+                                    <ellipse cx="38" cy="95" rx="10" ry="15" class="hamster-body" transform="rotate(-30, 38, 95)"/>
+                                    <ellipse cx="30" cy="82" rx="6" ry="5" class="hamster-belly"/>
+                                </g>
+                                
+                                <!-- Right Arm -->
+                                <ellipse cx="112" cy="100" rx="10" ry="12" class="hamster-body" transform="rotate(20, 112, 100)"/>
+                                
+                                <!-- Feet -->
+                                <ellipse cx="55" cy="128" rx="12" ry="6" class="hamster-belly"/>
+                                <ellipse cx="95" cy="128" rx="12" ry="6" class="hamster-belly"/>
+                                
+                                <!-- Speech bubble -->
+                                <g transform="translate(100, 25)">
+                                    <path d="M0 20 Q0 0 20 0 L35 0 Q50 0 50 15 L50 25 Q50 40 30 40 L15 40 L5 50 L10 40 Q0 40 0 25 Z" fill="white" stroke="hsl(30, 30%, 80%)" stroke-width="1.5"/>
+                                    <text x="25" y="26" text-anchor="middle" font-size="16" fill="var(--primary)">👋</text>
+                                </g>
+                            </svg>
+                        </div>
+                        <h3 class="empty-state-title">No team members yet!</h3>
+                        <p class="empty-state-description">Add your first furry colleague to get started building your dream team.</p>
+                        <button class="empty-state-action" id="teamEmptyAddBtn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                            Add Team Member
+                        </button>
+                    </div>
                 </section>
 
                 <!-- Tasks Page -->
@@ -454,6 +627,82 @@
                     <!-- Task List -->
                     <div class="task-list">
                         <!-- Tasks will be loaded dynamically -->
+                    </div>
+
+                    <!-- Tasks Empty State -->
+                    <div class="empty-state empty-state--tasks" id="tasksEmpty">
+                        <div class="empty-state-illustration">
+                            <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Hamster Wheel -->
+                                <circle cx="75" cy="85" r="50" fill="none" stroke="hsl(0, 0%, 75%)" stroke-width="4"/>
+                                <circle cx="75" cy="85" r="45" fill="none" stroke="hsl(0, 0%, 85%)" stroke-width="2"/>
+                                
+                                <!-- Wheel Spokes -->
+                                <g stroke="hsl(0, 0%, 80%)" stroke-width="2">
+                                    <line x1="75" y1="35" x2="75" y2="135"/>
+                                    <line x1="25" y1="85" x2="125" y2="85"/>
+                                    <line x1="40" y1="50" x2="110" y2="120"/>
+                                    <line x1="110" y1="50" x2="40" y2="120"/>
+                                </g>
+                                
+                                <!-- Wheel Stand -->
+                                <path d="M25 135 L45 85 M125 135 L105 85" stroke="hsl(0, 0%, 65%)" stroke-width="4" stroke-linecap="round"/>
+                                <line x1="15" y1="140" x2="135" y2="140" stroke="hsl(0, 0%, 65%)" stroke-width="4" stroke-linecap="round"/>
+                                
+                                <!-- Relaxed Hamster sitting in wheel -->
+                                <g transform="translate(50, 55)">
+                                    <!-- Body -->
+                                    <ellipse cx="25" cy="40" rx="22" ry="20" class="hamster-body"/>
+                                    
+                                    <!-- Belly -->
+                                    <ellipse cx="25" cy="42" rx="14" ry="14" class="hamster-cream"/>
+                                    
+                                    <!-- Head -->
+                                    <ellipse cx="25" cy="22" rx="18" ry="16" class="hamster-body"/>
+                                    
+                                    <!-- Face cream -->
+                                    <ellipse cx="25" cy="26" rx="11" ry="10" class="hamster-belly"/>
+                                    
+                                    <!-- Ears -->
+                                    <ellipse cx="12" cy="10" rx="6" ry="7" class="hamster-ear"/>
+                                    <ellipse cx="38" cy="10" rx="6" ry="7" class="hamster-ear"/>
+                                    
+                                    <!-- Closed happy eyes (relaxed) -->
+                                    <path d="M16 20 Q19 24 22 20" stroke="hsl(0, 0%, 20%)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                    <path d="M28 20 Q31 24 34 20" stroke="hsl(0, 0%, 20%)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                    
+                                    <!-- Nose -->
+                                    <ellipse cx="25" cy="28" rx="3" ry="2.5" class="hamster-nose"/>
+                                    
+                                    <!-- Smile -->
+                                    <path d="M20 32 Q25 36 30 32" stroke="hsl(30, 60%, 40%)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                                    
+                                    <!-- Cheeks -->
+                                    <ellipse cx="12" cy="28" rx="5" ry="4" class="hamster-cheek"/>
+                                    <ellipse cx="38" cy="28" rx="5" ry="4" class="hamster-cheek"/>
+                                    
+                                    <!-- Arms relaxed -->
+                                    <ellipse cx="8" cy="42" rx="5" ry="8" class="hamster-body" transform="rotate(-20, 8, 42)"/>
+                                    <ellipse cx="42" cy="42" rx="5" ry="8" class="hamster-body" transform="rotate(20, 42, 42)"/>
+                                    
+                                    <!-- Feet up -->
+                                    <ellipse cx="15" cy="58" rx="7" ry="4" class="hamster-belly"/>
+                                    <ellipse cx="35" cy="58" rx="7" ry="4" class="hamster-belly"/>
+                                </g>
+                                
+                                <!-- Sparkles showing contentment -->
+                                <g fill="var(--primary)" opacity="0.6">
+                                    <polygon points="20,30 22,35 27,35 23,38 25,43 20,40 15,43 17,38 13,35 18,35" transform="scale(0.5) translate(10, 10)"/>
+                                    <polygon points="20,30 22,35 27,35 23,38 25,43 20,40 15,43 17,38 13,35 18,35" transform="scale(0.4) translate(280, 30)"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <h3 class="empty-state-title">No tasks yet!</h3>
+                        <p class="empty-state-description">Create your first task to get the wheels spinning. Your hamster team is ready to work!</p>
+                        <button class="empty-state-action" id="tasksEmptyAddBtn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                            Create First Task
+                        </button>
                     </div>
                 </section>
 
@@ -525,6 +774,102 @@
                     <!-- Transaction List -->
                     <div class="transaction-list">
                         <!-- Transactions will be loaded dynamically -->
+                    </div>
+
+                    <!-- Transactions Empty State -->
+                    <div class="empty-state empty-state--transactions" id="transactionsEmpty">
+                        <div class="empty-state-illustration">
+                            <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Ground shadow -->
+                                <ellipse cx="75" cy="138" rx="50" ry="8" fill="hsl(30, 20%, 90%)" opacity="0.5"/>
+                                
+                                <!-- Piggy Bank -->
+                                <g transform="translate(85, 75)">
+                                    <!-- Body -->
+                                    <ellipse cx="20" cy="30" rx="28" ry="22" fill="hsl(0, 60%, 82%)"/>
+                                    
+                                    <!-- Coin slot -->
+                                    <rect x="10" y="10" width="20" height="4" rx="2" fill="hsl(0, 50%, 70%)"/>
+                                    
+                                    <!-- Snout -->
+                                    <ellipse cx="-5" cy="32" rx="10" ry="8" fill="hsl(0, 55%, 78%)"/>
+                                    <ellipse cx="-7" cy="30" rx="2" ry="2" fill="hsl(0, 40%, 65%)"/>
+                                    <ellipse cx="-3" cy="30" rx="2" ry="2" fill="hsl(0, 40%, 65%)"/>
+                                    
+                                    <!-- Eye -->
+                                    <ellipse cx="5" cy="25" rx="4" ry="4" fill="white"/>
+                                    <ellipse cx="6" cy="26" rx="2" ry="2" fill="hsl(0, 0%, 20%)"/>
+                                    
+                                    <!-- Ear -->
+                                    <ellipse cx="25" cy="12" rx="8" ry="10" fill="hsl(0, 55%, 78%)"/>
+                                    
+                                    <!-- Legs -->
+                                    <ellipse cx="5" cy="50" rx="6" ry="8" fill="hsl(0, 55%, 78%)"/>
+                                    <ellipse cx="35" cy="50" rx="6" ry="8" fill="hsl(0, 55%, 78%)"/>
+                                    
+                                    <!-- Tail -->
+                                    <path d="M48 30 Q55 25 50 35" stroke="hsl(0, 55%, 78%)" stroke-width="4" fill="none" stroke-linecap="round"/>
+                                </g>
+                                
+                                <!-- Hamster looking at empty piggy bank -->
+                                <g transform="translate(15, 60)">
+                                    <!-- Body -->
+                                    <ellipse cx="30" cy="50" rx="25" ry="22" class="hamster-body"/>
+                                    
+                                    <!-- Belly -->
+                                    <ellipse cx="30" cy="52" rx="16" ry="15" class="hamster-cream"/>
+                                    
+                                    <!-- Head -->
+                                    <ellipse cx="30" cy="30" rx="22" ry="19" class="hamster-body"/>
+                                    
+                                    <!-- Face cream -->
+                                    <ellipse cx="30" cy="34" rx="14" ry="12" class="hamster-belly"/>
+                                    
+                                    <!-- Ears -->
+                                    <ellipse cx="14" cy="15" rx="7" ry="9" class="hamster-ear"/>
+                                    <ellipse cx="46" cy="15" rx="7" ry="9" class="hamster-ear"/>
+                                    
+                                    <!-- Eyes (looking at piggy bank) -->
+                                    <ellipse cx="22" cy="26" rx="5" ry="5" fill="white"/>
+                                    <ellipse cx="24" cy="27" rx="3" ry="3" class="hamster-eye"/>
+                                    <ellipse cx="38" cy="26" rx="5" ry="5" fill="white"/>
+                                    <ellipse cx="40" cy="27" rx="3" ry="3" class="hamster-eye"/>
+                                    
+                                    <!-- Eyebrows (slightly concerned) -->
+                                    <path d="M18 21 L26 23" stroke="hsl(30, 40%, 40%)" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M42 21 L34 23" stroke="hsl(30, 40%, 40%)" stroke-width="1.5" stroke-linecap="round"/>
+                                    
+                                    <!-- Nose -->
+                                    <ellipse cx="30" cy="37" rx="4" ry="3" class="hamster-nose"/>
+                                    
+                                    <!-- Mouth (thoughtful) -->
+                                    <path d="M26 42 Q30 44 34 42" stroke="hsl(30, 60%, 40%)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                                    
+                                    <!-- Cheeks -->
+                                    <ellipse cx="14" cy="38" rx="6" ry="5" class="hamster-cheek"/>
+                                    <ellipse cx="46" cy="38" rx="6" ry="5" class="hamster-cheek"/>
+                                    
+                                    <!-- Arms (one reaching toward piggy) -->
+                                    <ellipse cx="52" cy="48" rx="6" ry="10" class="hamster-body" transform="rotate(25, 52, 48)"/>
+                                    <ellipse cx="8" cy="52" rx="5" ry="8" class="hamster-body"/>
+                                    
+                                    <!-- Feet -->
+                                    <ellipse cx="20" cy="70" rx="8" ry="5" class="hamster-belly"/>
+                                    <ellipse cx="40" cy="70" rx="8" ry="5" class="hamster-belly"/>
+                                </g>
+                                
+                                <!-- Question marks / thinking -->
+                                <g fill="var(--primary)" opacity="0.5">
+                                    <text x="55" y="45" font-size="14" font-weight="bold">?</text>
+                                </g>
+                            </svg>
+                        </div>
+                        <h3 class="empty-state-title">No transactions recorded</h3>
+                        <p class="empty-state-description">Start tracking your income and expenses to keep your finances in order.</p>
+                        <button class="empty-state-action" id="transactionsEmptyAddBtn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                            Add Transaction
+                        </button>
                     </div>
                 </section>
 
@@ -609,10 +954,73 @@
                         <div class="budgets-grid" id="budgetsGrid">
                             <!-- Budget cards will be loaded dynamically -->
                         </div>
-                        <div class="finance-empty-state" id="budgetsEmpty" style="display: none;">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
-                            <p>No budgets yet</p>
-                            <span>Create your first budget to start tracking spending</span>
+                        <div class="empty-state empty-state--budgets" id="budgetsEmpty">
+                            <div class="empty-state-illustration">
+                                <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Clipboard -->
+                                    <g transform="translate(75, 15)">
+                                        <rect x="0" y="10" width="55" height="70" rx="4" class="clipboard" fill="hsl(30, 40%, 88%)" stroke="hsl(30, 30%, 70%)" stroke-width="2"/>
+                                        <rect x="-8" y="5" width="25" height="10" rx="3" class="clipboard-clip" fill="var(--gray)"/>
+                                        
+                                        <!-- Chart bars on clipboard -->
+                                        <rect x="10" y="28" width="8" height="30" rx="2" class="chart-bar" fill="var(--primary)" opacity="0.6"/>
+                                        <rect x="23" y="38" width="8" height="20" rx="2" class="chart-bar" fill="var(--primary)" opacity="0.8"/>
+                                        <rect x="36" y="23" width="8" height="35" rx="2" class="chart-bar" fill="var(--primary)" opacity="0.7"/>
+                                        
+                                        <!-- Empty checkbox lines -->
+                                        <rect x="10" y="65" width="35" height="3" rx="1" fill="hsl(30, 20%, 80%)"/>
+                                    </g>
+                                    
+                                    <!-- Hamster with clipboard -->
+                                    <g transform="translate(5, 50)">
+                                        <!-- Body -->
+                                        <ellipse cx="40" cy="55" rx="30" ry="25" class="hamster-body"/>
+                                        
+                                        <!-- Belly -->
+                                        <ellipse cx="40" cy="58" rx="20" ry="18" class="hamster-cream"/>
+                                        
+                                        <!-- Head -->
+                                        <ellipse cx="40" cy="32" rx="25" ry="21" class="hamster-body"/>
+                                        
+                                        <!-- Face -->
+                                        <ellipse cx="40" cy="37" rx="16" ry="13" class="hamster-belly"/>
+                                        
+                                        <!-- Ears -->
+                                        <ellipse cx="20" cy="15" rx="8" ry="10" class="hamster-ear"/>
+                                        <ellipse cx="60" cy="15" rx="8" ry="10" class="hamster-ear"/>
+                                        
+                                        <!-- Eyes (looking at clipboard) -->
+                                        <ellipse cx="32" cy="30" rx="5" ry="5" fill="white"/>
+                                        <ellipse cx="34" cy="31" rx="3" ry="3" class="hamster-eye"/>
+                                        <ellipse cx="48" cy="30" rx="5" ry="5" fill="white"/>
+                                        <ellipse cx="50" cy="31" rx="3" ry="3" class="hamster-eye"/>
+                                        
+                                        <!-- Nose -->
+                                        <ellipse cx="40" cy="42" rx="4" ry="3" class="hamster-nose"/>
+                                        
+                                        <!-- Smile -->
+                                        <path d="M34 48 Q40 52 46 48" stroke="hsl(30, 60%, 40%)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                                        
+                                        <!-- Cheeks -->
+                                        <ellipse cx="24" cy="42" rx="6" ry="5" class="hamster-cheek"/>
+                                        <ellipse cx="56" cy="42" rx="6" ry="5" class="hamster-cheek"/>
+                                        
+                                        <!-- Arms (one pointing to clipboard) -->
+                                        <ellipse cx="65" cy="50" rx="6" ry="10" class="hamster-body" transform="rotate(35, 65, 50)"/>
+                                        <ellipse cx="15" cy="58" rx="5" ry="8" class="hamster-body"/>
+                                        
+                                        <!-- Feet -->
+                                        <ellipse cx="28" cy="78" rx="9" ry="5" class="hamster-belly"/>
+                                        <ellipse cx="52" cy="78" rx="9" ry="5" class="hamster-belly"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <h3 class="empty-state-title">No budgets yet</h3>
+                            <p class="empty-state-description">Create your first budget to start tracking your spending habits.</p>
+                            <button class="empty-state-action" id="budgetsEmptyAddBtn">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                                Create Budget
+                            </button>
                         </div>
                     </div>
 
@@ -628,10 +1036,84 @@
                         <div class="goals-list" id="goalsList">
                             <!-- Goal items will be loaded dynamically -->
                         </div>
-                        <div class="finance-empty-state" id="goalsEmpty" style="display: none;">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
-                            <p>No financial goals yet</p>
-                            <span>Set goals to track your progress toward financial targets</span>
+                        <div class="empty-state empty-state--goals" id="goalsEmpty">
+                            <div class="empty-state-illustration">
+                                <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Flag/Goal -->
+                                    <g transform="translate(90, 20)">
+                                        <!-- Flag pole -->
+                                        <rect x="0" y="0" width="4" height="90" rx="2" class="flag-pole" fill="hsl(30, 20%, 50%)"/>
+                                        
+                                        <!-- Flag waving -->
+                                        <g class="flag-wave">
+                                            <path d="M4 5 L4 5 Q25 0 40 10 Q55 20 40 30 Q25 40 40 50 L4 45 Z" class="flag" fill="hsl(0, 70%, 60%)"/>
+                                            <path d="M4 10 Q15 8 25 15" stroke="hsl(0, 60%, 50%)" stroke-width="2" fill="none"/>
+                                            <text x="22" y="30" font-size="12" fill="white" font-weight="bold">★</text>
+                                        </g>
+                                        
+                                        <!-- Ground mount -->
+                                        <ellipse cx="2" cy="90" rx="10" ry="4" fill="hsl(30, 30%, 70%)"/>
+                                    </g>
+                                    
+                                    <!-- Hamster looking up at flag -->
+                                    <g transform="translate(10, 55)">
+                                        <!-- Body -->
+                                        <ellipse cx="40" cy="55" rx="30" ry="25" class="hamster-body"/>
+                                        
+                                        <!-- Belly -->
+                                        <ellipse cx="40" cy="58" rx="20" ry="18" class="hamster-cream"/>
+                                        
+                                        <!-- Head (looking up) -->
+                                        <ellipse cx="45" cy="30" rx="25" ry="21" class="hamster-body"/>
+                                        
+                                        <!-- Face -->
+                                        <ellipse cx="48" cy="32" rx="16" ry="13" class="hamster-belly"/>
+                                        
+                                        <!-- Ears -->
+                                        <ellipse cx="28" cy="12" rx="8" ry="10" class="hamster-ear"/>
+                                        <ellipse cx="62" cy="15" rx="8" ry="10" class="hamster-ear"/>
+                                        
+                                        <!-- Eyes (looking up at flag with determination) -->
+                                        <ellipse cx="40" cy="26" rx="5" ry="5" fill="white"/>
+                                        <ellipse cx="41" cy="24" rx="3" ry="3" class="hamster-eye"/>
+                                        <ellipse cx="56" cy="28" rx="5" ry="5" fill="white"/>
+                                        <ellipse cx="57" cy="26" rx="3" ry="3" class="hamster-eye"/>
+                                        
+                                        <!-- Sparkle in eyes -->
+                                        <ellipse cx="42" cy="23" rx="1" ry="1" fill="white"/>
+                                        <ellipse cx="58" cy="25" rx="1" ry="1" fill="white"/>
+                                        
+                                        <!-- Nose -->
+                                        <ellipse cx="50" cy="38" rx="4" ry="3" class="hamster-nose"/>
+                                        
+                                        <!-- Determined smile -->
+                                        <path d="M44 44 Q50 48 56 44" stroke="hsl(30, 60%, 40%)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                                        
+                                        <!-- Cheeks -->
+                                        <ellipse cx="32" cy="38" rx="6" ry="5" class="hamster-cheek"/>
+                                        <ellipse cx="64" cy="40" rx="6" ry="5" class="hamster-cheek"/>
+                                        
+                                        <!-- Arms (reaching toward flag) -->
+                                        <ellipse cx="68" cy="45" rx="6" ry="10" class="hamster-body" transform="rotate(45, 68, 45)"/>
+                                        <ellipse cx="15" cy="58" rx="5" ry="8" class="hamster-body"/>
+                                        
+                                        <!-- Feet -->
+                                        <ellipse cx="28" cy="78" rx="9" ry="5" class="hamster-belly"/>
+                                        <ellipse cx="52" cy="78" rx="9" ry="5" class="hamster-belly"/>
+                                    </g>
+                                    
+                                    <!-- Sparkle/motivation stars -->
+                                    <g fill="var(--primary)" opacity="0.4">
+                                        <polygon points="20,30 22,35 27,35 23,38 25,43 20,40 15,43 17,38 13,35 18,35" transform="scale(0.4) translate(180, 80)"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <h3 class="empty-state-title">No goals yet</h3>
+                            <p class="empty-state-description">Set your financial targets and watch your progress grow!</p>
+                            <button class="empty-state-action" id="goalsEmptyAddBtn">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                                Create Goal
+                            </button>
                         </div>
                     </div>
 

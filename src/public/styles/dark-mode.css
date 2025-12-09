@@ -882,3 +882,121 @@
 [data-theme="dark"] .color-swatch.ai-populated {
     box-shadow: 0 0 0 4px hsla(280, 60%, 50%, 0.35);
 }
+
+/* ========================================
+   Empty States - Dark Mode
+   ======================================== */
+
+[data-theme="dark"] .empty-state {
+    background: var(--bg-card);
+    box-shadow: var(--shadow-md);
+}
+
+[data-theme="dark"] .empty-state-title {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .empty-state-description {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .empty-state-action {
+    background: var(--primary);
+    box-shadow: 0 4px 12px hsla(30, 85%, 55%, 0.25);
+}
+
+[data-theme="dark"] .empty-state-action:hover {
+    background: var(--primary-light);
+    box-shadow: 0 6px 20px hsla(30, 85%, 55%, 0.35);
+}
+
+/* Hamster SVG Colors for Dark Mode */
+[data-theme="dark"] .empty-state-illustration .hamster-body {
+    fill: hsl(30, 80%, 50%);
+}
+
+[data-theme="dark"] .empty-state-illustration .hamster-belly {
+    fill: hsl(30, 70%, 70%);
+}
+
+[data-theme="dark"] .empty-state-illustration .hamster-cream {
+    fill: hsl(30, 80%, 80%);
+}
+
+[data-theme="dark"] .empty-state-illustration .hamster-ear {
+    fill: hsl(0, 75%, 80%);
+}
+
+[data-theme="dark"] .empty-state-illustration .hamster-ear-inner {
+    fill: hsl(0, 70%, 70%);
+}
+
+[data-theme="dark"] .empty-state-illustration .hamster-nose {
+    fill: hsl(0, 70%, 70%);
+}
+
+[data-theme="dark"] .empty-state-illustration .hamster-cheek {
+    fill: hsl(0, 65%, 80%);
+    opacity: 0.6;
+}
+
+[data-theme="dark"] .empty-state-illustration .prop-primary {
+    fill: var(--primary);
+}
+
+[data-theme="dark"] .empty-state-illustration .prop-secondary {
+    fill: var(--gray);
+}
+
+/* Tasks Empty State - Dark Mode */
+[data-theme="dark"] .empty-state--tasks .wheel-part {
+    fill: var(--gray-light);
+    stroke: var(--gray);
+}
+
+/* Transactions Empty State - Dark Mode */
+[data-theme="dark"] .empty-state--transactions .coin {
+    fill: hsl(45, 80%, 50%);
+    stroke: hsl(45, 80%, 40%);
+}
+
+[data-theme="dark"] .empty-state--transactions .piggy-body {
+    fill: hsl(0, 55%, 70%);
+}
+
+/* Budgets Empty State - Dark Mode */
+[data-theme="dark"] .empty-state--budgets .clipboard {
+    fill: hsl(30, 25%, 30%);
+    stroke: hsl(30, 20%, 45%);
+}
+
+[data-theme="dark"] .empty-state--budgets .clipboard-clip {
+    fill: var(--gray);
+}
+
+[data-theme="dark"] .empty-state--budgets .chart-bar {
+    fill: var(--primary);
+}
+
+/* Goals Empty State - Dark Mode */
+[data-theme="dark"] .empty-state--goals .flag {
+    fill: hsl(0, 60%, 55%);
+}
+
+[data-theme="dark"] .empty-state--goals .flag-pole {
+    fill: var(--gray);
+}
+
+/* Search Empty State - Dark Mode */
+[data-theme="dark"] .empty-state--search .magnifier {
+    stroke: var(--gray);
+}
+
+[data-theme="dark"] .empty-state--search .magnifier-glass {
+    fill: hsla(220, 50%, 35%, 0.3);
+}
+
+/* Notifications Empty State - ZZZ Animation */
+[data-theme="dark"] .empty-state--notifications .zzz {
+    fill: var(--primary-light);
+}
