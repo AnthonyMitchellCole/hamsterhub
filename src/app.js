@@ -20,6 +20,7 @@ const gametimeRoutes = require('./routes/gametime');
 const exportRoutes = require('./routes/export');
 const budgetsRoutes = require('./routes/budgets');
 const aiRoutes = require('./routes/ai');
+const contactsRoutes = require('./routes/contacts');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -161,6 +162,7 @@ app.use('/api/gametime', gametimeRoutes);
 app.use('/api/export', exportRoutes);
 app.use('/api/budgets', budgetsRoutes);
 app.use('/api/ai', aiRoutes);
+app.use('/api/contacts', contactsRoutes);
 
 // Serve the main HTML file for the root route
 app.get('/', (req, res) => {

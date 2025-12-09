@@ -1000,3 +1000,440 @@
 [data-theme="dark"] .empty-state--notifications .zzz {
     fill: var(--primary-light);
 }
+
+/* ========================================
+   Contacts Page - Dark Mode
+   ======================================== */
+
+/* Summary Cards */
+[data-theme="dark"] .contacts-summary-card {
+    background: var(--bg-card);
+    border: 1px solid var(--gray-dark);
+}
+
+[data-theme="dark"] .contacts-summary-icon.total {
+    background: hsla(30, 80%, 55%, 0.15);
+}
+
+[data-theme="dark"] .contacts-summary-icon.total svg {
+    fill: var(--primary-light);
+}
+
+[data-theme="dark"] .contacts-summary-icon.clients {
+    background: hsla(150, 70%, 45%, 0.15);
+}
+
+[data-theme="dark"] .contacts-summary-icon.clients svg {
+    fill: hsl(150, 60%, 55%);
+}
+
+[data-theme="dark"] .contacts-summary-icon.vendors {
+    background: hsla(220, 70%, 55%, 0.15);
+}
+
+[data-theme="dark"] .contacts-summary-icon.vendors svg {
+    fill: hsl(220, 60%, 65%);
+}
+
+[data-theme="dark"] .contacts-summary-icon.active {
+    background: hsla(45, 90%, 50%, 0.15);
+}
+
+[data-theme="dark"] .contacts-summary-icon.active svg {
+    fill: hsl(45, 80%, 55%);
+}
+
+[data-theme="dark"] .contacts-summary-value {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .contacts-summary-label {
+    color: var(--text-muted);
+}
+
+/* Filter Tabs */
+[data-theme="dark"] #contactFilters .filter-tab {
+    background: var(--bg-card);
+    border-color: transparent;
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] #contactFilters .filter-tab:hover {
+    border-color: var(--primary-light);
+    color: var(--primary-light);
+}
+
+[data-theme="dark"] #contactFilters .filter-tab.active {
+    background: hsla(30, 80%, 55%, 0.15);
+    border-color: var(--primary);
+    color: var(--primary-light);
+}
+
+/* Contact Cards */
+[data-theme="dark"] .contact-card {
+    background: var(--bg-card);
+    border: 1px solid var(--gray-dark);
+}
+
+[data-theme="dark"] .contact-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .contact-name {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .contact-company {
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .contact-email {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .contact-card-footer {
+    background: hsla(220, 20%, 10%, 0.5);
+    border-color: var(--gray-dark);
+}
+
+[data-theme="dark"] .contact-status.active {
+    color: hsl(150, 60%, 55%);
+}
+
+[data-theme="dark"] .contact-status.active .status-dot {
+    background: hsl(150, 60%, 55%);
+}
+
+[data-theme="dark"] .contact-status.inactive {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .stat-item {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .stat-amount.income {
+    color: hsl(150, 60%, 55%);
+}
+
+[data-theme="dark"] .stat-amount.expense {
+    color: hsl(0, 65%, 60%);
+}
+
+/* Type Badges */
+[data-theme="dark"] .contact-type-badge.type-client {
+    background: hsla(150, 70%, 45%, 0.2);
+    color: hsl(150, 60%, 60%);
+}
+
+[data-theme="dark"] .contact-type-badge.type-vendor {
+    background: hsla(220, 70%, 55%, 0.2);
+    color: hsl(220, 60%, 65%);
+}
+
+/* ========================================
+   Contact Modals - Dark Mode
+   ======================================== */
+
+/* Add/Edit Modal */
+[data-theme="dark"] .modal-contact {
+    background: var(--bg-card);
+}
+
+[data-theme="dark"] .contact-modal-content::-webkit-scrollbar-track {
+    background: var(--gray-darker);
+}
+
+[data-theme="dark"] .contact-modal-content::-webkit-scrollbar-thumb {
+    background: var(--gray-dark);
+}
+
+[data-theme="dark"] .contact-modal-content::-webkit-scrollbar-thumb:hover {
+    background: var(--gray);
+}
+
+[data-theme="dark"] .contact-type-card {
+    background: var(--bg-main);
+    border-color: var(--gray-dark);
+}
+
+[data-theme="dark"] .contact-type-card:hover {
+    border-color: var(--gray);
+    background: var(--bg-card);
+}
+
+[data-theme="dark"] .contact-type-option input:checked + .contact-type-card {
+    border-color: var(--primary);
+    background: hsla(30, 80%, 55%, 0.1);
+}
+
+[data-theme="dark"] .contact-type-card svg {
+    fill: var(--text-muted);
+}
+
+[data-theme="dark"] .contact-type-option input:checked + .contact-type-card svg {
+    fill: var(--primary-light);
+}
+
+[data-theme="dark"] .contact-type-card span {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .contact-type-card small {
+    color: var(--text-muted);
+}
+
+/* Status Toggle */
+[data-theme="dark"] #contactStatusToggle {
+    background: var(--gray-dark);
+}
+
+[data-theme="dark"] #contactStatusToggle.active {
+    background: hsl(150, 60%, 45%);
+}
+
+[data-theme="dark"] #contactStatusToggle::after {
+    background: var(--bg-card);
+}
+
+/* Address Section */
+[data-theme="dark"] .address-section-header {
+    border-color: var(--gray-dark);
+}
+
+[data-theme="dark"] .address-section-header span {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .address-section-header svg {
+    fill: var(--text-muted);
+}
+
+/* Tags Input */
+[data-theme="dark"] .tags-input-container {
+    background: var(--bg-main);
+    border-color: var(--gray-dark);
+}
+
+[data-theme="dark"] .tags-input-container:focus-within {
+    border-color: var(--primary);
+}
+
+[data-theme="dark"] .contact-tags-list:not(:empty) {
+    border-color: var(--gray-dark);
+}
+
+[data-theme="dark"] .contact-tag-item {
+    background: hsla(30, 80%, 55%, 0.15);
+    border-color: var(--primary-dark);
+}
+
+[data-theme="dark"] .contact-tag-name {
+    color: var(--primary-light);
+}
+
+[data-theme="dark"] .contact-tag-remove svg {
+    fill: var(--text-muted);
+}
+
+[data-theme="dark"] .contact-tag-remove:hover {
+    background: hsla(0, 70%, 50%, 0.2);
+}
+
+[data-theme="dark"] .contact-tag-remove:hover svg {
+    fill: hsl(0, 65%, 60%);
+}
+
+/* Tag Suggestions */
+[data-theme="dark"] #tagSuggestions {
+    background: var(--bg-card);
+    border-color: var(--primary-dark);
+}
+
+[data-theme="dark"] .tag-suggestion-item {
+    color: var(--text-primary);
+    border-color: var(--gray-dark);
+}
+
+[data-theme="dark"] .tag-suggestion-item:hover,
+[data-theme="dark"] .tag-suggestion-item.highlighted {
+    background: hsla(30, 80%, 55%, 0.15);
+    color: var(--primary-light);
+}
+
+[data-theme="dark"] .tag-suggestion-item.disabled {
+    background: var(--gray-darker);
+    opacity: 0.4;
+}
+
+/* View Contact Modal */
+[data-theme="dark"] .modal-view-contact {
+    background: var(--bg-card);
+}
+
+[data-theme="dark"] .modal-view-contact .modal-close {
+    background: hsla(220, 20%, 15%, 0.9);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .contact-modal-header {
+    background: linear-gradient(135deg, var(--bg-main) 0%, hsla(220, 20%, 18%, 1) 100%);
+}
+
+[data-theme="dark"] .contact-modal-avatar {
+    border-color: var(--bg-card);
+}
+
+[data-theme="dark"] .contact-modal-type.type-client {
+    background: hsla(150, 70%, 45%, 0.2);
+    color: hsl(150, 60%, 60%);
+}
+
+[data-theme="dark"] .contact-modal-type.type-vendor {
+    background: hsla(220, 70%, 55%, 0.2);
+    color: hsl(220, 60%, 65%);
+}
+
+[data-theme="dark"] .contact-modal-status.active {
+    background: hsla(150, 70%, 45%, 0.2);
+    color: hsl(150, 60%, 60%);
+}
+
+[data-theme="dark"] .contact-modal-status.inactive {
+    background: var(--gray-dark);
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .contact-modal-name {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .contact-modal-role {
+    color: var(--text-secondary);
+}
+
+/* Contact Details */
+[data-theme="dark"] .contact-detail-item {
+    background: var(--bg-main);
+}
+
+[data-theme="dark"] .contact-detail-item:hover {
+    background: hsla(30, 80%, 55%, 0.08);
+}
+
+[data-theme="dark"] .contact-detail-item svg {
+    fill: var(--primary-light);
+}
+
+[data-theme="dark"] .contact-detail-label {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .contact-detail-value {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .contact-detail-value a {
+    color: var(--primary-light);
+}
+
+/* Sections */
+[data-theme="dark"] .contact-modal-section h4 {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .contact-modal-section p {
+    background: var(--bg-main);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] #contactModalTagsSection .contact-tag {
+    background: hsla(30, 80%, 55%, 0.15);
+    border-color: var(--primary-dark);
+    color: var(--primary-light);
+}
+
+/* Stats */
+[data-theme="dark"] .contact-stat-card {
+    background: var(--bg-main);
+}
+
+[data-theme="dark"] .contact-stat-card svg {
+    fill: var(--primary-light);
+}
+
+[data-theme="dark"] .contact-stat-value {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .contact-stat-label {
+    color: var(--text-muted);
+}
+
+/* Transactions List */
+[data-theme="dark"] .contact-modal-transactions h4 {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .contact-trans-record {
+    background: var(--bg-main);
+}
+
+[data-theme="dark"] .contact-trans-record:hover {
+    background: hsla(30, 80%, 55%, 0.08);
+}
+
+[data-theme="dark"] .trans-icon.type-income {
+    background: hsla(150, 70%, 45%, 0.2);
+}
+
+[data-theme="dark"] .trans-icon.type-income svg {
+    fill: hsl(150, 60%, 55%);
+}
+
+[data-theme="dark"] .trans-icon.type-expense {
+    background: hsla(0, 70%, 50%, 0.2);
+}
+
+[data-theme="dark"] .trans-icon.type-expense svg {
+    fill: hsl(0, 65%, 60%);
+}
+
+[data-theme="dark"] .trans-desc {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .trans-amount.type-income {
+    color: hsl(150, 60%, 55%);
+}
+
+[data-theme="dark"] .trans-amount.type-expense {
+    color: hsl(0, 65%, 60%);
+}
+
+[data-theme="dark"] .trans-date {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .view-all-trans {
+    color: var(--primary-light);
+}
+
+[data-theme="dark"] #contactTransactionsEmpty {
+    color: var(--text-muted);
+}
+
+/* Footer */
+[data-theme="dark"] .contact-modal-footer {
+    border-color: var(--gray-dark);
+}
+
+/* Contacts Empty State */
+[data-theme="dark"] .empty-state--contacts .empty-book-cover {
+    fill: hsl(220, 60%, 45%);
+}
+
+[data-theme="dark"] .empty-state--contacts .empty-contact-icon {
+    fill: var(--primary);
+}

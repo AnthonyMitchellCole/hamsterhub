@@ -18,6 +18,7 @@ $(document).ready(function() {
     TeamModule.init();
     TasksModule.init();
     TransactionsModule.init();
+    ContactsModule.init();
     FinanceModule.init();
     ActivitiesModule.init();
     SettingsModule.init();
@@ -35,6 +36,7 @@ $(document).ready(function() {
                 TeamModule.load(),
                 TasksModule.load(),
                 TransactionsModule.load(),
+                ContactsModule.load(),
                 FinanceModule.load(),
                 ActivitiesModule.load(),
                 SettingsModule.load(),

@@ -358,6 +358,49 @@ const API = {
     },
 
     // ========================================
+    // Contacts API
+    // ========================================
+    contacts: {
+        async getAll(filters = {}) {
+            const params = new URLSearchParams(filters).toString();
+            const endpoint = params ? `/contacts?${params}` : '/contacts';
+            return API.request(endpoint);
+        },
+
+        async getById(id) {
+            return API.request(`/contacts/${id}`);
+        },
+
+        async getSummary() {
+            return API.request('/contacts/summary');
+        },
+
+        async getTransactions(id) {
+            return API.request(`/contacts/${id}/transactions`);
+        },
+
+        async create(contact) {
+            return API.request('/contacts', {
+                method: 'POST',
+                body: contact,
+            });
+        },
+
+        async update(id, updates) {
+            return API.request(`/contacts/${id}`, {
+                method: 'PUT',
+                body: updates,
+            });
+        },
+
+        async delete(id) {
+            return API.request(`/contacts/${id}`, {
+                method: 'DELETE',
+            });
+        },
+    },
+
+    // ========================================
     // AI API
     // ========================================
     ai: {

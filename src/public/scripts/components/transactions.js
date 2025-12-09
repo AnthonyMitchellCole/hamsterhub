@@ -189,7 +189,14 @@ const TransactionsModule = {
                 ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>'
                 : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 18l2.29-2.29-4.88-4.88-4 4L2 7.41 3.41 6l6 6 4-4 6.3 6.29L22 12v6z"/></svg>';
 
-            const clientName = transaction.client ? transaction.client.name : '';
+            // Get contact name from contactInfo (new format) or client (legacy format)
+            let contactName = '';
+            if (transaction.contactInfo && transaction.contactInfo.name) {
+                contactName = transaction.contactInfo.name;
+            } else if (transaction.client && transaction.client.name) {
+                contactName = transaction.client.name;
+            }
+            
             const categoryLabel = transaction.category.charAt(0).toUpperCase() + transaction.category.slice(1);
             const categoryIcon = this.categoryIcons[transaction.category] || this.categoryIcons.other;
             
@@ -209,7 +216,7 @@ const TransactionsModule = {
                                 ${categoryIcon}
                                 ${categoryLabel}
                             </span>
-                            ${clientName ? `<span>${clientName}</span>` : ''}
+                            ${contactName ? `<span>${contactName}</span>` : ''}
                             ${transaction.reference ? `<span>#${transaction.reference}</span>` : ''}
                         </div>
                     </div>
@@ -278,12 +285,22 @@ const TransactionsModule = {
         $('#transactionCreatedValue').text(AppState.formatDateTime(transaction.createdAt));
         $('#transactionUpdatedValue').text(AppState.formatDateTime(transaction.updatedAt));
 
-        // Update client section
-        if (transaction.client && transaction.client.name) {
-            const clientInitial = transaction.client.name.charAt(0).toUpperCase();
-            $('#transactionClientAvatar').text(clientInitial);
-            $('#transactionClientName').text(transaction.client.name);
-            $('#transactionClientEmail').text(transaction.client.email || 'No email provided');
+        // Update client section - use contactInfo (new format) or client (legacy format)
+        const contactInfo = transaction.contactInfo || (transaction.client && typeof transaction.client === 'object' ? transaction.client : null);
+        if (contactInfo && contactInfo.name) {
+            const clientInitial = contactInfo.name.charAt(0).toUpperCase();
+            const avatarColor = contactInfo.color || 'hsl(220, 70%, 55%)';
+            $('#transactionClientAvatar')
+                .text(clientInitial)
+                .css('background', `linear-gradient(135deg, ${avatarColor}, ${AppState.adjustHsl(avatarColor, 15)})`);
+            $('#transactionClientName').text(contactInfo.name);
+            $('#transactionClientEmail').text(contactInfo.email || 'No email provided');
+            
+            // Store contact ID for potential navigation
+            if (contactInfo.id) {
+                $('#transactionClientCard').data('contact-id', contactInfo.id);
+            }
+            
             $('#transactionModalClient').removeClass('hidden');
         } else {
             $('#transactionModalClient').addClass('hidden');
@@ -347,7 +364,7 @@ const TransactionsModule = {
     /**
      * Open add transaction modal
      */
-    openAddModal() {
+    async openAddModal() {
         SoundManager.play('lightPop');
         $('#addTransactionModal').addClass('active');
         // Reset form
@@ -356,9 +373,46 @@ const TransactionsModule = {
         $('#transactionAmount').val('');
         $('#transactionDate').val(new Date().toISOString().split('T')[0]);
         $('#transactionDescription').val('');
-        $('#transactionClientName').val('');
+        $('#transactionContact').val('');
         $('#transactionReference').val('');
         $('#transactionStatus').val('completed');
+        
+        // Load contacts for dropdown
+        await this.loadContactsDropdown();
+    },
+    
+    /**
+     * Load contacts into the transaction contact dropdown
+     */
+    async loadContactsDropdown() {
+        const $select = $('#transactionContact');
+        $select.find('option:not(:first)').remove(); // Keep the "-- No contact --" option
+        
+        try {
+            const contacts = AppState.contacts || await HamsterAPI.contacts.getAll({ status: 'active' });
+            
+            // Group by type
+            const clients = contacts.filter(c => c.type === 'client' && c.status === 'active');
+            const vendors = contacts.filter(c => c.type === 'vendor' && c.status === 'active');
+            
+            if (clients.length > 0) {
+                const $clientGroup = $('<optgroup label="Clients"></optgroup>');
+                clients.forEach(contact => {
+                    $clientGroup.append(`<option value="${contact.id}">${contact.name}</option>`);
+                });
+                $select.append($clientGroup);
+            }
+            
+            if (vendors.length > 0) {
+                const $vendorGroup = $('<optgroup label="Vendors"></optgroup>');
+                vendors.forEach(contact => {
+                    $vendorGroup.append(`<option value="${contact.id}">${contact.name}</option>`);
+                });
+                $select.append($vendorGroup);
+            }
+        } catch (error) {
+            console.error('Failed to load contacts for dropdown:', error);
+        }
     },
 
     /**
@@ -370,7 +424,7 @@ const TransactionsModule = {
         const amount = parseFloat($('#transactionAmount').val());
         const date = $('#transactionDate').val();
         const description = $('#transactionDescription').val().trim();
-        const clientName = $('#transactionClientName').val().trim();
+        const contactId = $('#transactionContact').val() || null;
         const reference = $('#transactionReference').val().trim();
         const status = $('#transactionStatus').val();
 
@@ -385,9 +439,6 @@ const TransactionsModule = {
             return;
         }
 
-        // Build client object if name provided
-        const client = clientName ? { name: clientName, email: null } : null;
-
         try {
             const newTransaction = await HamsterAPI.transactions.create({
                 type,
@@ -397,7 +448,7 @@ const TransactionsModule = {
                 reference: reference || null,
                 date: date || new Date().toISOString().split('T')[0],
                 status,
-                client,
+                contactId,
                 tags: []
             });
 

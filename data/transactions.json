@@ -10,10 +10,7 @@
       "date": "2025-12-01",
       "status": "completed",
       "assignedTo": "7",
-      "client": {
-        "name": "Acme Corporation",
-        "email": "billing@acme.com"
-      },
+      "contactId": "c1",
       "tags": ["enterprise", "software"],
       "createdAt": "2025-12-01T09:00:00Z",
       "updatedAt": "2025-12-01T09:00:00Z"
@@ -28,7 +25,7 @@
       "date": "2025-12-01",
       "status": "completed",
       "assignedTo": "7",
-      "client": null,
+      "contactId": null,
       "tags": ["recurring", "saas"],
       "createdAt": "2025-12-01T10:00:00Z",
       "updatedAt": "2025-12-01T10:00:00Z"
@@ -43,7 +40,7 @@
       "date": "2025-12-01",
       "status": "completed",
       "assignedTo": "1",
-      "client": null,
+      "contactId": null,
       "tags": ["payroll", "recurring"],
       "createdAt": "2025-12-01T08:00:00Z",
       "updatedAt": "2025-12-01T08:00:00Z"
@@ -58,10 +55,7 @@
       "date": "2025-12-02",
       "status": "completed",
       "assignedTo": "3",
-      "client": {
-        "name": "TechStart Inc",
-        "email": "projects@techstart.io"
-      },
+      "contactId": "c2",
       "tags": ["consulting", "ux"],
       "createdAt": "2025-12-02T14:00:00Z",
       "updatedAt": "2025-12-02T14:00:00Z"
@@ -76,7 +70,7 @@
       "date": "2025-12-03",
       "status": "completed",
       "assignedTo": "1",
-      "client": null,
+      "contactId": "v2",
       "tags": ["office", "equipment"],
       "createdAt": "2025-12-03T11:00:00Z",
       "updatedAt": "2025-12-03T11:00:00Z"
@@ -91,10 +85,7 @@
       "date": "2025-12-04",
       "status": "completed",
       "assignedTo": "2",
-      "client": {
-        "name": "Widget Co",
-        "email": "finance@widgetco.com"
-      },
+      "contactId": "c3",
       "tags": ["development", "custom"],
       "createdAt": "2025-12-04T09:30:00Z",
       "updatedAt": "2025-12-04T09:30:00Z"
@@ -109,7 +100,7 @@
       "date": "2025-12-05",
       "status": "completed",
       "assignedTo": "2",
-      "client": null,
+      "contactId": "v1",
       "tags": ["infrastructure", "recurring"],
       "createdAt": "2025-12-05T08:00:00Z",
       "updatedAt": "2025-12-05T08:00:00Z"
@@ -124,7 +115,7 @@
       "date": "2025-12-05",
       "status": "completed",
       "assignedTo": "4",
-      "client": null,
+      "contactId": null,
       "tags": ["upgrade", "premium"],
       "createdAt": "2025-12-05T15:00:00Z",
       "updatedAt": "2025-12-05T15:00:00Z"
@@ -139,10 +130,7 @@
       "date": "2025-12-06",
       "status": "pending",
       "assignedTo": "7",
-      "client": {
-        "name": "Global Dynamics",
-        "email": "accounts@globaldynamics.net"
-      },
+      "contactId": "c4",
       "tags": ["maintenance", "annual"],
       "createdAt": "2025-12-06T10:00:00Z",
       "updatedAt": "2025-12-06T10:00:00Z"
@@ -157,7 +145,7 @@
       "date": "2025-12-06",
       "status": "completed",
       "assignedTo": "4",
-      "client": null,
+      "contactId": "v3",
       "tags": ["marketing", "social"],
       "createdAt": "2025-12-06T09:00:00Z",
       "updatedAt": "2025-12-06T09:00:00Z"
@@ -172,10 +160,7 @@
       "date": "2025-11-15",
       "status": "completed",
       "assignedTo": "5",
-      "client": {
-        "name": "DataFlow Systems",
-        "email": "info@dataflow.com"
-      },
+      "contactId": "c5",
       "tags": ["consulting", "data"],
       "createdAt": "2025-11-15T10:00:00Z",
       "updatedAt": "2025-11-15T10:00:00Z"
@@ -190,10 +175,7 @@
       "date": "2025-11-10",
       "status": "completed",
       "assignedTo": "7",
-      "client": {
-        "name": "MegaCorp Industries",
-        "email": "purchasing@megacorp.com"
-      },
+      "contactId": "c6",
       "tags": ["enterprise", "software"],
       "createdAt": "2025-11-10T09:00:00Z",
       "updatedAt": "2025-11-10T09:00:00Z"
@@ -208,7 +190,7 @@
       "date": "2025-11-01",
       "status": "completed",
       "assignedTo": "1",
-      "client": null,
+      "contactId": null,
       "tags": ["payroll", "recurring"],
       "createdAt": "2025-11-01T08:00:00Z",
       "updatedAt": "2025-11-01T08:00:00Z"
@@ -223,7 +205,7 @@
       "date": "2025-11-01",
       "status": "completed",
       "assignedTo": "7",
-      "client": null,
+      "contactId": null,
       "tags": ["recurring", "saas"],
       "createdAt": "2025-11-01T10:00:00Z",
       "updatedAt": "2025-11-01T10:00:00Z"
@@ -238,11 +220,10 @@
       "date": "2025-11-05",
       "status": "completed",
       "assignedTo": "2",
-      "client": null,
+      "contactId": "v1",
       "tags": ["infrastructure", "recurring"],
       "createdAt": "2025-11-05T08:00:00Z",
       "updatedAt": "2025-11-05T08:00:00Z"
     }
   ]
 }
-

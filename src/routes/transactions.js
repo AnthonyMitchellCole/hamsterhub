@@ -3,6 +3,55 @@ const router = express.Router();
 const { readDB, writeDB, generateId, getTimestamp } = require('../utils/db');
 
 const DB_FILE = 'transactions.json';
+const CONTACTS_FILE = 'contacts.json';
+
+// Helper to resolve contact info for a transaction
+function resolveContactInfo(transaction) {
+    const contactsData = readDB(CONTACTS_FILE);
+    if (!contactsData) return transaction;
+    
+    const result = { ...transaction };
+    
+    // Resolve contactId to contact object
+    if (transaction.contactId) {
+        const contact = contactsData.contacts.find(c => c.id === transaction.contactId);
+        if (contact) {
+            result.contactInfo = {
+                id: contact.id,
+                name: contact.name,
+                email: contact.email,
+                type: contact.type,
+                color: contact.color
+            };
+        }
+    }
+    
+    // Handle legacy client field (string ID or object)
+    if (transaction.client) {
+        if (typeof transaction.client === 'string') {
+            const contact = contactsData.contacts.find(c => c.id === transaction.client);
+            if (contact) {
+                result.contactInfo = {
+                    id: contact.id,
+                    name: contact.name,
+                    email: contact.email,
+                    type: contact.type,
+                    color: contact.color
+                };
+            }
+        } else if (typeof transaction.client === 'object' && transaction.client.name) {
+            // Legacy inline client object - keep as is
+            result.contactInfo = {
+                name: transaction.client.name,
+                email: transaction.client.email,
+                type: 'client',
+                color: 'hsl(220, 70%, 55%)'
+            };
+        }
+    }
+    
+    return result;
+}
 
 // GET /api/transactions - Get all transactions (with optional filtering)
 router.get('/', (req, res) => {
@@ -44,6 +93,14 @@ router.get('/', (req, res) => {
         transactions = transactions.filter(t => t.assignedTo === req.query.assignedTo);
     }
     
+    // Filter by contact
+    if (req.query.contactId) {
+        transactions = transactions.filter(t => 
+            t.contactId === req.query.contactId ||
+            (t.client && typeof t.client === 'string' && t.client === req.query.contactId)
+        );
+    }
+    
     // Sort by date (default: newest first)
     const sortBy = req.query.sortBy || 'date';
     const sortOrder = req.query.sortOrder === 'asc' ? 1 : -1;
@@ -53,6 +110,9 @@ router.get('/', (req, res) => {
         if (a[sortBy] > b[sortBy]) return 1 * sortOrder;
         return 0;
     });
+    
+    // Resolve contact info for each transaction
+    transactions = transactions.map(t => resolveContactInfo(t));
     
     res.json(transactions);
 });
@@ -154,7 +214,7 @@ router.get('/:id', (req, res) => {
     if (!transaction) {
         return res.status(404).json({ error: 'Transaction not found' });
     }
-    res.json(transaction);
+    res.json(resolveContactInfo(transaction));
 });
 
 // POST /api/transactions - Create new transaction
@@ -174,6 +234,7 @@ router.post('/', (req, res) => {
         status = 'completed',
         assignedTo = null,
         client = null,
+        contactId = null,
         tags = []
     } = req.body;
     
@@ -207,6 +268,7 @@ router.post('/', (req, res) => {
         status,
         assignedTo,
         client,
+        contactId,
         tags,
         createdAt: timestamp,
         updatedAt: timestamp
@@ -218,7 +280,7 @@ router.post('/', (req, res) => {
         return res.status(500).json({ error: 'Failed to save transaction' });
     }
     
-    res.status(201).json(newTransaction);
+    res.status(201).json(resolveContactInfo(newTransaction));
 });
 
 // PUT /api/transactions/:id - Update transaction
@@ -243,6 +305,7 @@ router.put('/:id', (req, res) => {
         status,
         assignedTo,
         client,
+        contactId,
         tags
     } = req.body;
     
@@ -258,6 +321,7 @@ router.put('/:id', (req, res) => {
     if (status !== undefined) transaction.status = status;
     if (assignedTo !== undefined) transaction.assignedTo = assignedTo;
     if (client !== undefined) transaction.client = client;
+    if (contactId !== undefined) transaction.contactId = contactId;
     if (tags !== undefined) transaction.tags = tags;
     
     transaction.updatedAt = getTimestamp();
@@ -266,7 +330,7 @@ router.put('/:id', (req, res) => {
         return res.status(500).json({ error: 'Failed to save transaction' });
     }
     
-    res.json(transaction);
+    res.json(resolveContactInfo(transaction));
 });
 
 // DELETE /api/transactions/:id - Delete transaction
