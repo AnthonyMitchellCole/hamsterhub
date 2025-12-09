@@ -46,6 +46,58 @@ REQUIREMENTS:
 
 RESPOND WITH ONLY THE JSON OBJECT. NO OTHER TEXT.`;
 
+// System prompt for contact generation
+const CONTACT_SYSTEM_PROMPT = `You are an AI assistant for HamsterHub, a playful business management application.
+
+Your task is to generate a unique, creative business contact (client or vendor) with realistic company and personal details.
+
+AVAILABLE OPTIONS:
+- Type: client (company that pays us) or vendor (company we pay)
+- Client roles: Enterprise Account, Startup Partner, Development Client, Consulting Client, Maintenance Contract, Analytics Client, Enterprise License
+- Vendor roles: Infrastructure Provider, Office Supplier, Marketing Agency, Software Licenses, Consulting Services, Equipment Vendor
+- Tags (clients): enterprise, priority, vip, startup, consulting, development, maintenance, annual, monthly, recurring
+- Tags (vendors): infrastructure, recurring, software, marketing, supplies, office, licenses
+- Status: active, inactive
+- Colors (pick ONE): hsl(280, 60%, 55%), hsl(220, 70%, 55%), hsl(150, 70%, 45%), hsl(30, 90%, 55%), hsl(0, 80%, 60%), hsl(180, 60%, 45%), hsl(45, 90%, 50%), hsl(330, 70%, 55%)
+
+YOU MUST RESPOND WITH ONLY VALID JSON in this exact format:
+{
+    "type": "client",
+    "name": "Company Name",
+    "email": "contact@company.com",
+    "phone": "+1-555-XXX-XXXX",
+    "company": "Company Full Name",
+    "role": "Enterprise Account",
+    "address": {
+        "street": "123 Business St",
+        "city": "City Name",
+        "state": "ST",
+        "zip": "12345",
+        "country": "USA"
+    },
+    "website": "https://company.com",
+    "notes": "Brief internal note about this contact",
+    "tags": ["enterprise", "priority"],
+    "color": "hsl(220, 70%, 55%)",
+    "status": "active"
+}
+
+REQUIREMENTS:
+- type: must be exactly "client" or "vendor"
+- name: Creative, realistic company name
+- email: Valid email format for the company
+- phone: US phone format +1-555-XXX-XXXX
+- company: Full company name (can match name)
+- role: Appropriate role based on type
+- address: Realistic US address (all fields required)
+- website: Valid https URL matching company
+- notes: 1-2 sentences about the relationship
+- tags: 1-4 relevant tags from the list above
+- color: One exact HSL value from the list
+- status: "active" or "inactive" (prefer "active")
+
+RESPOND WITH ONLY THE JSON OBJECT. NO OTHER TEXT.`;
+
 /**
  * Validate that the generated member data has all required fields with correct types
  * @param {object} data - The parsed JSON data
@@ -108,6 +160,67 @@ function validateMemberJSON(data) {
         valid: errors.length === 0,
         errors
     };
+}
+
+/**
+ * Validate that the generated contact data has all required fields with correct types
+ * @param {object} data - The parsed JSON data
+ * @returns {{ valid: boolean, errors: string[] }}
+ */
+function validateContactJSON(data) {
+    const errors = [];
+    
+    // Check if data is an object
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+        return { valid: false, errors: ['Response must be a JSON object'] };
+    }
+    
+    // Required string fields
+    const requiredStrings = ['type', 'name', 'email', 'company', 'role', 'color', 'status'];
+    for (const field of requiredStrings) {
+        if (typeof data[field] !== 'string' || !data[field].trim()) {
+            errors.push(`Missing or invalid: "${field}" must be a non-empty string`);
+        }
+    }
+    
+    // Validate type enum
+    if (data.type && !['client', 'vendor'].includes(data.type)) {
+        errors.push(`Invalid type: "${data.type}". Must be "client" or "vendor"`);
+    }
+    
+    // Validate status enum
+    if (data.status && !['active', 'inactive'].includes(data.status)) {
+        errors.push(`Invalid status: "${data.status}". Must be "active" or "inactive"`);
+    }
+    
+    // Validate email format
+    if (data.email && !data.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+        errors.push(`Invalid email format: "${data.email}"`);
+    }
+    
+    // Validate color is HSL format
+    if (data.color && !data.color.match(/^hsl\(\d+,\s*\d+%,\s*\d+%\)$/)) {
+        errors.push(`Invalid color: "${data.color}". Must be HSL format`);
+    }
+    
+    // Validate tags array
+    if (!Array.isArray(data.tags)) {
+        errors.push('"tags" must be an array');
+    } else if (data.tags.length > 8) {
+        errors.push('Tags array must have 1-8 items');
+    }
+    
+    // Validate address object
+    if (data.address && typeof data.address === 'object') {
+        const addressFields = ['street', 'city', 'state', 'zip', 'country'];
+        for (const field of addressFields) {
+            if (data.address[field] && typeof data.address[field] !== 'string') {
+                errors.push(`Address "${field}" must be a string`);
+            }
+        }
+    }
+    
+    return { valid: errors.length === 0, errors };
 }
 
 /**
@@ -375,8 +488,79 @@ async function generateTeamMemberV2() {
     };
 }
 
+/**
+ * Generate a random business contact using AI with retry logic
+ * - 3 attempts per thread (with correction requests)
+ * - 2 fresh thread attempts before final error
+ * @returns {Promise<{success: boolean, data?: object, error?: string, attempts: number}>}
+ */
+async function generateContact() {
+    const MAX_THREAD_ATTEMPTS = 2;
+    const MAX_ATTEMPTS_PER_THREAD = 3;
+    let totalAttempts = 0;
+    
+    for (let threadNum = 1; threadNum <= MAX_THREAD_ATTEMPTS; threadNum++) {
+        console.log(`🏢 Starting Contact AI generation thread ${threadNum}/${MAX_THREAD_ATTEMPTS}`);
+        
+        // Create fresh thread with contact system prompt
+        const thread = [{ role: 'system', content: CONTACT_SYSTEM_PROMPT }];
+        let lastError = null;
+        
+        for (let attempt = 1; attempt <= MAX_ATTEMPTS_PER_THREAD; attempt++) {
+            totalAttempts++;
+            console.log(`   Attempt ${attempt}/${MAX_ATTEMPTS_PER_THREAD} (total: ${totalAttempts})`);
+            
+            // Determine the message to send
+            let message;
+            if (attempt === 1) {
+                message = 'Generate a unique business contact (client or vendor) for HamsterHub. Remember to respond with ONLY the JSON object, no other text.';
+            } else {
+                // Correction message based on last error
+                message = lastError;
+            }
+            
+            const result = await sendMessage(thread, message);
+            
+            if (!result.success) {
+                console.log(`   ❌ API error: ${result.error}`);
+                lastError = 'API error occurred. Please try again with ONLY a valid JSON object.';
+                continue;
+            }
+            
+            // Try to parse and validate
+            const parsed = extractJSON(result.content);
+            
+            if (!parsed) {
+                console.log('   ❌ Failed to parse JSON from response');
+                lastError = 'Your response was not valid JSON. Please respond with ONLY a valid JSON object, no markdown, just raw JSON starting with { and ending with }.';
+                continue;
+            }
+            
+            const validation = validateContactJSON(parsed);
+            
+            if (validation.valid) {
+                console.log('   ✅ Valid contact generated!');
+                return { success: true, data: parsed, attempts: totalAttempts };
+            }
+            
+            console.log(`   ❌ Validation errors: ${validation.errors.join(', ')}`);
+            lastError = `Your JSON has issues:\n${validation.errors.map(e => `- ${e}`).join('\n')}\n\nPlease fix and respond with ONLY the corrected JSON object.`;
+        }
+        
+        console.log(`   Thread ${threadNum} exhausted, ${threadNum < MAX_THREAD_ATTEMPTS ? 'trying fresh thread...' : 'giving up.'}`);
+    }
+    
+    return { 
+        success: false, 
+        error: 'Failed to generate valid contact after multiple attempts. Please try again.',
+        attempts: totalAttempts 
+    };
+}
+
 module.exports = {
     generateTeamMember: generateTeamMemberV2,
+    generateContact,
     validateMemberJSON,
+    validateContactJSON,
     extractJSON
 };

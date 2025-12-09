@@ -18,6 +18,10 @@ const ContactsModule = {
     tags: [],
     maxTags: 8,
     highlightedSuggestionIndex: -1,
+    
+    // AI Generation state
+    isGenerating: false,
+    
     tagSuggestions: [
         'enterprise', 'priority', 'vip', 'startup', 'consulting', 'development',
         'maintenance', 'annual', 'monthly', 'recurring', 'infrastructure',
@@ -58,6 +62,14 @@ const ContactsModule = {
         // Add Contact button
         $('#addContactBtn, #contactsEmptyAddBtn').on('click', function() {
             self.openAddModal();
+        });
+
+        // AI Generate Contact button
+        $('#generateContactBtn').on('click', function() {
+            if (!self.isGenerating) {
+                SoundManager.play('lightPop');
+                self.generateRandomContact();
+            }
         });
 
         // Close view modal handlers
@@ -438,6 +450,171 @@ const ContactsModule = {
         this.clearTagsInput();
         
         $('#addContactModal').addClass('active');
+    },
+
+    /**
+     * Generate a random contact using AI
+     */
+    async generateRandomContact() {
+        if (this.isGenerating) return;
+        
+        const $btn = $('#generateContactBtn');
+        const $btnText = $btn.find('.btn-generate-text');
+        const originalText = $btnText.text();
+        
+        // Set loading state
+        this.isGenerating = true;
+        $btn.addClass('generating');
+        $btnText.text('Generating...');
+        
+        // Show hamster spinner overlay
+        $('#contactModalLoading').addClass('active');
+        
+        try {
+            const result = await HamsterAPI.ai.generateContact();
+            
+            if (result.success && result.data) {
+                const contact = result.data;
+                
+                // Populate form fields with animation
+                this.populateFormWithAIData(contact);
+                
+                // Success feedback
+                SoundManager.play('heavyPop');
+                ToastManager.success(`AI generated a new contact in ${result.attempts} attempt${result.attempts > 1 ? 's' : ''}!`);
+                
+                // Add success animation to button
+                $btn.addClass('success');
+                $btnText.text('Generated!');
+                
+                setTimeout(() => {
+                    $btn.removeClass('success');
+                    $btnText.text(originalText);
+                }, 1500);
+            } else {
+                throw new Error(result.error || 'Failed to generate contact');
+            }
+        } catch (error) {
+            console.error('AI Generation failed:', error);
+            SoundManager.play('tick');
+            ToastManager.error(error.message || 'Failed to generate contact. Please try again.');
+            
+            // Error animation
+            $btn.addClass('error');
+            $btnText.text('Failed');
+            
+            setTimeout(() => {
+                $btn.removeClass('error');
+                $btnText.text(originalText);
+            }, 1500);
+        } finally {
+            this.isGenerating = false;
+            $btn.removeClass('generating');
+            
+            // Hide hamster spinner overlay
+            $('#contactModalLoading').removeClass('active');
+        }
+    },
+
+    /**
+     * Populate contact form with AI-generated data
+     * @param {object} contact - Generated contact data
+     */
+    populateFormWithAIData(contact) {
+        const self = this;
+        
+        // Set contact type with animation
+        setTimeout(() => {
+            $(`input[name="contactType"][value="${contact.type}"]`).prop('checked', true);
+            $(`.contact-type-option input[value="${contact.type}"]`).closest('.contact-type-option').find('.contact-type-card').addClass('ai-populated');
+            setTimeout(() => $('.contact-type-card').removeClass('ai-populated'), 500);
+        }, 0);
+        
+        // Animate each field population
+        const fields = [
+            { selector: '#contactName', value: contact.name, delay: 100 },
+            { selector: '#contactEmail', value: contact.email, delay: 150 },
+            { selector: '#contactPhone', value: contact.phone || '', delay: 200 },
+            { selector: '#contactCompany', value: contact.company || '', delay: 250 },
+            { selector: '#contactRole', value: contact.role || '', delay: 300 },
+            { selector: '#contactWebsite', value: contact.website || '', delay: 350 },
+            { selector: '#contactNotes', value: contact.notes || '', delay: 400 }
+        ];
+        
+        fields.forEach(({ selector, value, delay }) => {
+            setTimeout(() => {
+                const $input = $(selector);
+                $input.addClass('ai-populated');
+                $input.val(value);
+                setTimeout(() => $input.removeClass('ai-populated'), 500);
+            }, delay);
+        });
+        
+        // Set address fields with delay (and expand section)
+        if (contact.address) {
+            setTimeout(() => {
+                // Expand address section
+                $('#addressFieldsSection').removeClass('collapsed');
+                $('#toggleAddressSection svg').addClass('rotated');
+                
+                const addressFields = [
+                    { selector: '#addressStreet', value: contact.address.street || '' },
+                    { selector: '#addressCity', value: contact.address.city || '' },
+                    { selector: '#addressState', value: contact.address.state || '' },
+                    { selector: '#addressZip', value: contact.address.zip || '' },
+                    { selector: '#addressCountry', value: contact.address.country || '' }
+                ];
+                
+                addressFields.forEach(({ selector, value }, index) => {
+                    setTimeout(() => {
+                        const $input = $(selector);
+                        $input.addClass('ai-populated');
+                        $input.val(value);
+                        setTimeout(() => $input.removeClass('ai-populated'), 500);
+                    }, index * 50);
+                });
+            }, 450);
+        }
+        
+        // Set status with delay
+        setTimeout(() => {
+            if (contact.status === 'active') {
+                $('#contactStatusToggle').addClass('active ai-populated');
+            } else {
+                $('#contactStatusToggle').removeClass('active').addClass('ai-populated');
+            }
+            setTimeout(() => $('#contactStatusToggle').removeClass('ai-populated'), 500);
+        }, 500);
+        
+        // Set color swatch with delay
+        setTimeout(() => {
+            if (contact.color) {
+                self.selectedContactColor = contact.color;
+                $('#contactColorSwatches .color-swatch').removeClass('selected');
+                const $matchingSwatch = $(`#contactColorSwatches .color-swatch[data-color="${contact.color}"]`);
+                if ($matchingSwatch.length) {
+                    $matchingSwatch.addClass('selected ai-populated');
+                    setTimeout(() => $matchingSwatch.removeClass('ai-populated'), 500);
+                } else {
+                    $('#contactColorSwatches .color-swatch').first().addClass('selected');
+                }
+            }
+        }, 550);
+        
+        // Populate tags with delay
+        setTimeout(() => {
+            self.tags = [];
+            self.renderTagsList();
+            
+            if (contact.tags && Array.isArray(contact.tags)) {
+                contact.tags.forEach((tag, index) => {
+                    setTimeout(() => {
+                        self.addTag(tag);
+                    }, index * 100);
+                });
+            }
+            self.updateAddTagButton();
+        }, 600);
     },
 
     /**

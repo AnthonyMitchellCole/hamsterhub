@@ -415,6 +415,16 @@ const API = {
         },
 
         /**
+         * Generate a random business contact using AI
+         * @returns {Promise<{success: boolean, data?: object, error?: string, attempts: number}>}
+         */
+        async generateContact() {
+            return API.request('/ai/generate-contact', {
+                method: 'POST',
+            });
+        },
+
+        /**
          * Check AI configuration status
          * @returns {Promise<{configured: boolean, model?: string, message: string}>}
          */

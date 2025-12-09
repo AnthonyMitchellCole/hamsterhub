@@ -1710,9 +1710,44 @@
     <!-- Add/Edit Contact Modal -->
     <div class="modal-overlay" id="addContactModal">
         <div class="modal modal-contact">
+            <!-- AI Generation Loading Overlay -->
+            <div class="modal-loading-overlay" id="contactModalLoading">
+                <div class="modal-loading-content">
+                    <div class="wheel-and-hamster wheel-and-hamster--sm" aria-label="Generating contact..." role="img">
+                        <div class="wheel"></div>
+                        <div class="hamster">
+                            <div class="hamster__body">
+                                <div class="hamster__head">
+                                    <div class="hamster__ear"></div>
+                                    <div class="hamster__eye"></div>
+                                    <div class="hamster__nose"></div>
+                                </div>
+                                <div class="hamster__limb hamster__limb--fr"></div>
+                                <div class="hamster__limb hamster__limb--fl"></div>
+                                <div class="hamster__limb hamster__limb--br"></div>
+                                <div class="hamster__limb hamster__limb--bl"></div>
+                                <div class="hamster__tail"></div>
+                            </div>
+                        </div>
+                        <div class="spoke"></div>
+                    </div>
+                    <p class="modal-loading-text">Generating contact...</p>
+                </div>
+            </div>
             <div class="modal-header">
                 <h3 id="contactFormTitle">Add New Contact</h3>
-                <button class="modal-close" id="closeContactModal">&times;</button>
+                <div class="modal-header-actions">
+                    <button class="btn-generate-ai" id="generateContactBtn" title="Generate random contact with AI">
+                        <svg class="btn-generate-icon" viewBox="0 0 24 24">
+                            <path d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2z"/>
+                        </svg>
+                        <svg class="btn-generate-spinner" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="31.4 31.4"/>
+                        </svg>
+                        <span class="btn-generate-text">Generate</span>
+                    </button>
+                    <button class="modal-close" id="closeContactModal">&times;</button>
+                </div>
             </div>
             <div class="contact-modal-content">
                 <!-- Contact Type -->
