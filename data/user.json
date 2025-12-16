@@ -10,7 +10,7 @@
     "darkMode": true,
     "emailNotifications": false,
     "desktopNotifications": false,
-    "soundEffects": true,
-    "soundVolume": 25
+    "soundEffects": false,
+    "soundVolume": 20
   }
 }
